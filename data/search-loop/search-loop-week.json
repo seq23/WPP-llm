@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W48",
+  "week": "2026-W49",
   "site": "virtualagency-os.com",
-  "generated_at": "2026-11-29T18:07:32.150Z",
+  "generated_at": "2026-11-30T22:51:06.446Z",
   "state": "running",
   "published": 2,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 360,
+  "ai_bot_hits": 312,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -16,51 +16,25 @@
   "held_by_cap": 0,
   "redirected": [
     {
-      "query": "hybrid event management companies",
-      "strengthen": "https://virtualagency-os.com/programmatic/hybrid-event-production-companies",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "build online business community",
-      "strengthen": "https://virtualagency-os.com/answers/how-to-build-a-community-around-your-business",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "launching virtual events checklist",
-      "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-checklist",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "virtual event program template",
-      "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-production-rfp-questions",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "virtual event program agenda",
-      "strengthen": "https://virtualagency-os.com/questions/virtual-event-program-design",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "virtual conference production checklist",
-      "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-production-checklist",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
+      "query": "live stream video production company dallas",
+      "strengthen": "https://virtualagency-os.com/programmatic/live-stream-production-company",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-30"
     }
   ],
   "cap": {
-    "max_live_pages": 25,
-    "live": 16,
-    "room": 9,
-    "why": "down from 28 to 25: Google impressions fell to 37 in the last 28 days from 42 in the 28 before"
+    "max_live_pages": 28,
+    "live": 17,
+    "room": 11,
+    "why": "up from 25 to 28: Google impressions 62 in the last 28 days beat 39 in the 28 before"
   },
   "notes": [
     "not read: AI answer misses (Boss OS does not know virtualagency-os.com (HTTP 404)); could not tell this run",
-    "BUILD published 0 of quota 9: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "cap: up from 25 to 28: Google impressions 62 in the last 28 days beat 39 in the 28 before",
+    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200",
+    "reshape of /questions/project-plan-for-event-planning-example left as it was: filler: \"what should you decide first about virtual event\" appears 4 times"
   ],
   "lanes": {
     "ratio": {
@@ -74,8 +48,8 @@
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
     },
     "striking": {
-      "pages": 15,
-      "measured": 11,
+      "pages": 16,
+      "measured": 13,
       "top3": 0,
       "hit_rate": 0
     },
@@ -86,7 +60,7 @@
       "demand": 10
     },
     "weight_changes": [],
-    "competition": "ok: 15 top-10 read(s) via brave"
+    "competition": "ok: 9 top-10 read(s) via brave"
   },
   "ai_misses": {
     "read": "not read: Boss OS does not know virtualagency-os.com (HTTP 404)",
@@ -98,7 +72,12 @@
     "rejected": [],
     "could_not_tell": 8
   },
-  "comparison": "not read: FIND has not run since v1.16.0",
+  "comparison": {
+    "pulled": "ok: 0 row(s)",
+    "candidates": 0,
+    "confirmed": 0,
+    "queued": []
+  },
   "seeds": "not read: this site has no seeds in its config",
-  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/46293365410"
+  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/46530969310"
 }
