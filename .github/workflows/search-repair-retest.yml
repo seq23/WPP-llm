@@ -8,8 +8,11 @@ on:
         type: boolean
         default: true
   schedule:
-    # Weekly since 23 Nov 2026 (owner rule: daily only when something changes daily AND someone acts on it daily).
+    # Tuesday includes the weekly diagnosis, repair and retest sweep.
     - cron: "40 5 * * 2"
+      timezone: America/Chicago
+    # Other days collect Search Console evidence and reconcile measured URLs.
+    - cron: "40 5 * * 0,1,3-6"
       timezone: America/Chicago
 
 permissions:
@@ -17,6 +20,7 @@ permissions:
 
 env:
   CI_AUTONOMOUS_BRANCH: main
+  RUN_REPAIR_SWEEP: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '40 5 * * 2' }}
 
 concurrency:
   group: wpp-autonomous-writer-main
@@ -54,7 +58,7 @@ jobs:
       # coverageState, and sitemaps.list (submit if missing). Then the measured
       # target set and consolidation list are rebuilt from those rows, which is
       # what the publication freeze gate reads. Without the secret the collector
-      # prints a NAMED STOP and leaves the committed files as they are.
+      # fails with a named stop and leaves the committed files as they are.
       - name: Collect Search Console intelligence
         if: steps.runtime.outputs.allowed == 'true'
         env:
@@ -79,19 +83,19 @@ jobs:
       # (impressions >= 50 at position <= 40, plus every top-12 family primary)
       # in data/seo/strengthening_ledger.json with when each was last strengthened.
       - name: Group measured demand into families and flag strengthening candidates
-        if: steps.runtime.outputs.allowed == 'true'
+        if: steps.runtime.outputs.allowed == 'true' && env.RUN_REPAIR_SWEEP == 'true'
         run: npm run seo:strengthening-sweep
       - name: Ingest any filled manual query-surface observation log
-        if: steps.runtime.outputs.allowed == 'true'
+        if: steps.runtime.outputs.allowed == 'true' && env.RUN_REPAIR_SWEEP == 'true'
         run: npm run query:observe:ingest
       - name: Diagnose pages (evidence + technical)
-        if: steps.runtime.outputs.allowed == 'true'
+        if: steps.runtime.outputs.allowed == 'true' && env.RUN_REPAIR_SWEEP == 'true'
         run: npm run repairs:diagnose
       - name: Apply bounded AUTO / AUTO_WATCH repairs (thaw, mutate, validate, refreeze)
-        if: steps.runtime.outputs.allowed == 'true'
+        if: steps.runtime.outputs.allowed == 'true' && env.RUN_REPAIR_SWEEP == 'true'
         run: npm run repairs:apply
       - name: Sweep delayed retest queue for real evidence
-        if: steps.runtime.outputs.allowed == 'true'
+        if: steps.runtime.outputs.allowed == 'true' && env.RUN_REPAIR_SWEEP == 'true'
         run: npm run repairs:retest
       - name: Commit search repair and retest artifacts
         if: ${{ steps.runtime.outputs.allowed == 'true' && (github.event_name == 'schedule' || github.event.inputs.commit_changes == 'true') }}
@@ -99,7 +103,7 @@ jobs:
           PRE_PUSH_VALIDATION_ARGV: npm run release:push-gate
         run: |
           bash .github/scripts/commit_and_push_if_changed.sh \
-            "Search repair/retest sweep: diagnose, bounded repair, delayed retest" search-repair-retest
+            "Search Console refresh and any scheduled repairs" search-repair-retest
       - uses: actions/upload-artifact@v7
         if: always()
         with:

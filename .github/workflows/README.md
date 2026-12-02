@@ -6,7 +6,7 @@
 4. `ci.yml` — build and validation.
 5. `distribution.yml` — provider-safe IndexNow/Search Console distribution after successful upstream runs.
 6. `credential-check.yml` — provider readiness without secret disclosure.
-7. `search-repair-retest.yml` — daily evidence-driven diagnosis, bounded repair, and delayed retest.
+7. `search-repair-retest.yml` — daily Search Console collection and measured URL reconciliation, with diagnosis, bounded repair, and delayed retest on Tuesdays or manual runs.
 
 Writer workflows share concurrency, enforce runtime state, use the Node 24 action generation, and validate the exact candidate commit through the shared push helper before updating `main`.
 

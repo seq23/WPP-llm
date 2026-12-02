@@ -16,7 +16,7 @@ Writes under data/search_intelligence/:
 
 Credentials: GSC_SERVICE_ACCOUNT_JSON (the service-account JSON, as a string) and
 GSC_SITE_URL (default sc-domain:virtualagency-os.com). Without the credential this
-prints a NAMED STOP with the owner step and exits 0 having changed nothing; the
+prints a NAMED STOP and fails before changing anything; the
 existing files are never overwritten by an uncredentialed run.
 
 Rule 0: a credentialed run that inspects zero URLs or reads a zero-URL sitemap
@@ -41,11 +41,8 @@ SCOPES = ['https://www.googleapis.com/auth/webmasters']
 
 
 def named_stop():
-    print('NAMED STOP: GSC_SERVICE_ACCOUNT_JSON is not set for this run. Owner step: add the repository secret '
-          'GSC_SERVICE_ACCOUNT_JSON (the gsc-bot service-account JSON used in local-guides-citation-velocity) at '
-          'https://github.com/seq23/WPP-llm/settings/secrets/actions and grant that service account Full access to '
-          'sc-domain:virtualagency-os.com in Search Console. Existing data/search_intelligence files left unchanged.')
-    sys.exit(0)
+    sys.exit('NAMED STOP [GSC_CREDENTIAL_MISSING]: GSC_SERVICE_ACCOUNT_JSON is not set for this run. '
+             'Existing data/search_intelligence files left unchanged.')
 
 
 def write(name, obj):
