@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0-quality-gated",
-  "generated_at": "2026-11-30T23:22:22.291Z",
+  "generated_at": "2026-12-02T05:47:12.678Z",
   "mode": "demand_gated_then_quality_gated",
   "target_semantics": "a create requires a demand record before it is judged on quality; ceilings are a safety cap for a bad run, and the run ends when demand-backed candidates are exhausted, not when a count is reached",
   "demand_gate": {
@@ -8,8 +8,8 @@
       "data/authority_scale/query_atlas.json",
       "data/demand/measured_demand.json"
     ],
-    "demand_records_available": 534,
-    "candidates_considered": 1303,
+    "demand_records_available": 536,
+    "candidates_considered": 1301,
     "refused_for_no_demand": 0,
     "collapsed_synonym_candidates": 0
   },
@@ -19,13 +19,13 @@
     "new_pages_per_week": 2,
     "window_days": 7,
     "window_dates": [
+      "2026-12-02",
+      "2026-12-01",
       "2026-11-30",
       "2026-11-29",
       "2026-11-28",
       "2026-11-27",
-      "2026-11-26",
-      "2026-11-25",
-      "2026-11-24"
+      "2026-11-26"
     ],
     "usage_source": "data/cadence/known_urls.json",
     "new_pages_used_this_week": 0,
@@ -45,7 +45,7 @@
   "max_repairs_per_day": 100,
   "max_route_mutations_per_day": 102,
   "quality_snapshot": {
-    "corpus_fingerprint": "798aaa099465d79bdc11eed63203c89ce2345f70734d903fb7743335bf433a1c",
+    "corpus_fingerprint": "bf28c917e00057aececfdb233d8a6cbbb0bd14de7f329324b9ceefa90699e3e4",
     "legacy_backlog": 123,
     "thin_pages": 121,
     "exact_duplicate_pages": 0,
@@ -83,7 +83,7 @@
         "source_type": "gsc_search_analytics",
         "evidence_tier": "T1",
         "search_volume": null,
-        "impressions_90d": 7,
+        "impressions_90d": 10,
         "demand_basis": "impressions_90d",
         "source_file": "data/authority_scale/query_atlas.json"
       }
@@ -250,7 +250,7 @@
         "source_type": "gsc_search_analytics",
         "evidence_tier": "T1",
         "search_volume": null,
-        "impressions_90d": 7,
+        "impressions_90d": 10,
         "demand_basis": "impressions_90d",
         "source_file": "data/authority_scale/query_atlas.json"
       }
@@ -389,7 +389,7 @@
   "paused_for_consolidation": {
     "ledger": "data/seo/duplicate_family_consolidation.json",
     "families": 30,
-    "opportunities_withheld": 9263
+    "opportunities_withheld": 9215
   },
   "status": "READY"
 }
