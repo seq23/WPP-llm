@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-24T21:31:14.696Z",
+  "generated_at": "2026-12-02T09:25:37.654Z",
   "rule": "A target exists only where a Search Console row measured impressions for the query. Rebuilt by `npm run seo:measured-targets`; read by the publication freeze gate (scripts/lib/publication_freeze.js).",
   "sources": [
     {
       "id": "gsc_28d_query_page",
-      "window": "2026-10-26..2026-11-22",
-      "rows": 11
+      "window": "2026-11-03..2026-11-30",
+      "rows": 14
     },
     {
       "id": "gsc_28d_export",
@@ -14,122 +14,48 @@
     },
     {
       "id": "gsc_90d_query_page",
-      "window": "90 days to 2026-11-24",
-      "rows": 88
+      "window": "90 days to 2026-12-02",
+      "rows": 22
     }
   ],
   "excluded_operator_probe_rows": 0,
-  "target_count": 75,
+  "target_count": 22,
   "targets": [
     {
       "query": "west peak",
-      "impressions": 33,
+      "impressions": 23,
       "clicks": 0,
       "best_position": 77.8,
       "pages": [
-        "/",
-        "/how-west-peek-helps"
+        "/"
       ],
       "sources": [
         "gsc_28d_query_page",
         "gsc_28d_export",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 2,
+      "impressions_gsc_28d_query_page": 1,
       "impressions_gsc_28d_export": 6,
-      "impressions_gsc_90d_query_page": 33
+      "impressions_gsc_90d_query_page": 23
     },
     {
       "query": "live event production webinar",
-      "impressions": 19,
+      "impressions": 13,
       "clicks": 0,
-      "best_position": 77.1,
+      "best_position": 78.9,
       "pages": [
-        "/programmatic/virtual-event-production-for-saas",
         "/virtual-event-production-for-manufacturing"
       ],
       "sources": [
-        "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 1,
-      "impressions_gsc_90d_query_page": 19
-    },
-    {
-      "query": "production agency definition",
-      "impressions": 19,
-      "clicks": 0,
-      "best_position": 46.3,
-      "pages": [
-        "/programmatic/creative-agency-vs-production-company-for-associations",
-        "/programmatic/creative-agency-vs-production-company-for-community-organizations",
-        "/programmatic/creative-agency-vs-production-company-for-creative-teams",
-        "/programmatic/creative-agency-vs-production-company-why-it-fails",
-        "/programmatic/what-is-creative-agency-vs-production-company"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 19
-    },
-    {
-      "query": "virtual events production",
-      "impressions": 16,
-      "clicks": 0,
-      "best_position": 67.6,
-      "pages": [
-        "/learn/what-is-virtual-event-production",
-        "/programmatic/virtual-event-production-for-saas"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 16
-    },
-    {
-      "query": "audience growth strategy",
-      "impressions": 14,
-      "clicks": 0,
-      "best_position": 19.5,
-      "pages": [
-        "/programmatic/what-is-audience-growth-strategy"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 14
-    },
-    {
-      "query": "webinar production services",
-      "impressions": 9,
-      "clicks": 0,
-      "best_position": 74.2,
-      "pages": [
-        "/programmatic/virtual-event-production-for-saas"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 9
-    },
-    {
-      "query": "narrative strategy",
-      "impressions": 7,
-      "clicks": 0,
-      "best_position": 60.3,
-      "pages": [
-        "/programmatic/what-is-campaign-narrative-strategy"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 7
+      "impressions_gsc_90d_query_page": 13
     },
     {
       "query": "virtual event producer",
-      "impressions": 7,
+      "impressions": 10,
       "clicks": 0,
-      "best_position": 68.4,
+      "best_position": 68,
       "pages": [
         "/programmatic/virtual-event-management"
       ],
@@ -137,50 +63,8 @@
         "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 7,
-      "impressions_gsc_90d_query_page": 7
-    },
-    {
-      "query": "integrated agency definition",
-      "impressions": 6,
-      "clicks": 0,
-      "best_position": 20,
-      "pages": [
-        "/programmatic/integrated-agency-vs-specialist-agencies-for-associations",
-        "/programmatic/integrated-agency-vs-specialist-agencies-for-creative-teams"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 6
-    },
-    {
-      "query": "investor relations event production",
-      "impressions": 6,
-      "clicks": 0,
-      "best_position": 83.8,
-      "pages": [
-        "/investor-event-production"
-      ],
-      "sources": [
-        "gsc_28d_export",
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_28d_export": 3,
-      "impressions_gsc_90d_query_page": 6
-    },
-    {
-      "query": "professional webinar production services",
-      "impressions": 6,
-      "clicks": 0,
-      "best_position": 65.5,
-      "pages": [
-        "/programmatic/virtual-event-production-for-saas"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 6
+      "impressions_gsc_28d_query_page": 10,
+      "impressions_gsc_90d_query_page": 10
     },
     {
       "query": "virtual events checklist",
@@ -198,73 +82,34 @@
       "impressions_gsc_90d_query_page": 5
     },
     {
-      "query": "ai consultant vs automation agency south africa",
+      "query": "investor relations event production",
       "impressions": 4,
       "clicks": 0,
-      "best_position": 36,
+      "best_position": 87,
       "pages": [
-        "/programmatic/ai-consultant-vs-automation-agency-for-community-organizations",
-        "/programmatic/ai-consultant-vs-automation-agency-for-creative-teams",
-        "/programmatic/ai-consultant-vs-automation-agency-for-executive-leadership-teams",
-        "/programmatic/ai-consultant-vs-automation-agency-for-financial-services-teams"
+        "/investor-event-production"
       ],
       "sources": [
+        "gsc_28d_export",
         "gsc_90d_query_page"
       ],
+      "impressions_gsc_28d_export": 3,
       "impressions_gsc_90d_query_page": 4
     },
     {
-      "query": "community ops",
-      "impressions": 4,
-      "clicks": 0,
-      "best_position": 28.3,
-      "pages": [
-        "/programmatic/what-is-community-operations"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 4
-    },
-    {
-      "query": "community programming",
-      "impressions": 4,
-      "clicks": 0,
-      "best_position": 44.3,
-      "pages": [
-        "/programmatic/what-is-community-programming"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 4
-    },
-    {
-      "query": "agency content operations",
+      "query": "event promotion timeline",
       "impressions": 3,
       "clicks": 0,
-      "best_position": 81.5,
+      "best_position": 93.3,
       "pages": [
-        "/content-marketing-operations",
-        "/content-marketing-operations-for-marketing-teams"
+        "/programmatic/event-marketing-strategy-timeline"
       ],
       "sources": [
+        "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_90d_query_page": 3
-    },
-    {
-      "query": "ai marketing workflows",
-      "impressions": 3,
-      "clicks": 0,
-      "best_position": 57,
-      "pages": [
-        "/programmatic/what-is-ai-marketing-workflows"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 3
+      "impressions_gsc_28d_query_page": 3,
+      "impressions_gsc_90d_query_page": 2
     },
     {
       "query": "virtual event checklist",
@@ -314,59 +159,6 @@
       "impressions_gsc_90d_query_page": 3
     },
     {
-      "query": "ai creative workflows",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 55,
-      "pages": [
-        "/programmatic/what-is-ai-creative-workflows"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
-      "query": "community platform vendor evaluation",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 63,
-      "pages": [
-        "/programmatic/community-platform-selection-how-to-compare-vendors",
-        "/programmatic/customer-community-strategy-how-to-compare-vendors"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
-      "query": "content operations system",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 74.5,
-      "pages": [
-        "/programmatic/what-is-ai-content-operations"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
-      "query": "creative strategy consulting",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 31.5,
-      "pages": [
-        "/programmatic/what-is-creative-strategy-consulting"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
       "query": "deliverables for broadcast",
       "impressions": 2,
       "clicks": 0,
@@ -382,55 +174,33 @@
       "impressions_gsc_90d_query_page": 2
     },
     {
-      "query": "how to rebrand a professional services firm",
+      "query": "event marketing timeline",
       "impressions": 2,
       "clicks": 0,
-      "best_position": 69.5,
+      "best_position": 86,
       "pages": [
-        "/programmatic/rebrand-strategy-for-professional-services-firms"
+        "/programmatic/event-marketing-strategy-timeline"
       ],
       "sources": [
+        "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_90d_query_page": 2
+      "impressions_gsc_28d_query_page": 2,
+      "impressions_gsc_90d_query_page": 1
     },
     {
-      "query": "hybrid event timeline",
+      "query": "planning a virtual conference checklist",
       "impressions": 2,
       "clicks": 0,
-      "best_position": 47,
+      "best_position": 80.5,
       "pages": [
-        "/programmatic/hybrid-event-production-timeline"
+        "/programmatic/virtual-event-planning"
       ],
       "sources": [
+        "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
-      "query": "professional services firm rebrand",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 74,
-      "pages": [
-        "/programmatic/rebrand-strategy-for-professional-services-firms"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
-      "query": "professional services rebranding",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 81.5,
-      "pages": [
-        "/programmatic/rebrand-strategy-for-professional-services-firms"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
+      "impressions_gsc_28d_query_page": 2,
       "impressions_gsc_90d_query_page": 2
     },
     {
@@ -464,32 +234,6 @@
       "impressions_gsc_90d_query_page": 2
     },
     {
-      "query": "run of show meaning",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 92,
-      "pages": [
-        "/programmatic/event-run-of-show-for-professional-services-firms"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
-      "query": "strategic creative operations consultancy",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 40,
-      "pages": [
-        "/creative-operations-consultant"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
       "query": "virtual event production checklist",
       "impressions": 2,
       "clicks": 0,
@@ -505,337 +249,12 @@
       "impressions_gsc_90d_query_page": 2
     },
     {
-      "query": "webinar production checklist",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 9,
-      "pages": [
-        "/insights/webinar-production-checklist-for-founders-with-no-time"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
-      "query": "what does a webinar producer do",
-      "impressions": 2,
-      "clicks": 0,
-      "best_position": 87.5,
-      "pages": [
-        "/programmatic/what-is-webinar-production"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 2
-    },
-    {
-      "query": "ai content operations",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 58,
-      "pages": [
-        "/programmatic/what-is-ai-content-operations"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "ai content operations for teams",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 63,
-      "pages": [
-        "/ai-content-operations-for-enterprise-teams"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "ai in production marketing",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 78,
-      "pages": [
-        "/learn/how-ai-is-used-in-marketing"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
       "query": "brand consulting for startups",
       "impressions": 1,
       "clicks": 0,
       "best_position": 98,
       "pages": [
         "/brand-strategy-consulting-for-startups"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "brand deliverables",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 96,
-      "pages": [
-        "/programmatic/startup-brand-strategy-deliverables"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "brand messaging architecture",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 42,
-      "pages": [
-        "/programmatic/what-is-brand-messaging-architecture"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "brand positioning professional services",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 50,
-      "pages": [
-        "/programmatic/brand-positioning-strategy-for-professional-services-firms"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "branding scope of work",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 69,
-      "pages": [
-        "/programmatic/rebrand-strategy-scope-of-work"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "common challenges in virtual broadcast production",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 35,
-      "pages": [
-        "/programmatic/executive-broadcast-production-common-failure-points"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "community management outsourcing",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 54,
-      "pages": [
-        "/programmatic/outsourced-community-management-when-to-hire"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "community operations",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 7,
-      "pages": [
-        "/programmatic/what-is-community-operations"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "community operations meaning",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 16,
-      "pages": [
-        "/programmatic/what-is-community-operations"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "community platform definition",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 95,
-      "pages": [
-        "/programmatic/what-is-community-platform-selection"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "content marketing ops",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 8,
-      "pages": [
-        "/programmatic/what-is-content-marketing-operations"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "creative and production",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 45,
-      "pages": [
-        "/programmatic/what-is-creative-agency-vs-production-company"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "creative operations process",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 75,
-      "pages": [
-        "/creative-operations-process"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "customer community strategy checklist",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 3,
-      "pages": [
-        "/programmatic/customer-community-strategy-checklist"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "enterprise hybrid event production partner",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 11,
-      "pages": [
-        "/programmatic/hybrid-event-production-for-enterprise-teams"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "event run of show meaning",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 61,
-      "pages": [
-        "/programmatic/event-run-of-show-for-professional-services-firms"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "how do i compare vendors for positioning testing",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 7,
-      "pages": [
-        "/programmatic/brand-positioning-strategy-how-to-compare-vendors"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "hybrid event planning timeline",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 73,
-      "pages": [
-        "/programmatic/hybrid-event-production-timeline"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "in-house agency operating model",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 43,
-      "pages": [
-        "/programmatic/community-building-for-brands-vs-in-house-team"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "marketing roi consulting",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 52,
-      "pages": [
-        "/programmatic/marketing-strategy-consulting-roi-factors"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "messaging architecture",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 90,
-      "pages": [
-        "/programmatic/what-is-brand-messaging-architecture"
       ],
       "sources": [
         "gsc_90d_query_page"
@@ -858,23 +277,10 @@
       "impressions_gsc_90d_query_page": 1
     },
     {
-      "query": "outsourced webinar production",
+      "query": "planning a virtual event checklist",
       "impressions": 1,
       "clicks": 0,
-      "best_position": 97,
-      "pages": [
-        "/programmatic/virtual-event-production-for-saas"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "planning a virtual conference checklist",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 80,
+      "best_position": 76,
       "pages": [
         "/programmatic/virtual-event-planning"
       ],
@@ -886,42 +292,18 @@
       "impressions_gsc_90d_query_page": 1
     },
     {
-      "query": "professional services brand positioning",
+      "query": "virtual conference planning checklist",
       "impressions": 1,
       "clicks": 0,
-      "best_position": 53,
+      "best_position": 77,
       "pages": [
-        "/programmatic/brand-positioning-strategy-for-professional-services-firms"
+        "/programmatic/virtual-event-planning"
       ],
       "sources": [
+        "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "professional webinar production",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 82,
-      "pages": [
-        "/programmatic/virtual-event-production-for-saas"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "rebrand professional services firm",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 79,
-      "pages": [
-        "/programmatic/rebrand-strategy-for-professional-services-firms"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
+      "impressions_gsc_28d_query_page": 1,
       "impressions_gsc_90d_query_page": 1
     },
     {
@@ -940,45 +322,6 @@
       "impressions_gsc_90d_query_page": 1
     },
     {
-      "query": "virtual summit producer",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 86,
-      "pages": [
-        "/programmatic/virtual-summit-production-consultant"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "webinar production cost",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 39,
-      "pages": [
-        "/programmatic/webinar-production-cost"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "westpeak consultants",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 96,
-      "pages": [
-        "/"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
       "query": "westwind productions",
       "impressions": 1,
       "clicks": 0,
@@ -992,23 +335,10 @@
       "impressions_gsc_90d_query_page": 1
     },
     {
-      "query": "what is a narrative strategy",
+      "query": "what does a webinar producer do",
       "impressions": 1,
       "clicks": 0,
-      "best_position": 65,
-      "pages": [
-        "/programmatic/what-is-campaign-narrative-strategy"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "what is a produced webinar",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 76,
+      "best_position": 88,
       "pages": [
         "/programmatic/what-is-webinar-production"
       ],
@@ -1016,35 +346,9 @@
         "gsc_90d_query_page"
       ],
       "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "what is a run of show?",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 72,
-      "pages": [
-        "/programmatic/event-run-of-show-for-saas-companies"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "what is community operations",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 22,
-      "pages": [
-        "/programmatic/what-is-community-operations"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
     }
   ],
-  "dropped_count": 16,
+  "dropped_count": 17,
   "dropped": [
     {
       "query": "virtual event production companies",
@@ -1100,6 +404,11 @@
       "query": "virtual event planning",
       "from": "data/seo/priority_queries.json",
       "reason": "no Search Console impression in any measured window; trusted_semrush_connected_review volume 1000/mo is an estimate, not a measurement"
+    },
+    {
+      "query": "webinar production services",
+      "from": "data/demand/measured_demand.json",
+      "reason": "no Search Console impression in any measured window; semrush_keyword_magic record is an estimate, not a measurement"
     },
     {
       "query": "hybrid event production company",
