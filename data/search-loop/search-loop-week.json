@@ -2,7 +2,7 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "virtualagency-os.com",
-  "generated_at": "2026-11-30T22:51:06.446Z",
+  "generated_at": "2026-12-02T07:11:17.977Z",
   "state": "running",
   "published": 2,
   "indexed": 0,
@@ -30,11 +30,7 @@
   },
   "notes": [
     "not read: AI answer misses (Boss OS does not know virtualagency-os.com (HTTP 404)); could not tell this run",
-    "cap: up from 25 to 28: Google impressions 62 in the last 28 days beat 39 in the 28 before",
-    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200",
-    "reshape of /questions/project-plan-for-event-planning-example left as it was: filler: \"what should you decide first about virtual event\" appears 4 times"
+    "BUILD published 0 of quota 10: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -70,7 +66,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 8
+    "could_not_tell": 7
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -79,5 +75,5 @@
     "queued": []
   },
   "seeds": "not read: this site has no seeds in its config",
-  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/46530969310"
+  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/46830486742"
 }
