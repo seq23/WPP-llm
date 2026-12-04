@@ -86,10 +86,19 @@ const { klass, noindex } = policy.classify();
 const recorded = new Set(JSON.parse(fs.readFileSync(policy.PROTECTED_FILE, 'utf8')));
 const frozenRoutes = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/release/frozen_output_registry.json'), 'utf8')).pages.map((p) => p.route));
 const gainer = noindex.find((r) => frozenRoutes.has(r) && /noindex/i.test(robotsIn(ROOT, r)));
-const loser = klass.find((r) => recorded.has(r) && !policy.hasMeasuredDemand(r) && policy.impressionsFor(r) > 0);
+// Case 3's subject: a recorded-protected class route with no measured demand,
+// so the sticky FINAL_protected.json record is the only thing that can keep it
+// indexed once its impressions are gone. Prefer one that still has impressions
+// (the stage strips them, exercising the roll-off itself); when every such
+// route has already rolled off, as on 2 Dec 2026 (ed199216a: the 90-day GSC
+// window fell from 88 rows to 22 and all 54 recorded class routes reached zero),
+// the route is already in the post-roll-off state this case pins. Requiring an
+// impression made the case examine zero items on a data change, not a commit.
+const stickyOnly = klass.filter((r) => recorded.has(r) && !policy.hasMeasuredDemand(r));
+const loser = stickyOnly.find((r) => policy.impressionsFor(r) > 0) || stickyOnly[0];
 check(klass.length > 0, 'zero audience-permutation routes examined');
 check(!!gainer, 'no noindex route on disk to promote - case 2 examined zero items');
-check(!!loser, 'no recorded-protected, impression-only route - case 3 examined zero items');
+check(!!loser, 'no recorded-protected class route without measured demand - case 3 examined zero items');
 
 // --- temp copy of everything the policy and applier read ----------------------
 function stage() {
@@ -179,6 +188,9 @@ if (gainer && loser) {
     editSignals(b, (recs) => recs.filter((rec) => slugOf((() => {
       try { return new URL(String(rec.target_route)).pathname; } catch { return String(rec.target_route || ''); }
     })()) !== slug));
+    const left = JSON.parse(fs.readFileSync(path.join(b, 'data/signals/gsc_query_signals.json'), 'utf8')).records
+      .filter((rec) => slugOf(String(rec.target_route || '').replace(/^https?:\/\/[^/]+/, '')) === slug);
+    check(left.length === 0, `case 3 stage still holds ${left.length} Search Console record(s) for ${loser}; the roll-off was not simulated`);
     const r = runApply(b);
     check(r.status === 0, `applier threw when ${loser} rolled out of the GSC window: ${(r.stderr || '').slice(0, 300)}`);
     check(!/noindex/i.test(robotsIn(b, loser)), `${loser} is on FINAL_protected.json but was noindexed when its impressions rolled off`);
