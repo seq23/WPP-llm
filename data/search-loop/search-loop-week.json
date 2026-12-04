@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "virtualagency-os.com",
-  "generated_at": "2026-12-03T11:57:25.004Z",
+  "generated_at": "2026-12-04T18:16:55.748Z",
   "state": "running",
-  "published": 2,
+  "published": 1,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 454,
+  "ai_bot_hits": 526,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -20,6 +20,48 @@
       "strengthen": "https://virtualagency-os.com/programmatic/live-stream-production-company",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-30"
+    },
+    {
+      "query": "virtual event management company",
+      "strengthen": "https://virtualagency-os.com/programmatic/virtual-events-management",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "small business virtual event production",
+      "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-production-examples",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "virtual event video production service",
+      "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-production-examples",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "hybrid event production finland",
+      "strengthen": "https://virtualagency-os.com/programmatic/hybrid-event-production-examples",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "hybrid event production company europe",
+      "strengthen": "https://virtualagency-os.com/programmatic/hybrid-event-production-company",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "hybrid event production louisville",
+      "strengthen": "https://virtualagency-os.com/programmatic/hybrid-event-production-examples",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "virtual event program planning",
+      "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-planning-examples",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-04"
     }
   ],
   "cap": {
@@ -30,7 +72,8 @@
   },
   "notes": [
     "not read: AI answer misses (Boss OS does not know virtualagency-os.com (HTTP 404)); could not tell this run",
-    "BUILD published 0 of quota 10: 1 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "BUILD distinct gate: 7 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 10: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -66,7 +109,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 7
+    "could_not_tell": 6
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -75,5 +118,5 @@
     "queued": []
   },
   "seeds": "not read: this site has no seeds in its config",
-  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/47100764757"
+  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/47395905683"
 }
