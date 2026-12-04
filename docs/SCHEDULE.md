@@ -12,7 +12,7 @@ schedule); see the notes below for what moved.
 | Entity Backlink Watch | `entity-backlink-watch.yml` | Thu 08:00 CT | `0 8 * * 4` |
 | Query Intelligence - GSC Gemini and $0 Signals | `query-intelligence.yml` | every day 02:10, 14:10 CT | `10 2,14 * * *` |
 | Search Loop (shared engine `seq23/search-loop@v1`) | `search-loop.yml` | every day 03:35 CT, plus the engine's fixed 0–39 min stagger | `35 3 * * *` |
-| Search Repair and Retest - Diagnose, Bounded Repair, Delayed Retest | `search-repair-retest.yml` | every day 05:40 CT | `40 5 * * *` |
+| Search Repair and Retest - Diagnose, Bounded Repair, Delayed Retest | `search-repair-retest.yml` | Tue 05:40 CT | `40 5 * * 2` |
 | Bounded Self-Healing | `self-heal.yml` | Wed 10:30 CT | `30 10 * * 3` |
 
 ## Weekly windows
