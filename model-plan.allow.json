@@ -1,0 +1,7 @@
+{
+  "allow": [
+    { "glob": "scripts/llm_citation_probe.mjs", "group": "C", "reason": "citation probe: the answer engine model is what is measured" },
+    { "glob": "scripts/llm/test_free_router.js", "group": "D", "reason": "free router tests with stub plans and fake model ids" },
+    { "glob": "data/**/*.json", "group": "D", "reason": "recorded SEO runs, queries and observations naming the engine used, not a caller" }
+  ]
+}
