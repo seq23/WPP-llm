@@ -22,11 +22,12 @@ const required = [
 // Callers of a shared reusable workflow carry no steps of their own, so the
 // setup-node/npm-install checks below cannot apply; they get their own, stricter
 // shape check instead. search-loop.yml (owner ruling 1 Nov 2026) replaced
-// programmatic-release.yml: the shared engine stays @v1 and the credential wrapper is pinned by commit.
+// programmatic-release.yml: the credential wrapper is pinned by commit and the engine by its exact
+// release tag, both search-loop v1.18.0 (5 Dec 2026; the floating v1 moved under the site unseen).
 const reusableCallers = {
   'search-loop.yml': {
-    uses: 'seq23/search-loop/.github/workflows/search-loop.yml@00894c9ac41385d33297eee905a6ced10b32acc7',
-    engineRef: 'v1',
+    uses: 'seq23/search-loop/.github/workflows/search-loop.yml@37c69d8df228f305d5c1b7eba15ce86d0c206658',
+    engineRef: 'v1.18.0',
     commitScript: '.github/scripts/search_loop_commit.sh',
   },
 };
