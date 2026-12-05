@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "virtualagency-os.com",
-  "generated_at": "2026-12-04T18:16:55.748Z",
+  "generated_at": "2026-12-05T18:24:15.032Z",
   "state": "running",
   "published": 1,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 526,
+  "ai_bot_hits": 490,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -72,8 +72,8 @@
   },
   "notes": [
     "not read: AI answer misses (Boss OS does not know virtualagency-os.com (HTTP 404)); could not tell this run",
-    "BUILD distinct gate: 7 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 10: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "BUILD published 0 of quota 10: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "NAMED STOP [ZERO_PUBLISHED] virtualagency-os.com: 0 of quota 10 published, run 2 in a row since 2026-12-03; top drop reasons: \"b5 FAQ answer is 28 words\" x1, \"facts: needs at least 2 distinct sources whose URLs answered 200\" x1, \"no search left to try: each was built, dropped recently or is off-language\" x1. Fix the top reason (the site config or the engine); the ledger of this run is committed and the next run retries."
   ],
   "lanes": {
     "ratio": {
@@ -117,6 +117,26 @@
     "confirmed": 0,
     "queued": []
   },
+  "zero_published": {
+    "runs": 2,
+    "since": "2026-12-03",
+    "quota": 10,
+    "reasons": [
+      {
+        "reason": "b5 FAQ answer is 28 words",
+        "count": 1
+      },
+      {
+        "reason": "facts: needs at least 2 distinct sources whose URLs answered 200",
+        "count": 1
+      },
+      {
+        "reason": "no search left to try: each was built, dropped recently or is off-language",
+        "count": 1
+      }
+    ],
+    "red": true
+  },
   "seeds": "not read: this site has no seeds in its config",
-  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/47395905683"
+  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/47553118364"
 }

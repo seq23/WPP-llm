@@ -1,4 +1,30 @@
 {
-  "last_check": "2026-12-04",
-  "history": []
+  "last_check": "2026-12-05",
+  "history": [],
+  "zero_published": {
+    "since": "2026-12-03",
+    "runs": 2,
+    "last_at": "2026-12-05T18:24:15.032Z",
+    "quota": 10,
+    "drop_reasons": {
+      "b5 FAQ answer is 28 words": 1,
+      "facts: needs at least 2 distinct sources whose URLs answered 200": 1,
+      "no search left to try: each was built, dropped recently or is off-language": 1
+    },
+    "reasons": [
+      {
+        "reason": "b5 FAQ answer is 28 words",
+        "count": 1
+      },
+      {
+        "reason": "facts: needs at least 2 distinct sources whose URLs answered 200",
+        "count": 1
+      },
+      {
+        "reason": "no search left to try: each was built, dropped recently or is off-language",
+        "count": 1
+      }
+    ],
+    "seeded_from": "pages.json"
+  }
 }
