@@ -3,8 +3,9 @@
 /**
  * Zero-paid-LLM guard. Owner policy, 11 Oct 2026: "nothing should be paid ...
  * cut the probes and make them free." Fails red when:
- *   A. config/llm_routing.json holds a model not priced $0/$0 in its committed
- *      pricing snapshot, lacks a snapshot date, or allows cost / paid fallback;
+ *   A. config/llm_routing.json allows cost / paid fallback, or lists models of
+ *      its own (they come only from the model plan via search-loop/free-reader);
+ *      the router stops reading the plan or carries a model id / provider URL;
  *   B. any script talks to a model provider directly instead of through the
  *      free router - unless it is a registered paid probe lane that carries
  *      paidProbeGate / paid_probe_gate;
@@ -41,23 +42,16 @@ if (cfg) {
   const pol = cfg.policy || {};
   if (pol.max_cost_usd !== 0) fail('policy.max_cost_usd must be exactly 0');
   if (pol.paid_fallback !== false) fail('policy.paid_fallback must be false');
-  if (!/^https:\/\/openrouter\.ai\/api\/v1\/chat\/completions$/.test(cfg.endpoint || '')) fail('endpoint must be the OpenRouter chat completions URL');
-  const snap = cfg.pricing_snapshot || {};
-  if (!/^\d{4}-\d{2}-\d{2}/.test(String(snap.fetched_at || ''))) fail('pricing_snapshot.fetched_at must be a date');
-  const models = cfg.free_models || [];
-  if (models.length < 3 || models.length > 4) fail(`free_models must hold 3-4 ordered models, holds ${models.length}`);
-  for (const m of models) {
-    const p = (snap.models || {})[m];
-    if (!p) { fail(`free model ${m} has no pricing snapshot row`); continue; }
-    if (String(p.prompt) !== '0' || String(p.completion) !== '0' || (p.request !== undefined && String(p.request) !== '0')) fail(`model ${m} is not $0 in the snapshot (prompt ${p.prompt}, completion ${p.completion})`);
-    if (!(Number(p.context_length) >= 32768)) fail(`model ${m} has context under 32k`);
-  }
+  // The model plan (boss-os chains.json, read by search-loop/free-reader) is the only
+  // model list: a list or pricing snapshot here would be a second source of truth.
+  for (const k of ['free_models', 'models', 'pricing_snapshot', 'endpoint']) if (k in cfg) fail(`config/llm_routing.json carries "${k}": models come only from the model plan via search-loop/free-reader; remove it`);
 }
 const lanes = (cfg && cfg.paid_probe_lanes) || [];
 const consumers = (cfg && cfg.free_router_consumers) || [];
 for (const r of ROUTERS.filter(exists)) {
   const src = read(r);
-  if (!/max_price/.test(src) || !/FREE_ROUTER_COST_VIOLATION/.test(src) || !/OPENROUTER_KEY_DISABLED_OR_INVALID/.test(src)) fail(`${r} lost its max_price / cost-violation / key-stop guard`);
+  if (!/import\('search-loop\/free-reader'\)|from 'search-loop\/free-reader'/.test(src) || !/FREE_ROUTER_COST_VIOLATION/.test(src)) fail(`${r} no longer reads the model plan through search-loop/free-reader, or lost its cost-violation guard`);
+  if (/[\w.-]+\/[\w.-]+:free\b/.test(src) || PROVIDER_URL.test(src)) fail(`${r} carries its own model id or provider URL; models and endpoints come only from the model plan`);
 }
 if (!exists(ROUTERS[0]) && !exists(ROUTERS[1])) fail('no free router found under scripts/llm/');
 
@@ -192,4 +186,4 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`zero-paid-llm OK: ${(cfg.free_models || []).length} free models (snapshot ${cfg.pricing_snapshot.fetched_at}), ${lanes.length} probe lane(s) dispatch-only behind confirm_paid, ${consumers.length} free-router consumer(s), ${files.length} scripts and ${wfs.length} workflows scanned.`);
+console.log(`zero-paid-llm OK: models from the model plan (search-loop/free-reader), no repo model list, ${lanes.length} probe lane(s) dispatch-only behind confirm_paid, ${consumers.length} free-router consumer(s), ${files.length} scripts and ${wfs.length} workflows scanned.`);
