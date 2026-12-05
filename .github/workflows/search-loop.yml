@@ -1,6 +1,6 @@
 name: Search Loop
 
-# The shared search growth engine (seq23/search-loop, pinned exactly @v1.18.0: the shared model plan picks the free model), owner ruling 1 Nov 2026.
+# The shared search growth engine (seq23/search-loop, pinned exactly to v1.18.0 (its commit in uses:, the tag in engine_ref): the shared model plan picks the free model), owner ruling 1 Nov 2026.
 # It replaces this repo's own find/build/repair lanes (query-intelligence,
 # programmatic-release, search-repair-retest): find easy searches weekly, publish
 # one gated page per search daily under /questions/ (published straight away),
@@ -53,7 +53,7 @@ jobs:
     needs: runtime
     # A pull request's config check runs whatever the pause state (it never publishes).
     if: github.event_name == 'pull_request' || needs.runtime.outputs.allowed == 'true'
-    uses: seq23/search-loop/.github/workflows/search-loop.yml@v1.18.0
+    uses: seq23/search-loop/.github/workflows/search-loop.yml@37c69d8df228f305d5c1b7eba15ce86d0c206658
     with:
       open_loops_business: west-peek
       engine_ref: v1.18.0
