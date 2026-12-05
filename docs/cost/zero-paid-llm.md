@@ -16,13 +16,17 @@ Validators touched: `faux_trace_all_workflows.py` was brittle (it required `GEMI
 
 ## How free is enforced
 
-- `config/llm_routing.json`: ordered $0/$0 model list, pricing snapshot (fetched 2026-10-11 from the unauthenticated `https://openrouter.ai/api/v1/models`), `policy.max_cost_usd: 0`, `paid_fallback: false`.
-- `scripts/llm/free_router.*`: the only code allowed to call a model. Every request carries `provider.max_price = 0` (OpenRouter refuses paid endpoints), `usage.cost` is read back and a non-zero cost throws `FREE_ROUTER_COST_VIOLATION` (the run fails). Every call prints `FREE_LLM_RECEIPT {...}` with `outcome`, `model`, `cost_usd`, `key_label` and `key_info` (label, limit, usage, is_free_tier, limit_remaining from `GET /api/v1/auth/key`; never the key).
-- Named stops, exit 0: `FREE_ROUTER_NO_KEY`, `OPENROUTER_KEY_DISABLED_OR_INVALID` ("OpenRouter key disabled or invalid; free routing needs an enabled key with a $0 limit"), `NO_FREE_MODEL_ANSWERED`. There is no paid fallback.
+- `config/llm_routing.json`: `policy.max_cost_usd: 0`, `paid_fallback: false`, and no model list (a `free_models`, `models`, `pricing_snapshot` or `endpoint` key there is refused by the router and the guard). The models come only from the model plan, boss-os `src/shared/models/chains.json` (her yes 4 Dec 2026), read at run time by the shared reader `search-loop/free-reader`.
+- `scripts/llm/free_router.js`: the only code allowed to call a model, a thin call to `search-loop/free-reader`. The caller names the plan kind: 4 (page drafting, `rewrite_kept_pages.js`) or 3 (reading and short answers, the prompt panel). The reader walks that kind's $0 lanes only (Gemini free keys, OpenRouter `:free` models with `provider.max_price` 0); a reported cost or an answer from a model off the plan throws `FREE_ROUTER_COST_VIOLATION` (the run fails). Every call prints `FREE_LLM_RECEIPT {...}` with `outcome`, `kind`, `lane`, `model` and `cost_usd`.
+- Named stops, exit 0, from the reader: `FREE_MODEL_KEY_MISSING`, `NO_FREE_MODEL`, `MODEL_TIME_BUDGET`, `MODEL_PLAN_UNREADABLE` (there is no default list). There is no paid fallback. `node scripts/llm/free_router.js --selftest` first checks that the plan reads and kinds 3 and 4's OpenRouter models are still $0 (an unreadable plan or a model turned paid exits 1), then makes one marked TEST read.
 - Paid probe lanes call `paidProbeGate()` and stop with `PAID_PROBE_DISABLED_BY_OWNER_POLICY` unless `CONFIRM_PAID=true`, which only `.github/workflows/paid-citation-probe.yml` sets, and only when dispatched with `confirm_paid: true` (default false). That workflow has no schedule.
-- Guard: `validate_zero_paid_llm.js` (`npm run validate:zero-paid-llm`, in the `ci.yml` merge gate). It fails on a non-$0 model or undated snapshot, any script calling a provider outside the router, a probe lane with a schedule or without `confirm_paid`, a scheduled workflow passing a non-router model key or naming a paid model, or `OPENROUTER_API_KEY` given to a step that runs no registered free-router consumer. Each check was proven to fail once against a mutated copy.
+- Guard: `validate_zero_paid_llm.js` (`npm run validate:zero-paid-llm`, in the `ci.yml` merge gate). It fails on a model list in the config, a router that stops reading the plan or carries its own model id, any script calling a provider outside the router, a probe lane with a schedule or without `confirm_paid`, a scheduled workflow passing a non-router model key or naming a paid model, or `OPENROUTER_API_KEY` given to a step that runs no registered free-router consumer. Each check was proven to fail once against a mutated copy.
 
-## Free models (ordered fallback)
+## Free models
+
+The free list is the model plan's, not this repo's: change `models.openrouter_free` or `models.gemini_free` in boss-os `src/shared/models/chains.json` and every site picks it up on its next run. The sections below are the history of the list this repo kept before 5 Dec 2026.
+
+### Before 5 Dec 2026 (ordered fallback)
 
 Re-ordered 2026-10-16 after `NO_FREE_MODEL_ANSWERED` stopped the prompt panel on 13 and 16 Oct (receipts: nemotron ultra/super `empty`, ultra timeout, gemma-4-31b 429, `openrouter/free` `empty`).
 
@@ -33,7 +37,7 @@ Re-ordered 2026-10-16 after `NO_FREE_MODEL_ANSWERED` stopped the prompt panel on
 
 Dropped: `openrouter/free` (empty in both stops). Excluded: `thinkingmachines/inkling:free` (403 "only available on agentic harnesses").
 
-## How the route keeps answering
+### How the old route kept answering
 
 - **Reasoning models:** nemotron spends `max_tokens` on a hidden trace and can return empty content (`finish_reason: length`). The first request asks `reasoning: {effort: low, exclude: true}`; an empty answer is retried once on the same model with `reasoning: {enabled: false}`. Empty attempts record `finish_reason` and `reasoning_chars` in the receipt.
 - **429:** `Retry-After` (header, or OpenRouter's error metadata) is waited out once per model when it is 30s or less; otherwise the next model.

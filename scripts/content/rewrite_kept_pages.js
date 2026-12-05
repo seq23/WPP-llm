@@ -120,8 +120,8 @@ async function rewrite(route) {
   let feedback = null;
   let last = null;
   for (let i = 0; i < ATTEMPTS; i += 1) {
-    const r = await freeChat({ messages: prompt(ctx, feedback), max_tokens: 8000, temperature: 0.4, purpose: `rewrite:${route}`, timeoutMs: 180000 });
-    if (!r.ok) { last = { stop: r.stop }; if (r.stop === 'OPENROUTER_KEY_DISABLED_OR_INVALID' || r.stop === 'FREE_ROUTER_NO_KEY') throw new Error(r.stop); continue; }
+    const r = await freeChat({ kind: 4, messages: prompt(ctx, feedback), max_tokens: 8000, temperature: 0.4, purpose: `rewrite:${route}`, totalBudgetMs: 180000 });
+    if (!r.ok) { last = { stop: r.stop }; if (r.stop !== 'NO_FREE_MODEL' && r.stop !== 'MODEL_TIME_BUDGET') throw new Error(r.stop); continue; }
     const page = parse(r.content);
     if (!page) { feedback = 'the output was not valid JSON or was cut off: return only the JSON object, complete, and keep the total under 1,000 words'; last = { fails: ['NOT_JSON'], model: r.model }; continue; }
     const q = check(page, { allowedFacts: FACTS });

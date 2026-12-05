@@ -2,17 +2,17 @@
 /**
  * Free-only LLM router. Owner policy, 11 Oct 2026: "nothing should be paid".
  *
- * Every model call in this repo goes through here, and here only reaches
- * OpenRouter models priced $0/$0 (config/llm_routing.json, with the pricing
- * snapshot it was chosen from). Three independent guards keep it free:
- *   1. the model list holds only snapshot-priced $0 models (validated in CI);
- *   2. every request carries provider.max_price = 0, so OpenRouter itself
- *      refuses to route to a paid endpoint;
- *   3. usage.cost is read back on every answer and a non-zero cost throws
- *      FREE_ROUTER_COST_VIOLATION (the run fails loudly).
- * When no free model answers it returns a named stop and never falls back to a
- * paid model. A disabled or invalid key is its own named stop, distinct from
- * "no free model answered", so a receipt can never confuse the two.
+ * Every model call in this repo goes through here. Which models run is the
+ * model plan (boss-os src/shared/models/chains.json, her yes 4 Dec 2026), read
+ * by the shared free reader (search-loop/free-reader): the caller names a kind
+ * (3 reading and short answers, 4 page drafting) and the reader walks that
+ * kind's $0 lanes only, first to last. This file lists no models of its own and
+ * config/llm_routing.json may not list any (assertFreeConfig refuses it).
+ *
+ * When no free model answers it returns the reader's named stop (NO_FREE_MODEL,
+ * FREE_MODEL_KEY_MISSING, MODEL_PLAN_UNREADABLE, ...) and generates nothing. A
+ * non-zero reported cost, or an answer from a model off the plan, throws
+ * FreeRouterCostViolation (FREE_ROUTER_COST_VIOLATION) and fails the run.
  *
  * Paid observation lanes (citation probes, live search observers) are off by
  * owner policy; paidProbeGate() is the single switch that lets one run only
@@ -22,8 +22,8 @@ const fs = require('fs');
 const path = require('path');
 
 const CONFIG_REL = 'config/llm_routing.json';
-const KEY_STOP = 'OPENROUTER_KEY_DISABLED_OR_INVALID';
-const KEY_STOP_DETAIL = 'OpenRouter key disabled or invalid; free routing needs an enabled key with a $0 limit';
+const KINDS = { 3: 'reading', 4: 'public_bulk' };
+const MODEL_LIST_KEYS = ['free_models', 'models', 'pricing_snapshot'];
 
 class FreeRouterCostViolation extends Error {}
 
@@ -32,18 +32,15 @@ function loadConfig(root) {
   return JSON.parse(fs.readFileSync(path.join(base, CONFIG_REL), 'utf8'));
 }
 
+// A $0 policy with no model list of its own: the plan is the only model list.
 function assertFreeConfig(cfg) {
   if (!cfg || !cfg.policy || cfg.policy.max_cost_usd !== 0 || cfg.policy.paid_fallback !== false) {
     throw new FreeRouterCostViolation('FREE_ROUTER_COST_VIOLATION: config/llm_routing.json policy must be max_cost_usd 0 and paid_fallback false');
   }
-  const snap = (cfg.pricing_snapshot && cfg.pricing_snapshot.models) || {};
-  for (const m of cfg.free_models || []) {
-    const p = snap[m];
-    if (!p || String(p.prompt) !== '0' || String(p.completion) !== '0') {
-      throw new FreeRouterCostViolation(`FREE_ROUTER_COST_VIOLATION: ${m} is not priced $0/$0 in the committed snapshot`);
-    }
+  const listed = MODEL_LIST_KEYS.filter((k) => k in cfg);
+  if (listed.length) {
+    throw new FreeRouterCostViolation(`FREE_ROUTER_COST_VIOLATION: config/llm_routing.json lists models (${listed.join(', ')}); the model plan (boss-os chains.json) is the only model list`);
   }
-  if (!(cfg.free_models || []).length) throw new FreeRouterCostViolation('FREE_ROUTER_COST_VIOLATION: no free models configured');
 }
 
 function emit(receipt) {
@@ -51,154 +48,59 @@ function emit(receipt) {
   if (receipt.stop) console.log(`NAMED_STOP: ${receipt.stop} - ${receipt.stop_detail}`);
 }
 
-function isKeyRefusal(status, message) {
-  if (status === 401) return true;
-  return status === 403 && /key|disabled|limit|credit|unauthori[sz]ed/i.test(String(message || '')) && !/model|provider|region/i.test(String(message || ''));
-}
+let readerModule = null;
+const loadReader = () => (readerModule ||= import('search-loop/free-reader'));
 
-// GET /api/v1/auth/key once per process. Only label, limit, usage,
-// is_free_tier and limit_remaining are kept - never the key itself - so every
-// receipt names which key (and whose account) answered.
-const KEY_FIELDS = ['label', 'limit', 'usage', 'is_free_tier', 'limit_remaining'];
-let keyCheck = null;
-async function checkKey(key, timeoutMs) {
-  if (keyCheck) return keyCheck;
+/**
+ * One read on the plan's kind. Returns { ok: true, content, model, lane, kind, receipt }
+ * or { ok: false, stop, receipt }. Throws FreeRouterCostViolation on any cost.
+ * `read` and `plan` are for tests (a stub plan keeps them off the network).
+ */
+async function freeChat({ kind, messages, max_tokens = 1500, temperature = 0.2, purpose = 'unspecified', totalBudgetMs, env = process.env, root, fetchImpl = globalThis.fetch, plan, read } = {}) {
+  if (kind !== 3 && kind !== 4) throw new Error(`freeChat: kind must be 3 (reading) or 4 (page drafting), got ${JSON.stringify(kind)}`);
+  assertFreeConfig(loadConfig(root));
+  const reader = await loadReader();
+  const doRead = read || reader.freeRead;
+  const receipt = { purpose, policy: 'free_only', max_cost_usd: 0, kind, at: new Date().toISOString(), outcome: null, lane: null, model: null, cost_usd: null, attempts: [] };
+  let r;
   try {
-    const r = await fetch('https://openrouter.ai/api/v1/auth/key', { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(timeoutMs) });
-    const raw = await r.text().catch(() => '');
-    let data = {};
-    try { data = (JSON.parse(raw) || {}).data || {}; } catch { data = {}; }
-    const info = {};
-    for (const f of KEY_FIELDS) info[f] = data[f] === undefined ? null : data[f];
-    keyCheck = { ok: !isKeyRefusal(r.status, raw), http_status: r.status, info };
+    r = await doRead({ kind, messages, maxTokens: max_tokens, temperature, env, fetchImpl, plan, ...(totalBudgetMs ? { callMs: totalBudgetMs } : {}) });
   } catch (e) {
-    keyCheck = { ok: true, http_status: null, info: null, note: `key preflight unreachable: ${e.message}` };
-  }
-  return keyCheck;
-}
-
-// Reasoning models (nemotron-3-*) spend completion tokens on a hidden
-// reasoning trace before the answer; with a long prompt the trace can use the
-// whole max_tokens budget and the answer comes back empty (finish_reason
-// "length", message.content null). That was the 13 + 16 Oct 2026
-// NO_FREE_MODEL_ANSWERED stops. So the first request asks for low reasoning
-// effort with the trace excluded, and an empty answer is retried once on the
-// same model with reasoning switched off.
-const REASONING_FIRST = { effort: 'low', exclude: true };
-const REASONING_OFF = { enabled: false };
-const RATE_LIMIT_MAX_WAIT_MS = 30000;
-const DEFAULT_TOTAL_BUDGET_MS = 300000; // panel + selftest + the rest must fit the 13-min query-intelligence job timeout
-
-function textOf(content) {
-  if (Array.isArray(content)) return content.map((p) => (typeof p === 'string' ? p : (p && p.text) || '')).join('');
-  return content == null ? '' : String(content);
-}
-
-// Retry-After (seconds or HTTP date), or OpenRouter's X-RateLimit-Reset (epoch ms).
-function retryAfterMs(res, data, now = Date.now()) {
-  const h = (n) => (res && res.headers && typeof res.headers.get === 'function' ? res.headers.get(n) : null);
-  const meta = (data && data.error && data.error.metadata) || {};
-  const ra = h('retry-after') || (meta.headers && (meta.headers['Retry-After'] || meta.headers['retry-after']));
-  if (ra != null && ra !== '') {
-    const secs = Number(ra);
-    if (Number.isFinite(secs)) return Math.max(0, secs * 1000);
-    const at = Date.parse(ra);
-    if (Number.isFinite(at)) return Math.max(0, at - now);
-  }
-  const reset = h('x-ratelimit-reset') || (meta.headers && meta.headers['X-RateLimit-Reset']);
-  if (reset != null && Number.isFinite(Number(reset))) return Math.max(0, Number(reset) - now);
-  return null;
-}
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function freeChat({ messages, max_tokens = 1500, temperature = 0.2, purpose = 'unspecified', timeoutMs = 120000, totalBudgetMs = DEFAULT_TOTAL_BUDGET_MS, env = process.env, root, _sleep = sleep } = {}) {
-  const cfg = loadConfig(root);
-  assertFreeConfig(cfg);
-  const receipt = { purpose, policy: 'free_only', max_cost_usd: 0, at: new Date().toISOString(), outcome: null, model: null, cost_usd: null, key_label: null, key_info: null, attempts: [] };
-  const key = String(env.OPENROUTER_API_KEY || '').trim();
-  const stop = (code, detail, outcome) => { receipt.outcome = outcome; receipt.stop = code; receipt.stop_detail = detail; emit(receipt); return { ok: false, stop: code, receipt }; };
-  if (!key) return stop('FREE_ROUTER_NO_KEY', 'OPENROUTER_API_KEY is not set for this step; no model was called and nothing was paid', 'credential_missing');
-  const kc = await checkKey(key, Math.min(timeoutMs, 20000));
-  receipt.key_label = kc.info ? kc.info.label : null;
-  receipt.key_info = kc.info;
-  if (!kc.ok) return stop(KEY_STOP, `${KEY_STOP_DETAIL} (GET /api/v1/auth/key HTTP ${kc.http_status})`, 'credential_refused');
-  const deadline = Date.now() + totalBudgetMs;
-  const call = async (model, reasoning) => {
-    const res = await fetch(cfg.endpoint, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ model, messages, max_tokens, temperature, reasoning, usage: { include: true }, provider: { max_price: { prompt: 0, completion: 0, request: 0 } } }),
-      signal: AbortSignal.timeout(Math.max(1000, Math.min(timeoutMs, deadline - Date.now()))),
-    });
-    // Read the body inside the same timeout. OpenRouter sends headers early on
-    // a slow generation, so fetch() resolves and the abort lands in the body
-    // read; the old res.json().catch(() => ({})) swallowed it and logged the
-    // timeout as an "empty" answer (16 Oct 17:13 UTC dispatch 38937880841: super "empty" with finish_reason null and no trace).
-    const raw = await res.text();
-    let data;
-    try { data = raw.trim() ? JSON.parse(raw) : {}; } catch { data = { _unparsable: raw.slice(0, 120) }; }
-    return { res, data };
-  };
-  for (const model of cfg.free_models) {
-    let reasoning = REASONING_FIRST;
-    let rateWaited = false;
-    let emptyRetried = false;
-    for (;;) {
-      if (Date.now() >= deadline) { receipt.attempts.push({ model, status: 'skipped', error: 'total time budget spent' }); break; }
-      let res; let data;
-      const t0 = Date.now();
-      try {
-        ({ res, data } = await call(model, reasoning));
-      } catch (e) {
-        receipt.attempts.push({ model, status: 'error', error: String(e.message || e).slice(0, 200), elapsed_ms: Date.now() - t0 });
-        break;
-      }
-      if (!res.ok || data.error) {
-        const msg = String((data.error && data.error.message) || '').slice(0, 200);
-        const attempt = { model, status: 'refused', http_status: res.status, error: msg };
-        if (isKeyRefusal(res.status, msg)) { receipt.attempts.push(attempt); return stop(KEY_STOP, `${KEY_STOP_DETAIL} (HTTP ${res.status} on ${model})`, 'credential_refused'); }
-        // 429: wait out Retry-After once, if it fits the per-wait cap and the total budget.
-        const waitMs = res.status === 429 ? retryAfterMs(res, data) : null;
-        if (res.status === 429 && !rateWaited && waitMs !== null && waitMs <= RATE_LIMIT_MAX_WAIT_MS && Date.now() + waitMs < deadline) {
-          attempt.retry_after_ms = waitMs;
-          receipt.attempts.push(attempt);
-          rateWaited = true;
-          await _sleep(waitMs);
-          continue;
-        }
-        receipt.attempts.push(attempt);
-        break; // per-model refusal (403 harness-only, 404, 429, 5xx): next model
-      }
-      const reported = data.usage ? data.usage.cost : undefined;
-      if (reported !== undefined && reported !== null && Number(reported) !== 0) {
-        receipt.attempts.push({ model, status: 'cost_violation', cost_usd: reported });
-        emit(receipt);
-        throw new FreeRouterCostViolation(`FREE_ROUTER_COST_VIOLATION: ${model} reported cost ${reported} USD; the free-only policy allows 0`);
-      }
-      const choice = (data.choices && data.choices[0]) || {};
-      const msgObj = choice.message || {};
-      const content = textOf(msgObj.content);
-      if (!content.trim()) {
-        const reasoningChars = textOf(msgObj.reasoning).length;
-        const nChoices = Array.isArray(data.choices) ? data.choices.length : 0;
-        const attempt = { model, status: nChoices ? 'empty' : 'no_choices', finish_reason: choice.finish_reason || null, reasoning_chars: reasoningChars, reasoning: reasoning === REASONING_OFF ? 'off' : 'low', elapsed_ms: Date.now() - t0 };
-        if (data._unparsable !== undefined) attempt.body = data._unparsable;
-        receipt.attempts.push(attempt);
-        // Only a trace that ate the budget is worth a second try with reasoning off.
-        const traceAte = choice.finish_reason === 'length' || reasoningChars > 0;
-        if (traceAte && !emptyRetried) { emptyRetried = true; reasoning = REASONING_OFF; continue; }
-        break;
-      }
-      receipt.attempts.push({ model, status: 'ok', elapsed_ms: Date.now() - t0 });
-      receipt.outcome = 'free_model_answered';
-      receipt.model = data.model || model;
-      receipt.cost_usd = reported === undefined ? null : Number(reported);
+    if (e instanceof reader.PaidCostError || e?.code === 'PAID_COST_REPORTED') {
+      receipt.outcome = 'cost_violation';
       emit(receipt);
-      return { ok: true, content, model: receipt.model, finish_reason: choice.finish_reason || null, receipt };
+      throw new FreeRouterCostViolation(`FREE_ROUTER_COST_VIOLATION: ${e.message}`);
     }
+    throw e;
   }
-  return stop('NO_FREE_MODEL_ANSWERED', `none of ${cfg.free_models.length} free models answered; no paid fallback exists by owner policy`, 'no_free_model_answered');
+  receipt.attempts = r?.attempts || [];
+  if (!r?.ok) {
+    receipt.outcome = 'no_free_model_answered';
+    receipt.stop = r?.stop || 'NO_FREE_MODEL';
+    receipt.stop_detail = r?.reason || 'the free reader returned no answer; nothing was generated and nothing was paid';
+    emit(receipt);
+    return { ok: false, stop: receipt.stop, receipt };
+  }
+  receipt.outcome = 'free_model_answered';
+  receipt.lane = r.lane;
+  receipt.model = r.model;
+  receipt.cost_usd = 0;
+  emit(receipt);
+  return { ok: true, content: r.text, model: r.model, lane: r.lane, kind, receipt };
+}
+
+// Keyless: the plan reads, each kind is known, and every OpenRouter model it runs
+// is still listed at $0. Anything unreadable is FAIL, never free by default.
+async function checkPlan({ kinds = [3, 4], env = process.env, fetchImpl = globalThis.fetch, check } = {}) {
+  const problems = [];
+  const notes = [];
+  for (const kind of kinds) {
+    let r;
+    try { r = await (check || (await loadReader()).checkFree)({ kind, ping: false, env, fetchImpl }); } catch (e) { problems.push(`kind ${kind}: ${String(e?.message || e)}`); continue; }
+    if (!r?.ok) problems.push(...(r?.problems?.length ? r.problems.map((p) => `kind ${kind}: ${p}`) : [`kind ${kind}: checkFree returned nothing`]));
+    for (const n of r?.notes || []) notes.push(`kind ${kind}: ${n}`);
+  }
+  return { ok: problems.length === 0, problems, notes };
 }
 
 function paidProbeGate(lane, env = process.env) {
@@ -210,10 +112,27 @@ function paidProbeGate(lane, env = process.env) {
   return false;
 }
 
-module.exports = { freeChat, paidProbeGate, retryAfterMs, textOf, loadConfig, assertFreeConfig, FreeRouterCostViolation, KEY_STOP };
+// --selftest: the plan reads and $0 holds for kinds 3 and 4 (an unreadable plan or a
+// model turned paid exits 1), then one marked TEST read on kind 3. A missing key is a
+// named stop and exits 0; a reported cost exits 1.
+async function selftest() {
+  const c = await checkPlan();
+  for (const n of c.notes) console.log(`note: ${n}`);
+  if (!c.ok) {
+    console.log(`FREE_LLM_RECEIPT ${JSON.stringify({ purpose: 'selftest', check: 'plan', outcome: 'plan_check_failed', problems: c.problems })}`);
+    console.error(`NAMED_STOP: FREE_MODEL_CHECK - ${c.problems.join('; ')}`);
+    return 1;
+  }
+  console.log('model plan kinds 3 and 4 read; their OpenRouter models are $0');
+  const r = await freeChat({ kind: 3, purpose: 'selftest', max_tokens: 200, temperature: 0, totalBudgetMs: 120000, messages: [{ role: 'user', content: 'TEST router health ping (an automated check, not a real request). Reply with the single word OK.' }] });
+  if (r.ok) console.log(`free model answered: ${r.lane} ${r.model} (cost $0)`);
+  return 0;
+}
+
+module.exports = { freeChat, checkPlan, paidProbeGate, loadConfig, assertFreeConfig, FreeRouterCostViolation, KINDS };
 
 if (require.main === module && process.argv.includes('--selftest')) {
-  freeChat({ messages: [{ role: 'user', content: 'Reply with the single word OK.' }], max_tokens: 200, temperature: 0, purpose: 'selftest', totalBudgetMs: 120000 })
-    .then(() => process.exit(0))
+  selftest()
+    .then((code) => process.exit(code))
     .catch((e) => { console.error(e.message); process.exit(1); });
 }

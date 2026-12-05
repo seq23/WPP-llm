@@ -12,9 +12,11 @@ Read `~/Brains/west-peek.md` before any work (business facts, priorities, voice,
 ## Cost: nothing paid
 
 **Nothing paid.** Every model call this repository makes goes through the free
-router (`scripts/llm/free_router.js`) on $0 OpenRouter models, with
+router (`scripts/llm/free_router.js`), which asks the model plan (boss-os
+`src/shared/models/chains.json`, kind 3 or 4) through the shared reader
+`search-loop/free-reader`, $0 lanes only, with
 `policy.max_cost_usd` pinned to `0` and `policy.paid_fallback` pinned to `false`
-in `config/llm_routing.json`. No scheduled workflow may carry a paid model, a
+in `config/llm_routing.json`, which lists no models of its own. No scheduled workflow may carry a paid model, a
 non-router model key, or a cost budget.
 
 The one paid lane that still exists — `scripts/llm_citation_probe.mjs` — is
