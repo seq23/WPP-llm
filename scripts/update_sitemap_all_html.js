@@ -30,11 +30,14 @@ const isNoindex = (rel) => /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*
 // sitemap even if a page is ever written at its old path.
 const { parseRedirects } = require('./lib/pages_routing.js');
 const REDIRECTED = new Set(parseRedirects(ROOT).filter((r) => [301, 302, 307, 308].includes(r.status)).map((r) => r.from));
+// A page the prune rule keeps off the site (off-topic or consolidated: lib/prune.js isRedirectedFile) is not
+// deployed, so it is not listed either. The search loop published an off-topic question page on 7 Dec 2026
+// that the sitemap listed while every walker (rightly) skipped it, which failed the page floor.
 // A kept page whose rewrite the free models could not bring over the quality
 // bar is noindex on the live site (scripts/lib/page_finish.js) until a retry is
 // accepted, so it is not submitted either.
 const rewrites = require('./lib/page_rewrites.js');
-const pages = walk(ROOT).filter((rel) => !isNoindex(rel) && !REDIRECTED.has(cleanPath(rel)) && !rewrites.isRefused(cleanPath(rel)) && !require('./lib/prune.js').isNoindexed(cleanPath(rel))).sort();
+const pages = walk(ROOT).filter((rel) => !isNoindex(rel) && !REDIRECTED.has(cleanPath(rel)) && !rewrites.isRefused(cleanPath(rel)) && !require('./lib/prune.js').isNoindexed(cleanPath(rel)) && !require('./lib/prune.js').isRedirectedFile(rel)).sort();
 
 // <lastmod> is a claim to a crawler about when the page changed, so it is
 // derived from the page's own content, not from the build clock. This used to
