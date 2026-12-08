@@ -4,29 +4,29 @@
     "Every measured query is in exactly one family; impressions add up to the measured total. top12 marks the families whose primary page must serve the intent (data/seo/demand_pages.json).",
     "Proven by scripts/validators/validate_demand_families.js (fresh and consistent with measured_targets)."
   ],
-  "measured_targets_generated_at": "2026-12-02T09:25:37.654Z",
+  "measured_targets_generated_at": "2026-12-08T22:39:41.625Z",
   "window": "Search Console, 90 days (plus the 28-day rows), as merged by scripts/build_measured_targets.js",
   "target_count": 22,
-  "impressions_total": 86,
+  "impressions_total": 85,
   "family_count": 28,
   "top_n": 12,
   "top12": [
     "virtual-event-checklist",
-    "webinar-production",
     "virtual-event-production",
-    "investor-event-production",
-    "event-marketing-strategy"
+    "webinar-production",
+    "event-marketing-strategy",
+    "investor-event-production"
   ],
   "families": [
     {
       "family": "brand-navigational",
       "label": "West Peek brand and misspellings",
       "intent": "navigational",
-      "impressions": 27,
+      "impressions": 26,
       "clicks": 0,
       "query_count": 3,
       "best_position": 77,
-      "weighted_position": 78.2,
+      "weighted_position": 78.3,
       "head_query": "west peak",
       "current_page": "/",
       "current_page_resolves_to": "/",
@@ -36,14 +36,14 @@
       "landing_pages": [
         {
           "page": "/",
-          "impressions": 27,
+          "impressions": 26,
           "resolves_to": "/"
         }
       ],
       "queries": [
         {
           "query": "west peak",
-          "impressions": 23,
+          "impressions": 22,
           "best_position": 77.8,
           "pages": [
             "/"
@@ -166,54 +166,6 @@
       "top12": true
     },
     {
-      "family": "webinar-production",
-      "label": "Webinar production services",
-      "intent": "service",
-      "impressions": 14,
-      "clicks": 0,
-      "query_count": 2,
-      "best_position": 78.9,
-      "weighted_position": 79.6,
-      "head_query": "live event production webinar",
-      "current_page": "/virtual-event-production-for-manufacturing",
-      "current_page_resolves_to": "/programmatic/virtual-event-production-for-manufacturing",
-      "primary_route": "/programmatic/webinar-production",
-      "eligible_for_strengthening": true,
-      "landing_pages": [
-        {
-          "page": "/virtual-event-production-for-manufacturing",
-          "impressions": 13,
-          "resolves_to": "/programmatic/virtual-event-production-for-manufacturing"
-        },
-        {
-          "page": "/programmatic/what-is-webinar-production",
-          "impressions": 1,
-          "resolves_to": "/programmatic/what-is-webinar-production"
-        }
-      ],
-      "queries": [
-        {
-          "query": "live event production webinar",
-          "impressions": 13,
-          "best_position": 78.9,
-          "pages": [
-            "/virtual-event-production-for-manufacturing"
-          ]
-        },
-        {
-          "query": "what does a webinar producer do",
-          "impressions": 1,
-          "best_position": 88,
-          "pages": [
-            "/programmatic/what-is-webinar-production"
-          ]
-        }
-      ],
-      "rank": 3,
-      "top12_rank": 2,
-      "top12": true
-    },
-    {
       "family": "virtual-event-production",
       "label": "Virtual event production",
       "intent": "service",
@@ -257,56 +209,92 @@
           ]
         }
       ],
+      "rank": 3,
+      "top12_rank": 2,
+      "top12": true
+    },
+    {
+      "family": "webinar-production",
+      "label": "Webinar production services",
+      "intent": "service",
+      "impressions": 13,
+      "clicks": 0,
+      "query_count": 2,
+      "best_position": 79.5,
+      "weighted_position": 80.2,
+      "head_query": "live event production webinar",
+      "current_page": "/virtual-event-production-for-manufacturing",
+      "current_page_resolves_to": "/programmatic/virtual-event-production-for-manufacturing",
+      "primary_route": "/programmatic/webinar-production",
+      "eligible_for_strengthening": true,
+      "landing_pages": [
+        {
+          "page": "/virtual-event-production-for-manufacturing",
+          "impressions": 12,
+          "resolves_to": "/programmatic/virtual-event-production-for-manufacturing"
+        },
+        {
+          "page": "/programmatic/what-is-webinar-production",
+          "impressions": 1,
+          "resolves_to": "/programmatic/what-is-webinar-production"
+        }
+      ],
+      "queries": [
+        {
+          "query": "live event production webinar",
+          "impressions": 12,
+          "best_position": 79.5,
+          "pages": [
+            "/virtual-event-production-for-manufacturing"
+          ]
+        },
+        {
+          "query": "what does a webinar producer do",
+          "impressions": 1,
+          "best_position": 88,
+          "pages": [
+            "/programmatic/what-is-webinar-production"
+          ]
+        }
+      ],
       "rank": 4,
       "top12_rank": 3,
       "top12": true
     },
     {
-      "family": "deliverables-scope-and-rfp",
-      "label": "Agency deliverables, scope of work and RFP questions",
+      "family": "event-marketing-strategy",
+      "label": "Event marketing strategy, plans and templates",
       "intent": "informational",
       "impressions": 4,
       "clicks": 0,
-      "query_count": 2,
-      "best_position": 92,
-      "weighted_position": 93,
-      "head_query": "deliverables for broadcast",
-      "current_page": "/programmatic/agency-rfp-questions-for-financial-services-teams",
-      "current_page_resolves_to": "/programmatic/virtual-event-production",
-      "primary_route": "/programmatic/agency-rfp-questions",
-      "eligible_for_strengthening": false,
+      "query_count": 1,
+      "best_position": 86.8,
+      "weighted_position": 86.8,
+      "head_query": "event marketing timeline",
+      "current_page": "/programmatic/event-marketing-strategy-timeline",
+      "current_page_resolves_to": "/programmatic/event-marketing-strategy-timeline",
+      "primary_route": "/programmatic/event-marketing-strategy",
+      "eligible_for_strengthening": true,
       "landing_pages": [
         {
-          "page": "/programmatic/agency-rfp-questions-for-financial-services-teams",
-          "impressions": 2,
-          "resolves_to": "/programmatic/virtual-event-production"
-        },
-        {
-          "page": "/programmatic/executive-broadcast-production-deliverables",
-          "impressions": 2,
-          "resolves_to": "/programmatic/executive-broadcast-production-deliverables"
+          "page": "/programmatic/event-marketing-strategy-timeline",
+          "impressions": 4,
+          "resolves_to": "/programmatic/event-marketing-strategy-timeline"
         }
       ],
       "queries": [
         {
-          "query": "deliverables for broadcast",
-          "impressions": 2,
-          "best_position": 92,
+          "query": "event marketing timeline",
+          "impressions": 4,
+          "best_position": 86.8,
           "pages": [
-            "/programmatic/executive-broadcast-production-deliverables"
-          ]
-        },
-        {
-          "query": "questions to ask in a financial rfp",
-          "impressions": 2,
-          "best_position": 94,
-          "pages": [
-            "/programmatic/agency-rfp-questions-for-financial-services-teams"
+            "/programmatic/event-marketing-strategy-timeline"
           ]
         }
       ],
       "rank": 5,
-      "top12": false
+      "top12_rank": 4,
+      "top12": true
     },
     {
       "family": "investor-event-production",
@@ -340,8 +328,55 @@
         }
       ],
       "rank": 6,
-      "top12_rank": 4,
+      "top12_rank": 5,
       "top12": true
+    },
+    {
+      "family": "deliverables-scope-and-rfp",
+      "label": "Agency deliverables, scope of work and RFP questions",
+      "intent": "informational",
+      "impressions": 3,
+      "clicks": 0,
+      "query_count": 2,
+      "best_position": 92,
+      "weighted_position": 93.3,
+      "head_query": "questions to ask in a financial rfp",
+      "current_page": "/programmatic/agency-rfp-questions-for-financial-services-teams",
+      "current_page_resolves_to": "/programmatic/virtual-event-production",
+      "primary_route": "/programmatic/agency-rfp-questions",
+      "eligible_for_strengthening": false,
+      "landing_pages": [
+        {
+          "page": "/programmatic/agency-rfp-questions-for-financial-services-teams",
+          "impressions": 2,
+          "resolves_to": "/programmatic/virtual-event-production"
+        },
+        {
+          "page": "/programmatic/executive-broadcast-production-deliverables",
+          "impressions": 1,
+          "resolves_to": "/programmatic/executive-broadcast-production-deliverables"
+        }
+      ],
+      "queries": [
+        {
+          "query": "questions to ask in a financial rfp",
+          "impressions": 2,
+          "best_position": 94,
+          "pages": [
+            "/programmatic/agency-rfp-questions-for-financial-services-teams"
+          ]
+        },
+        {
+          "query": "deliverables for broadcast",
+          "impressions": 1,
+          "best_position": 92,
+          "pages": [
+            "/programmatic/executive-broadcast-production-deliverables"
+          ]
+        }
+      ],
+      "rank": 7,
+      "top12": false
     },
     {
       "family": "auto-virtual-event-planning",
@@ -375,43 +410,8 @@
           ]
         }
       ],
-      "rank": 7,
-      "top12": false
-    },
-    {
-      "family": "event-marketing-strategy",
-      "label": "Event marketing strategy, plans and templates",
-      "intent": "informational",
-      "impressions": 2,
-      "clicks": 0,
-      "query_count": 1,
-      "best_position": 86,
-      "weighted_position": 86,
-      "head_query": "event marketing timeline",
-      "current_page": "/programmatic/event-marketing-strategy-timeline",
-      "current_page_resolves_to": "/programmatic/event-marketing-strategy-timeline",
-      "primary_route": "/programmatic/event-marketing-strategy",
-      "eligible_for_strengthening": true,
-      "landing_pages": [
-        {
-          "page": "/programmatic/event-marketing-strategy-timeline",
-          "impressions": 2,
-          "resolves_to": "/programmatic/event-marketing-strategy-timeline"
-        }
-      ],
-      "queries": [
-        {
-          "query": "event marketing timeline",
-          "impressions": 2,
-          "best_position": 86,
-          "pages": [
-            "/programmatic/event-marketing-strategy-timeline"
-          ]
-        }
-      ],
       "rank": 8,
-      "top12_rank": 5,
-      "top12": true
+      "top12": false
     },
     {
       "family": "auto-brand-strategy-consulting",
