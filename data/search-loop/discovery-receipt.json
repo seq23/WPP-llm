@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "virtualagency-os.com",
-  "week": "2026-W49",
-  "generated_at": "2026-11-30T22:51:06.446Z",
+  "week": "2026-W50",
+  "generated_at": "2026-12-09T16:16:02.300Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -31,24 +31,24 @@
       "cost_usd": 0
     },
     "api.search.brave.com": {
-      "calls": 9,
-      "ok": 9,
+      "calls": 15,
+      "ok": 15,
       "failed": 0,
       "cost_usd": 0
     }
   },
   "sources": {
-    "search_console": "ok: 11 rows",
+    "search_console": "ok: 14 rows",
     "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 86 rows",
+    "bing_webmaster": "ok: 92 rows",
     "easy_wins": "ok: 0 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 23 of 150 (free model)",
-    "top10": "ok: 9 top-10 read(s) via brave"
+    "relevance_screen": "ok: kept 60 of 150 (free model)",
+    "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 178,
+    "planned": 185,
     "asked": 40,
     "topics": 18,
     "topics_asked": 18,
@@ -56,9 +56,9 @@
     "priority_targets": 0
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 178 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (40 of 185 planned questions asked)"
   ],
-  "competition": "ok: 9 top-10 read(s) via brave",
+  "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
     "pulled": "ok: 0 row(s)",
     "candidates": 0,
@@ -70,8 +70,8 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 4,
-    "striking": 19,
+    "can_be_one": 6,
+    "striking": 54,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -80,9 +80,13 @@
     }
   },
   "counts": {
-    "candidates": 271,
-    "targets": 23,
-    "strengthen_candidates": 67,
+    "candidates": 287,
+    "targets": 60,
+    "strengthen_candidates": 71,
     "dropped_shared_audience": 0
+  },
+  "seeds_given": {
+    "configured": 3,
+    "queued": 3
   }
 }

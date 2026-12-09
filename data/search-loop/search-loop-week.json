@@ -1,26 +1,20 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W49",
+  "week": "2026-W50",
   "site": "virtualagency-os.com",
-  "generated_at": "2026-12-06T18:07:40.600Z",
-  "state": "running",
-  "published": 1,
+  "generated_at": "2026-12-09T16:16:02.300Z",
+  "state": "slow",
+  "published": 3,
   "indexed": 0,
-  "pace": 10,
+  "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 589,
+  "ai_bot_hits": 652,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "live stream video production company dallas",
-      "strengthen": "https://virtualagency-os.com/programmatic/live-stream-production-company",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-30"
-    },
     {
       "query": "virtual event management company",
       "strengthen": "https://virtualagency-os.com/programmatic/virtual-events-management",
@@ -62,20 +56,33 @@
       "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-planning-examples",
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "at": "2026-12-04"
+    },
+    {
+      "query": "virtual town hall production company for 2000 employees across time zones",
+      "strengthen": "https://virtualagency-os.com/questions/what-is-a-virtual-town-hall",
+      "matched_by": "same 3 intent words plus modifiers",
+      "at": "2026-12-09"
+    },
+    {
+      "query": "questions to ask a live stream production company before signing",
+      "strengthen": "https://virtualagency-os.com/programmatic/live-stream-production-company",
+      "matched_by": "same 4 intent words plus modifiers",
+      "at": "2026-12-09"
     }
   ],
   "cap": {
-    "max_live_pages": 28,
-    "live": 17,
+    "max_live_pages": 31,
+    "live": 20,
     "room": 11,
-    "why": "up from 25 to 28: Google impressions 62 in the last 28 days beat 39 in the 28 before"
+    "why": "up from 28 to 31: Google impressions 73 in the last 28 days beat 36 in the 28 before"
   },
   "notes": [
     "not read: AI answer misses (Boss OS does not know virtualagency-os.com (HTTP 404)); could not tell this run",
-    "BUILD published 0 of quota 10: 1 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "REFRESH: /questions/are-webinars-live-or-recorded the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 7 page(s) due, 1 checked, 0 changed",
-    "NAMED STOP [ZERO_PUBLISHED] virtualagency-os.com: 0 of quota 10 published, run 3 in a row since 2026-12-03; top drop reasons: \"facts: needs at least 2 distinct sources whose URLs answered 200\" x2, \"b5 FAQ answer is 28 words\" x1, \"no search left to try: each was built, dropped recently or is off-language\" x1. Fix the top reason (the site config or the engine); the ledger of this run is committed and the next run retries."
+    "cap: up from 28 to 31: Google impressions 73 in the last 28 days beat 36 in the 28 before",
+    "NAMED NOTE [FREE_MODEL_RATE_LIMITED] the free model route is rate-limited or exhausted (every $0 lane of kind 4 is out — gemini_free:gemini-3.1-flash-lite: timed out after 90s (skipped this run); gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); openrouter_free:nvidia/nemotron-3-ultra-550b-a55b:free: timed out after 90s (skipped this run) (gemini_free:gemini-3.6-flash:http_429, openrouter_free:nemotron-3-ultra-550b-a55b:free:timeout, openrouter_free:nemotron-3.5-super-vl:free:empty, all::backoff 5s, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); this run dropped itself to slow for today",
+    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-06",
+    "IndexNow: 3 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -83,13 +90,13 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 1,
+      "pages": 3,
       "measured": 0,
       "top3": 0,
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
     },
     "striking": {
-      "pages": 16,
+      "pages": 17,
       "measured": 14,
       "top3": 0,
       "hit_rate": 0
@@ -101,7 +108,7 @@
       "demand": 10
     },
     "weight_changes": [],
-    "competition": "ok: 9 top-10 read(s) via brave"
+    "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
     "read": "not read: Boss OS does not know virtualagency-os.com (HTTP 404)",
@@ -111,7 +118,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 6
+    "could_not_tell": 5
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -119,46 +126,30 @@
     "confirmed": 0,
     "queued": []
   },
-  "zero_published": {
-    "runs": 3,
-    "since": "2026-12-03",
-    "quota": 10,
-    "reasons": [
-      {
-        "reason": "facts: needs at least 2 distinct sources whose URLs answered 200",
-        "count": 2
-      },
-      {
-        "reason": "b5 FAQ answer is 28 words",
-        "count": 1
-      },
-      {
-        "reason": "no search left to try: each was built, dropped recently or is off-language",
-        "count": 1
-      }
-    ],
-    "red": true
-  },
   "seeds": {
     "configured": 3,
-    "built": [],
+    "built": [
+      {
+        "query": "how to evaluate a community management agency first 90 days results",
+        "url": "https://virtualagency-os.com/questions/how-to-evaluate-a-community-management-agency-first-90-days-results",
+        "at": "2026-12-09"
+      }
+    ],
     "strengthened": [],
-    "answered_by": [],
+    "answered_by": [
+      {
+        "query": "questions to ask a live stream production company before signing",
+        "url": "https://virtualagency-os.com/programmatic/live-stream-production-company",
+        "reason": "same intent as https://virtualagency-os.com/programmatic/live-stream-production-company (same 4 intent words plus modifiers), a page the engine does not edit"
+      }
+    ],
     "refused": [],
     "queued": [
       {
         "query": "virtual town hall production company for 2000 employees across time zones",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "questions to ask a live stream production company before signing",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "how to evaluate a community management agency first 90 days results",
-        "reason": "FIND has not read this seed yet"
+        "reason": "same intent as the engine page https://virtualagency-os.com/questions/what-is-a-virtual-town-hall (same 3 intent words plus modifiers): strengthened there, not a second page"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/47683226899"
+  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/48346665086"
 }
