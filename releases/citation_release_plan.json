@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0-quality-gated",
-  "generated_at": "2026-12-10T00:50:12.868Z",
+  "generated_at": "2026-12-11T03:21:38.809Z",
   "mode": "demand_gated_then_quality_gated",
   "target_semantics": "a create requires a demand record before it is judged on quality; ceilings are a safety cap for a bad run, and the run ends when demand-backed candidates are exhausted, not when a count is reached",
   "demand_gate": {
@@ -19,13 +19,13 @@
     "new_pages_per_week": 2,
     "window_days": 7,
     "window_dates": [
+      "2026-12-11",
       "2026-12-10",
       "2026-12-09",
       "2026-12-08",
       "2026-12-07",
       "2026-12-06",
-      "2026-12-05",
-      "2026-12-04"
+      "2026-12-05"
     ],
     "usage_source": "data/cadence/known_urls.json",
     "new_pages_used_this_week": 0,
@@ -45,7 +45,7 @@
   "max_repairs_per_day": 100,
   "max_route_mutations_per_day": 102,
   "quality_snapshot": {
-    "corpus_fingerprint": "a3ab48cd3b40fa91dc6888f47154936f558f7c43527b3e4a796b7c54a01e34ce",
+    "corpus_fingerprint": "7a3367b1eb0b75a006284608af46ff402c37e48f8519c94e61998928d1b0aaa8",
     "legacy_backlog": 123,
     "thin_pages": 121,
     "exact_duplicate_pages": 0,

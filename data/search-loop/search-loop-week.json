@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "virtualagency-os.com",
-  "generated_at": "2026-12-10T00:18:53.289Z",
+  "generated_at": "2026-12-11T02:50:45.011Z",
   "state": "running",
-  "published": 10,
+  "published": 14,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 652,
+  "ai_bot_hits": 781,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 0,
+  "held_by_cap": 6,
   "redirected": [
     {
       "query": "virtual event management company",
@@ -104,23 +104,49 @@
       "strengthen": "https://virtualagency-os.com/programmatic/host-virtual-events",
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "at": "2026-12-09"
+    },
+    {
+      "query": "community manager job description",
+      "strengthen": "https://virtualagency-os.com/questions/what-is-a-community-manager-job",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-10"
+    },
+    {
+      "query": "community manager job duties",
+      "strengthen": "https://virtualagency-os.com/questions/what-is-a-community-manager-job",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-10"
+    },
+    {
+      "query": "community manager role description",
+      "strengthen": "https://virtualagency-os.com/questions/what-is-a-community-manager-job",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-10"
+    },
+    {
+      "query": "community manager roles and responsibilities",
+      "strengthen": "https://virtualagency-os.com/questions/responsibilities-of-a-community-manager",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-10"
+    },
+    {
+      "query": "event production schedule example",
+      "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-production-schedule",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-10"
     }
   ],
   "cap": {
     "max_live_pages": 31,
-    "live": 27,
-    "room": 4,
+    "live": 31,
+    "room": 0,
     "why": "up from 28 to 31: Google impressions 73 in the last 28 days beat 36 in the 28 before"
   },
   "notes": [
     "not read: AI answer misses (Boss OS does not know virtualagency-os.com (HTTP 404)); could not tell this run",
-    "BUILD distinct gate: 6 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "reshape of /questions/how-to-evaluate-a-community-management-agency-first-90-days-results left as it was: d2: a how-to page has no numbered steps; the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the page says \"where to go next\", the draft does not)",
-    "reshape of /questions/how-to-build-your-own-community left as it was: filler: \"how to build an internal workflow look like\" appears 4 times; the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the page says \"where to go next\", the draft does not)",
-    "reshape of /questions/how-to-build-an-online-community left as it was: filler: \"how to build an internal workflow look like\" appears 4 times",
-    "reshape of /questions/how-to-build-a-strong-community left as it was: filler: \"how to build an internal workflow look like\" appears 4 times",
-    "strengthen of /questions/what-is-a-virtual-town-hall: the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the page says \"where to go next\", the draft does not)",
-    "REFRESH: /questions/best-event-planning-for-webinars the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "BUILD held by the cap: 31 live engine page(s), cap 31 (up from 28 to 31: Google impressions 73 in the last 28 days beat 36 in the 28 before); 6 more page(s) today would have gone over it, those searches stay queued",
+    "BUILD distinct gate: 5 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "REFRESH: /questions/hybrid-events-pros-and-cons the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
     "NAMED NOTE [REFRESH_NOTHING_CHANGED] 9 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
@@ -135,7 +161,7 @@
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
     },
     "striking": {
-      "pages": 23,
+      "pages": 27,
       "measured": 15,
       "top3": 0,
       "hit_rate": 0
@@ -190,5 +216,5 @@
     "refused": [],
     "queued": []
   },
-  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/48438490988"
+  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/48701204464"
 }
