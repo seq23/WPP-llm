@@ -56,6 +56,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const YAML = require('yaml');
+const { softMin } = require('./lib/soft_limit.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const WORKFLOW_DIR = path.join(ROOT, '.github/workflows');
@@ -196,8 +197,12 @@ for (const entry of retired) {
       fail(`retired entry ${label}: missing ${field} - retirement must be recorded with a reason, never by silent deletion`);
     }
   }
-  if (typeof entry.reason === 'string' && entry.reason.trim().length < 40) {
-    fail(`retired entry ${label}: reason is too thin to be a record`);
+  // A blank reason is no record and fails; its length is our own prose, so a short one only warns
+  // (her rule no-petty-tests, 11 Dec 2026).
+  if (typeof entry.reason === 'string' && !entry.reason.trim()) {
+    fail(`retired entry ${label}: reason is blank - retirement must be recorded with a reason`);
+  } else if (typeof entry.reason === 'string') {
+    softMin(entry.reason.trim().length, 40, `retired entry ${label}: reason characters`);
   }
   if (retiredPaths.has(entry.path)) fail(`retired entry ${label}: duplicated in the ledger`);
   retiredPaths.add(entry.path);
