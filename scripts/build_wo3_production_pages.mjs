@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SCOOTER_TAYLOR, WEST_PEEK_PRODUCTIONS, PERSON_ID, ORG_ID } from './lib/entity.mjs';
 import { createRequire } from 'node:module';
+const { softMin, softMax } = createRequire(import.meta.url)('./lib/soft_limit.js');
 // recommendation_summary: the block the review agent asked for on 913 of 913
 // recommendations (.clarity/content-pattern-spec.json). Shared with the retrofit
 // so generated and retrofitted pages carry an identical block.
@@ -62,12 +63,17 @@ function ctaBand(p) {
 let built = 0;
 for (const p of spec.pages) {
   const url = `${SITE}/programmatic/${p.slug}`;
-  const answerWords = p.direct_answer.trim().split(/\s+/).length;
-  if (answerWords < 40 || answerWords > 60) {
-    console.error(`[wo3] ${p.slug}: direct answer is ${answerWords} words, C4 requires 40-60`);
+  // C4 aims the direct answer at 40-60 words. That is our own prose, so the count only warns (her rule
+  // no-petty-tests, 11 Dec 2026); a page with no direct answer still fails and is not built.
+  const answer = String(p.direct_answer || '').trim();
+  if (!answer) {
+    console.error(`[wo3] ${p.slug}: no direct answer`);
     process.exitCode = 1;
     continue;
   }
+  const answerWords = answer.split(/\s+/).length;
+  softMin(answerWords, 40, `[wo3] ${p.slug}: direct answer words (C4 aims 40-60)`);
+  softMax(answerWords, 60, `[wo3] ${p.slug}: direct answer words (C4 aims 40-60)`);
 
   const graph = [
     {
