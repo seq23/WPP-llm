@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-08T22:39:41.625Z",
+  "generated_at": "2026-12-16T05:15:03.836Z",
   "rule": "A target exists only where a Search Console row measured impressions for the query. Rebuilt by `npm run seo:measured-targets`; read by the publication freeze gate (scripts/lib/publication_freeze.js).",
   "sources": [
     {
       "id": "gsc_28d_query_page",
-      "window": "2026-11-09..2026-12-06",
-      "rows": 14
+      "window": "2026-11-17..2026-12-14",
+      "rows": 16
     },
     {
       "id": "gsc_28d_export",
@@ -14,12 +14,12 @@
     },
     {
       "id": "gsc_90d_query_page",
-      "window": "90 days to 2026-12-08",
+      "window": "90 days to 2026-12-16",
       "rows": 22
     }
   ],
   "excluded_operator_probe_rows": 0,
-  "target_count": 22,
+  "target_count": 23,
   "targets": [
     {
       "query": "west peak",
@@ -30,11 +30,9 @@
         "/"
       ],
       "sources": [
-        "gsc_28d_query_page",
         "gsc_28d_export",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 1,
       "impressions_gsc_28d_export": 6,
       "impressions_gsc_90d_query_page": 22
     },
@@ -50,6 +48,21 @@
         "gsc_90d_query_page"
       ],
       "impressions_gsc_90d_query_page": 12
+    },
+    {
+      "query": "event marketing timeline",
+      "impressions": 11,
+      "clicks": 0,
+      "best_position": 87.4,
+      "pages": [
+        "/programmatic/event-marketing-strategy-timeline"
+      ],
+      "sources": [
+        "gsc_28d_query_page",
+        "gsc_90d_query_page"
+      ],
+      "impressions_gsc_28d_query_page": 11,
+      "impressions_gsc_90d_query_page": 11
     },
     {
       "query": "virtual event producer",
@@ -68,11 +81,26 @@
     },
     {
       "query": "virtual events checklist",
-      "impressions": 5,
+      "impressions": 7,
       "clicks": 0,
-      "best_position": 80.2,
+      "best_position": 74.2,
       "pages": [
         "/programmatic/virtual-event-planning"
+      ],
+      "sources": [
+        "gsc_28d_query_page",
+        "gsc_90d_query_page"
+      ],
+      "impressions_gsc_28d_query_page": 6,
+      "impressions_gsc_90d_query_page": 7
+    },
+    {
+      "query": "event promotion timeline",
+      "impressions": 5,
+      "clicks": 0,
+      "best_position": 94.4,
+      "pages": [
+        "/programmatic/event-marketing-strategy-timeline"
       ],
       "sources": [
         "gsc_28d_query_page",
@@ -82,12 +110,12 @@
       "impressions_gsc_90d_query_page": 5
     },
     {
-      "query": "event marketing timeline",
+      "query": "virtual event checklist",
       "impressions": 4,
       "clicks": 0,
-      "best_position": 86.8,
+      "best_position": 76.5,
       "pages": [
-        "/programmatic/event-marketing-strategy-timeline"
+        "/programmatic/virtual-event-planning"
       ],
       "sources": [
         "gsc_28d_query_page",
@@ -98,7 +126,7 @@
     },
     {
       "query": "investor relations event production",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 0,
       "best_position": 87,
       "pages": [
@@ -109,37 +137,7 @@
         "gsc_90d_query_page"
       ],
       "impressions_gsc_28d_export": 3,
-      "impressions_gsc_90d_query_page": 4
-    },
-    {
-      "query": "event promotion timeline",
-      "impressions": 3,
-      "clicks": 0,
-      "best_position": 93.3,
-      "pages": [
-        "/programmatic/event-marketing-strategy-timeline"
-      ],
-      "sources": [
-        "gsc_28d_query_page",
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_28d_query_page": 3,
-      "impressions_gsc_90d_query_page": 3
-    },
-    {
-      "query": "virtual event checklist",
-      "impressions": 3,
-      "clicks": 0,
-      "best_position": 76.3,
-      "pages": [
-        "/programmatic/virtual-event-planning"
-      ],
-      "sources": [
-        "gsc_28d_query_page",
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_28d_query_page": 3,
-      "impressions_gsc_90d_query_page": 3
+      "impressions_gsc_90d_query_page": 2
     },
     {
       "query": "virtual event production",
@@ -169,9 +167,39 @@
         "gsc_28d_export",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 2,
+      "impressions_gsc_28d_query_page": 1,
       "impressions_gsc_28d_export": 1,
       "impressions_gsc_90d_query_page": 3
+    },
+    {
+      "query": "westpeak one",
+      "impressions": 3,
+      "clicks": 0,
+      "best_position": 62.3,
+      "pages": [
+        "/"
+      ],
+      "sources": [
+        "gsc_28d_query_page",
+        "gsc_90d_query_page"
+      ],
+      "impressions_gsc_28d_query_page": 3,
+      "impressions_gsc_90d_query_page": 3
+    },
+    {
+      "query": "event marketing plan timeline",
+      "impressions": 2,
+      "clicks": 0,
+      "best_position": 97,
+      "pages": [
+        "/programmatic/event-marketing-strategy-timeline"
+      ],
+      "sources": [
+        "gsc_28d_query_page",
+        "gsc_90d_query_page"
+      ],
+      "impressions_gsc_28d_query_page": 2,
+      "impressions_gsc_90d_query_page": 2
     },
     {
       "query": "planning a virtual conference checklist",
@@ -234,6 +262,21 @@
       "impressions_gsc_90d_query_page": 2
     },
     {
+      "query": "virtual meeting planning checklist",
+      "impressions": 2,
+      "clicks": 0,
+      "best_position": 78,
+      "pages": [
+        "/programmatic/virtual-event-planning"
+      ],
+      "sources": [
+        "gsc_28d_query_page",
+        "gsc_90d_query_page"
+      ],
+      "impressions_gsc_28d_query_page": 1,
+      "impressions_gsc_90d_query_page": 2
+    },
+    {
       "query": "brand consulting for startups",
       "impressions": 1,
       "clicks": 0,
@@ -266,15 +309,11 @@
       "impressions": 1,
       "clicks": 0,
       "best_position": 116,
-      "pages": [
-        "/pillars/storytelling"
-      ],
+      "pages": [],
       "sources": [
-        "gsc_28d_export",
-        "gsc_90d_query_page"
+        "gsc_28d_export"
       ],
-      "impressions_gsc_28d_export": 1,
-      "impressions_gsc_90d_query_page": 1
+      "impressions_gsc_28d_export": 1
     },
     {
       "query": "planning a virtual event checklist",
@@ -307,44 +346,18 @@
       "impressions_gsc_90d_query_page": 1
     },
     {
-      "query": "virtual meeting planning checklist",
+      "query": "westmark productions",
       "impressions": 1,
       "clicks": 0,
-      "best_position": 100,
+      "best_position": 72,
       "pages": [
-        "/programmatic/virtual-event-planning"
+        "/"
       ],
       "sources": [
         "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
       "impressions_gsc_28d_query_page": 1,
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "westwind productions",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 77,
-      "pages": [
-        "/"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_90d_query_page": 1
-    },
-    {
-      "query": "what does a webinar producer do",
-      "impressions": 1,
-      "clicks": 0,
-      "best_position": 88,
-      "pages": [
-        "/programmatic/what-is-webinar-production"
-      ],
-      "sources": [
-        "gsc_90d_query_page"
-      ],
       "impressions_gsc_90d_query_page": 1
     }
   ],

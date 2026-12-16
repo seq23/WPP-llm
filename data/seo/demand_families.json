@@ -4,17 +4,17 @@
     "Every measured query is in exactly one family; impressions add up to the measured total. top12 marks the families whose primary page must serve the intent (data/seo/demand_pages.json).",
     "Proven by scripts/validators/validate_demand_families.js (fresh and consistent with measured_targets)."
   ],
-  "measured_targets_generated_at": "2026-12-08T22:39:41.625Z",
+  "measured_targets_generated_at": "2026-12-16T05:15:03.836Z",
   "window": "Search Console, 90 days (plus the 28-day rows), as merged by scripts/build_measured_targets.js",
-  "target_count": 22,
-  "impressions_total": 85,
+  "target_count": 23,
+  "impressions_total": 101,
   "family_count": 28,
   "top_n": 12,
   "top12": [
     "virtual-event-checklist",
+    "event-marketing-strategy",
     "virtual-event-production",
     "webinar-production",
-    "event-marketing-strategy",
     "investor-event-production"
   ],
   "families": [
@@ -22,11 +22,11 @@
       "family": "brand-navigational",
       "label": "West Peek brand and misspellings",
       "intent": "navigational",
-      "impressions": 26,
+      "impressions": 29,
       "clicks": 0,
-      "query_count": 3,
-      "best_position": 77,
-      "weighted_position": 78.3,
+      "query_count": 4,
+      "best_position": 62.3,
+      "weighted_position": 76.4,
       "head_query": "west peak",
       "current_page": "/",
       "current_page_resolves_to": "/",
@@ -36,7 +36,7 @@
       "landing_pages": [
         {
           "page": "/",
-          "impressions": 26,
+          "impressions": 29,
           "resolves_to": "/"
         }
       ],
@@ -58,9 +58,17 @@
           ]
         },
         {
-          "query": "westwind productions",
+          "query": "westpeak one",
+          "impressions": 3,
+          "best_position": 62.3,
+          "pages": [
+            "/"
+          ]
+        },
+        {
+          "query": "westmark productions",
           "impressions": 1,
-          "best_position": 77,
+          "best_position": 72,
           "pages": [
             "/"
           ]
@@ -73,11 +81,11 @@
       "family": "virtual-event-checklist",
       "label": "Virtual event checklist, planning and hosting",
       "intent": "informational",
-      "impressions": 18,
+      "impressions": 24,
       "clicks": 0,
       "query_count": 8,
-      "best_position": 75,
-      "weighted_position": 81.9,
+      "best_position": 74.2,
+      "weighted_position": 79.9,
       "head_query": "virtual events checklist",
       "current_page": "/programmatic/virtual-event-planning",
       "current_page_resolves_to": "/programmatic/virtual-event-planning",
@@ -86,36 +94,36 @@
       "landing_pages": [
         {
           "page": "/programmatic/virtual-event-planning",
-          "impressions": 15,
+          "impressions": 19,
           "resolves_to": "/programmatic/virtual-event-planning"
         },
         {
           "page": "/programmatic/event-marketing-strategy-timeline",
-          "impressions": 3,
+          "impressions": 5,
           "resolves_to": "/programmatic/event-marketing-strategy-timeline"
         }
       ],
       "queries": [
         {
           "query": "virtual events checklist",
-          "impressions": 5,
-          "best_position": 80.2,
+          "impressions": 7,
+          "best_position": 74.2,
           "pages": [
             "/programmatic/virtual-event-planning"
           ]
         },
         {
           "query": "event promotion timeline",
-          "impressions": 3,
-          "best_position": 93.3,
+          "impressions": 5,
+          "best_position": 94.4,
           "pages": [
             "/programmatic/event-marketing-strategy-timeline"
           ]
         },
         {
           "query": "virtual event checklist",
-          "impressions": 3,
-          "best_position": 76.3,
+          "impressions": 4,
+          "best_position": 76.5,
           "pages": [
             "/programmatic/virtual-event-planning"
           ]
@@ -137,6 +145,14 @@
           ]
         },
         {
+          "query": "virtual meeting planning checklist",
+          "impressions": 2,
+          "best_position": 78,
+          "pages": [
+            "/programmatic/virtual-event-planning"
+          ]
+        },
+        {
           "query": "planning a virtual event checklist",
           "impressions": 1,
           "best_position": 76,
@@ -151,18 +167,53 @@
           "pages": [
             "/programmatic/virtual-event-planning"
           ]
-        },
-        {
-          "query": "virtual meeting planning checklist",
-          "impressions": 1,
-          "best_position": 100,
-          "pages": [
-            "/programmatic/virtual-event-planning"
-          ]
         }
       ],
       "rank": 2,
       "top12_rank": 1,
+      "top12": true
+    },
+    {
+      "family": "event-marketing-strategy",
+      "label": "Event marketing strategy, plans and templates",
+      "intent": "informational",
+      "impressions": 13,
+      "clicks": 0,
+      "query_count": 2,
+      "best_position": 87.4,
+      "weighted_position": 88.9,
+      "head_query": "event marketing timeline",
+      "current_page": "/programmatic/event-marketing-strategy-timeline",
+      "current_page_resolves_to": "/programmatic/event-marketing-strategy-timeline",
+      "primary_route": "/programmatic/event-marketing-strategy",
+      "eligible_for_strengthening": true,
+      "landing_pages": [
+        {
+          "page": "/programmatic/event-marketing-strategy-timeline",
+          "impressions": 13,
+          "resolves_to": "/programmatic/event-marketing-strategy-timeline"
+        }
+      ],
+      "queries": [
+        {
+          "query": "event marketing timeline",
+          "impressions": 11,
+          "best_position": 87.4,
+          "pages": [
+            "/programmatic/event-marketing-strategy-timeline"
+          ]
+        },
+        {
+          "query": "event marketing plan timeline",
+          "impressions": 2,
+          "best_position": 97,
+          "pages": [
+            "/programmatic/event-marketing-strategy-timeline"
+          ]
+        }
+      ],
+      "rank": 3,
+      "top12_rank": 2,
       "top12": true
     },
     {
@@ -209,19 +260,19 @@
           ]
         }
       ],
-      "rank": 3,
-      "top12_rank": 2,
+      "rank": 4,
+      "top12_rank": 3,
       "top12": true
     },
     {
       "family": "webinar-production",
       "label": "Webinar production services",
       "intent": "service",
-      "impressions": 13,
+      "impressions": 12,
       "clicks": 0,
-      "query_count": 2,
+      "query_count": 1,
       "best_position": 79.5,
-      "weighted_position": 80.2,
+      "weighted_position": 79.5,
       "head_query": "live event production webinar",
       "current_page": "/virtual-event-production-for-manufacturing",
       "current_page_resolves_to": "/programmatic/virtual-event-production-for-manufacturing",
@@ -232,11 +283,6 @@
           "page": "/virtual-event-production-for-manufacturing",
           "impressions": 12,
           "resolves_to": "/programmatic/virtual-event-production-for-manufacturing"
-        },
-        {
-          "page": "/programmatic/what-is-webinar-production",
-          "impressions": 1,
-          "resolves_to": "/programmatic/what-is-webinar-production"
         }
       ],
       "queries": [
@@ -247,88 +293,10 @@
           "pages": [
             "/virtual-event-production-for-manufacturing"
           ]
-        },
-        {
-          "query": "what does a webinar producer do",
-          "impressions": 1,
-          "best_position": 88,
-          "pages": [
-            "/programmatic/what-is-webinar-production"
-          ]
-        }
-      ],
-      "rank": 4,
-      "top12_rank": 3,
-      "top12": true
-    },
-    {
-      "family": "event-marketing-strategy",
-      "label": "Event marketing strategy, plans and templates",
-      "intent": "informational",
-      "impressions": 4,
-      "clicks": 0,
-      "query_count": 1,
-      "best_position": 86.8,
-      "weighted_position": 86.8,
-      "head_query": "event marketing timeline",
-      "current_page": "/programmatic/event-marketing-strategy-timeline",
-      "current_page_resolves_to": "/programmatic/event-marketing-strategy-timeline",
-      "primary_route": "/programmatic/event-marketing-strategy",
-      "eligible_for_strengthening": true,
-      "landing_pages": [
-        {
-          "page": "/programmatic/event-marketing-strategy-timeline",
-          "impressions": 4,
-          "resolves_to": "/programmatic/event-marketing-strategy-timeline"
-        }
-      ],
-      "queries": [
-        {
-          "query": "event marketing timeline",
-          "impressions": 4,
-          "best_position": 86.8,
-          "pages": [
-            "/programmatic/event-marketing-strategy-timeline"
-          ]
         }
       ],
       "rank": 5,
       "top12_rank": 4,
-      "top12": true
-    },
-    {
-      "family": "investor-event-production",
-      "label": "Investor relations event production",
-      "intent": "service",
-      "impressions": 4,
-      "clicks": 0,
-      "query_count": 1,
-      "best_position": 87,
-      "weighted_position": 87,
-      "head_query": "investor relations event production",
-      "current_page": "/investor-event-production",
-      "current_page_resolves_to": "/programmatic/investor-event-production",
-      "primary_route": "/programmatic/investor-event-production",
-      "eligible_for_strengthening": true,
-      "landing_pages": [
-        {
-          "page": "/investor-event-production",
-          "impressions": 4,
-          "resolves_to": "/programmatic/investor-event-production"
-        }
-      ],
-      "queries": [
-        {
-          "query": "investor relations event production",
-          "impressions": 4,
-          "best_position": 87,
-          "pages": [
-            "/investor-event-production"
-          ]
-        }
-      ],
-      "rank": 6,
-      "top12_rank": 5,
       "top12": true
     },
     {
@@ -375,8 +343,43 @@
           ]
         }
       ],
-      "rank": 7,
+      "rank": 6,
       "top12": false
+    },
+    {
+      "family": "investor-event-production",
+      "label": "Investor relations event production",
+      "intent": "service",
+      "impressions": 3,
+      "clicks": 0,
+      "query_count": 1,
+      "best_position": 87,
+      "weighted_position": 87,
+      "head_query": "investor relations event production",
+      "current_page": "/investor-event-production",
+      "current_page_resolves_to": "/programmatic/investor-event-production",
+      "primary_route": "/programmatic/investor-event-production",
+      "eligible_for_strengthening": true,
+      "landing_pages": [
+        {
+          "page": "/investor-event-production",
+          "impressions": 3,
+          "resolves_to": "/programmatic/investor-event-production"
+        }
+      ],
+      "queries": [
+        {
+          "query": "investor relations event production",
+          "impressions": 3,
+          "best_position": 87,
+          "pages": [
+            "/investor-event-production"
+          ]
+        }
+      ],
+      "rank": 7,
+      "top12_rank": 5,
+      "top12": true
     },
     {
       "family": "auto-virtual-event-planning",
@@ -458,25 +461,17 @@
       "best_position": 116,
       "weighted_position": 116,
       "head_query": "narrative os",
-      "current_page": "/pillars/storytelling",
-      "current_page_resolves_to": "/programmatic/virtual-event-production",
+      "current_page": null,
+      "current_page_resolves_to": null,
       "primary_route": "/programmatic/campaign-narrative-strategy",
       "eligible_for_strengthening": false,
-      "landing_pages": [
-        {
-          "page": "/pillars/storytelling",
-          "impressions": 1,
-          "resolves_to": "/programmatic/virtual-event-production"
-        }
-      ],
+      "landing_pages": [],
       "queries": [
         {
           "query": "narrative os",
           "impressions": 1,
           "best_position": 116,
-          "pages": [
-            "/pillars/storytelling"
-          ]
+          "pages": []
         }
       ],
       "rank": 10,

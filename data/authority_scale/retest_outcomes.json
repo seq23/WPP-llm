@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08T22:40:08.668Z",
+  "updated_at": "2026-12-16T05:15:29.740Z",
   "outcomes": [
     "IMPROVED",
     "UNCHANGED",
@@ -13283,74 +13283,16 @@
   ],
   "truth_rule": "IMPROVED/REGRESSED require dated before and after evidence for the same route/query. Missing or provider-degraded evidence on either side must be recorded as INCONCLUSIVE, never inferred from page edits, build success, or validator status.",
   "last_sweep": {
-    "swept_at": "2026-12-08T22:40:08.668Z",
-    "eligible": 59,
-    "promoted": 14,
+    "swept_at": "2026-12-16T05:15:29.740Z",
+    "eligible": 48,
+    "promoted": 0,
     "retested_from_evidence": 0,
-    "closed_inconclusive_stale": 11,
+    "closed_inconclusive_stale": 0,
     "still_awaiting_evidence": 48,
     "signal_records_matching_queue_routes": 1,
-    "outcomes_recorded": {
-      "INCONCLUSIVE": 11
-    },
-    "aged_out_inconclusive": [
-      {
-        "route": "/query-atlas/ai-workflow-consulting",
-        "repair_id": "repair_9cf05efef67f",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/community-as-a-service",
-        "repair_id": "repair_e55a3a07995e",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/community-launch-strategy",
-        "repair_id": "repair_3df199c8ff71",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/community-marketing",
-        "repair_id": "repair_bdb81f0c3c2f",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/community-operations",
-        "repair_id": "repair_57deb7761c2c",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/community-staffing-model",
-        "repair_id": "repair_a17039ab72d6",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/event-marketing-strategy",
-        "repair_id": "repair_482425e18564",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/host-virtual-events",
-        "repair_id": "repair_7b92499b8c1a",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/hybrid-event-production",
-        "repair_id": "repair_d9aee7bcae64",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/presentation-storytelling",
-        "repair_id": "repair_6b638ce47f42",
-        "age_days": 45.5
-      },
-      {
-        "route": "/query-atlas/webinar-production",
-        "repair_id": "repair_1ffd43871f15",
-        "age_days": 45.5
-      }
-    ],
-    "stop_reason": null,
-    "stop_detail": null
+    "outcomes_recorded": {},
+    "aged_out_inconclusive": [],
+    "stop_reason": "AWAITING_EVIDENCE",
+    "stop_detail": "48 repair(s) eligible; no dated signal observed after their repair timestamp yet, and none has reached the 45-day stale window"
   }
 }
