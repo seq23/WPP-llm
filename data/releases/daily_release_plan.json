@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0-quality-gated",
-  "generated_at": "2026-12-15T07:29:50.698Z",
+  "generated_at": "2026-12-16T03:42:00.004Z",
   "mode": "demand_gated_then_quality_gated",
   "target_semantics": "a create requires a demand record before it is judged on quality; ceilings are a safety cap for a bad run, and the run ends when demand-backed candidates are exhausted, not when a count is reached",
   "demand_gate": {
@@ -8,7 +8,7 @@
       "data/authority_scale/query_atlas.json",
       "data/demand/measured_demand.json"
     ],
-    "demand_records_available": 536,
+    "demand_records_available": 537,
     "candidates_considered": 1300,
     "refused_for_no_demand": 0,
     "collapsed_synonym_candidates": 0
@@ -19,13 +19,13 @@
     "new_pages_per_week": 2,
     "window_days": 7,
     "window_dates": [
+      "2026-12-16",
       "2026-12-15",
       "2026-12-14",
       "2026-12-13",
       "2026-12-12",
       "2026-12-11",
-      "2026-12-10",
-      "2026-12-09"
+      "2026-12-10"
     ],
     "usage_source": "data/cadence/known_urls.json",
     "new_pages_used_this_week": 0,
@@ -53,6 +53,42 @@
   },
   "units": [
     {
+      "opportunity_id": "opp_ZXZlbnQgbWFya2V0aW5nIHRp",
+      "query": "event marketing timeline",
+      "cluster": "event-marketing-strategy",
+      "pillar": "marketing",
+      "authority_lane": "CORE",
+      "entity_binding": "west_peek_productions",
+      "target_route": "/programmatic/event-marketing-timeline",
+      "page_family": "operational_guide",
+      "source": "measured_demand_seed",
+      "demand_estimate": 0,
+      "score": 62,
+      "exists": false,
+      "action": "create",
+      "status": "admitted_candidate",
+      "source_route": "/event-marketing-timeline",
+      "exists_now": false,
+      "release_action": "create",
+      "quality_reason": null,
+      "quality_preflight": {
+        "ok": true,
+        "word_count": 1070,
+        "max_similarity": 0.495822,
+        "nearest_route": "/programmatic/event-marketing-strategy-timeline",
+        "reasons": []
+      },
+      "release_order": 1,
+      "demand_evidence": {
+        "source_type": "gsc_search_analytics",
+        "evidence_tier": "T1",
+        "search_volume": null,
+        "impressions_90d": 11,
+        "demand_basis": "impressions_90d",
+        "source_file": "data/authority_scale/query_atlas.json"
+      }
+    },
+    {
       "opportunity_id": "opp_dmlydHVhbCBldmVudCBwcm9k",
       "query": "virtual event producer",
       "cluster": "virtual-event-production",
@@ -78,48 +114,12 @@
         "nearest_route": "/programmatic/virtual-event-streaming-platforms",
         "reasons": []
       },
-      "release_order": 1,
-      "demand_evidence": {
-        "source_type": "gsc_search_analytics",
-        "evidence_tier": "T1",
-        "search_volume": null,
-        "impressions_90d": 10,
-        "demand_basis": "impressions_90d",
-        "source_file": "data/authority_scale/query_atlas.json"
-      }
-    },
-    {
-      "opportunity_id": "opp_ZXZlbnQgbWFya2V0aW5nIHBs",
-      "query": "event marketing plan timeline",
-      "cluster": "event-marketing-strategy",
-      "pillar": "marketing",
-      "authority_lane": "CORE",
-      "entity_binding": "west_peek_productions",
-      "target_route": "/programmatic/event-marketing-plan-timeline",
-      "page_family": "operational_guide",
-      "source": "measured_demand_seed",
-      "demand_estimate": 0,
-      "score": 62,
-      "exists": false,
-      "action": "create",
-      "status": "admitted_candidate",
-      "source_route": "/event-marketing-plan-timeline",
-      "exists_now": false,
-      "release_action": "create",
-      "quality_reason": null,
-      "quality_preflight": {
-        "ok": true,
-        "word_count": 1082,
-        "max_similarity": 0.487586,
-        "nearest_route": "/programmatic/event-marketing-strategy-timeline",
-        "reasons": []
-      },
       "release_order": 2,
       "demand_evidence": {
         "source_type": "gsc_search_analytics",
         "evidence_tier": "T1",
         "search_volume": null,
-        "impressions_90d": 4,
+        "impressions_90d": 10,
         "demand_basis": "impressions_90d",
         "source_file": "data/authority_scale/query_atlas.json"
       }
@@ -220,6 +220,42 @@
   ],
   "release_units": [
     {
+      "opportunity_id": "opp_ZXZlbnQgbWFya2V0aW5nIHRp",
+      "query": "event marketing timeline",
+      "cluster": "event-marketing-strategy",
+      "pillar": "marketing",
+      "authority_lane": "CORE",
+      "entity_binding": "west_peek_productions",
+      "target_route": "/programmatic/event-marketing-timeline",
+      "page_family": "operational_guide",
+      "source": "measured_demand_seed",
+      "demand_estimate": 0,
+      "score": 62,
+      "exists": false,
+      "action": "create",
+      "status": "admitted_candidate",
+      "source_route": "/event-marketing-timeline",
+      "exists_now": false,
+      "release_action": "create",
+      "quality_reason": null,
+      "quality_preflight": {
+        "ok": true,
+        "word_count": 1070,
+        "max_similarity": 0.495822,
+        "nearest_route": "/programmatic/event-marketing-strategy-timeline",
+        "reasons": []
+      },
+      "release_order": 1,
+      "demand_evidence": {
+        "source_type": "gsc_search_analytics",
+        "evidence_tier": "T1",
+        "search_volume": null,
+        "impressions_90d": 11,
+        "demand_basis": "impressions_90d",
+        "source_file": "data/authority_scale/query_atlas.json"
+      }
+    },
+    {
       "opportunity_id": "opp_dmlydHVhbCBldmVudCBwcm9k",
       "query": "virtual event producer",
       "cluster": "virtual-event-production",
@@ -245,48 +281,12 @@
         "nearest_route": "/programmatic/virtual-event-streaming-platforms",
         "reasons": []
       },
-      "release_order": 1,
-      "demand_evidence": {
-        "source_type": "gsc_search_analytics",
-        "evidence_tier": "T1",
-        "search_volume": null,
-        "impressions_90d": 10,
-        "demand_basis": "impressions_90d",
-        "source_file": "data/authority_scale/query_atlas.json"
-      }
-    },
-    {
-      "opportunity_id": "opp_ZXZlbnQgbWFya2V0aW5nIHBs",
-      "query": "event marketing plan timeline",
-      "cluster": "event-marketing-strategy",
-      "pillar": "marketing",
-      "authority_lane": "CORE",
-      "entity_binding": "west_peek_productions",
-      "target_route": "/programmatic/event-marketing-plan-timeline",
-      "page_family": "operational_guide",
-      "source": "measured_demand_seed",
-      "demand_estimate": 0,
-      "score": 62,
-      "exists": false,
-      "action": "create",
-      "status": "admitted_candidate",
-      "source_route": "/event-marketing-plan-timeline",
-      "exists_now": false,
-      "release_action": "create",
-      "quality_reason": null,
-      "quality_preflight": {
-        "ok": true,
-        "word_count": 1082,
-        "max_similarity": 0.487586,
-        "nearest_route": "/programmatic/event-marketing-strategy-timeline",
-        "reasons": []
-      },
       "release_order": 2,
       "demand_evidence": {
         "source_type": "gsc_search_analytics",
         "evidence_tier": "T1",
         "search_volume": null,
-        "impressions_90d": 4,
+        "impressions_90d": 10,
         "demand_basis": "impressions_90d",
         "source_file": "data/authority_scale/query_atlas.json"
       }
