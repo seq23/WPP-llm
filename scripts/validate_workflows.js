@@ -23,11 +23,11 @@ const required = [
 // setup-node/npm-install checks below cannot apply; they get their own, stricter
 // shape check instead. search-loop.yml (owner ruling 1 Nov 2026) replaced
 // programmatic-release.yml: the credential wrapper is pinned by commit and the engine by its exact
-// release tag, both search-loop v1.25.0 (19 Dec 2026, tier friend; before that v1.22.0 from 5 Dec 2026 after the floating v1 moved under the site unseen).
+// release tag, both search-loop v1.26.0 (19 Dec 2026, tier friend + CF2 lane; before that v1.22.0 from 5 Dec 2026 after the floating v1 moved under the site unseen).
 const reusableCallers = {
   'search-loop.yml': {
-    uses: 'seq23/search-loop/.github/workflows/search-loop.yml@7de3bc95983bb2d59a78afbd735300adc04ebac9',
-    engineRef: 'v1.25.0',
+    uses: 'seq23/search-loop/.github/workflows/search-loop.yml@2cc3cd289382955602eaa4f91e245e2ae3c86e1c',
+    engineRef: 'v1.26.0',
     commitScript: '.github/scripts/search_loop_commit.sh',
   },
 };
@@ -37,7 +37,7 @@ const bad = [];
 // caller does not pass to an empty string, so with no block every run printed SECRET_MISSING
 // (approvalprep run 46045180821, 27 Nov 2026). `secrets: inherit`, an unlisted name, or a value
 // that is not one `${{ secrets.NAME }}` reference still fails.
-const ENGINE_SECRETS = new Set(['SEARCH_LOOP_CF_ACCOUNT_ID', 'SEARCH_LOOP_CF_WORKERS_AI_TOKEN', 'SEARCH_LOOP_GEMINI_API_KEY',
+const ENGINE_SECRETS = new Set(['SEARCH_LOOP_CF_ACCOUNT_ID', 'SEARCH_LOOP_CF_WORKERS_AI_TOKEN', 'CF2_ACCOUNT_ID', 'CF2_WORKERS_AI_TOKEN', 'SEARCH_LOOP_GEMINI_API_KEY',
   'OPENROUTER_API_KEY', 'GSC_SERVICE_ACCOUNT_JSON', 'GSC_SITE_URL', 'BING_WEBMASTER_API_KEY', 'CLOUDFLARE_API_TOKEN',
   'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_WORKERS_AI_TOKEN', 'GEMINI_API_KEY', 'INDEXNOW_KEY', 'BRAVE_SEARCH_API_KEY', 'BOSS_OPEN_LOOPS_TOKEN']);
 function engineSecretsProblem(secrets) {
