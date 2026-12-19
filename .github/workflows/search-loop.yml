@@ -1,6 +1,6 @@
 name: Search Loop
 
-# The shared search growth engine (seq23/search-loop, pinned exactly to v1.22.0 (its commit in uses:, the tag in engine_ref): the shared model plan picks the free model), owner ruling 1 Nov 2026.
+# The shared search growth engine (seq23/search-loop, pinned exactly to v1.25.0 (its commit in uses:, the tag in engine_ref): the shared model plan picks the free model), owner ruling 1 Nov 2026.
 # It replaces this repo's own find/build/repair lanes (query-intelligence,
 # programmatic-release, search-repair-retest): find easy searches weekly, publish
 # one gated page per search daily under /questions/ (published straight away),
@@ -56,7 +56,7 @@ jobs:
     uses: seq23/search-loop/.github/workflows/search-loop.yml@7de3bc95983bb2d59a78afbd735300adc04ebac9 # v1.25.0
     with:
       open_loops_business: west-peek
-      engine_ref: v1.22.0
+      engine_ref: v1.25.0
       stage: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || 'auto' }}
       setup_command: bash scripts/ci_npm_install.sh
       post_build_command: bash .github/scripts/search_loop_post_build.sh
