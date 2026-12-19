@@ -53,7 +53,7 @@ jobs:
     needs: runtime
     # A pull request's config check runs whatever the pause state (it never publishes).
     if: github.event_name == 'pull_request' || needs.runtime.outputs.allowed == 'true'
-    uses: seq23/search-loop/.github/workflows/search-loop.yml@7de3bc95983bb2d59a78afbd735300adc04ebac9 # v1.25.0
+    uses: seq23/search-loop/.github/workflows/search-loop.yml@7de3bc95983bb2d59a78afbd735300adc04ebac9
     with:
       open_loops_business: west-peek
       engine_ref: v1.25.0
