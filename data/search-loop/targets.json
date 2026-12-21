@@ -1,125 +1,51 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "virtualagency-os.com",
-  "week": "2026-W51",
-  "generated_at": "2026-12-15T06:57:23.836Z",
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T19:21:29.258Z",
   "sources": {
-    "search_console": "ok: 14 rows",
+    "search_console": "ok: 12 rows",
     "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 97 rows",
+    "bing_webmaster": "ok: 99 rows",
     "easy_wins": "ok: 0 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 46 of 150 (free model)",
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "not read: every $0 lane of kind 4 is out — workers_ai_cf2: Workers AI daily allowance used (AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers ) (openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, workers_ai_cf2:llama-3.3-70b-instruct-fp8-fast:allowance used); nothing was generated and no paid model was tried (lexical floor only)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "targets": [
     {
-      "query": "zoom webinar production studio",
+      "query": "how to build an online community for your business",
       "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 2,
-            "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 0 directories, 2 forums, 0 off-target national, 2 thin or old, 1 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 19.2
-      },
-      "score": 19.2,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "weak top 10 (0.23): 0 directories, 2 forums, 0 off-target national, 2 thin or old, 1 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to build an online community for your brand",
-      "variants": [
-        "building an online brand community"
-      ],
       "signals": {
         "words": 9,
         "question": true,
         "google_suggest": true,
-        "bing_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0.15,
+          "weakness": 0.23,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 1,
             "off_target_national": 0,
-            "thin_or_old": 0,
+            "thin_or_old": 1,
             "exact_answer": 1
           },
           "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 1 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 1 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 45,
-        "can_be_one": 16
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 16 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "live broadcast production companies",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 25,
+        "striking": 30,
         "can_be_one": 19.2
       },
       "score": 19.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "weak top 10 (0.23): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 0 answer the exact question",
+        "weak top 10 (0.23): 0 directories, 1 forums, 0 off-target national, 1 thin or old, 1 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -150,50 +76,82 @@
         "striking": 30,
         "can_be_one": 16
       },
-      "score": 16,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 1 thin or old, 5 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "build online business community",
-      "variants": [
-        "how to build an online community for your business"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 2 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 13.2
-      },
-      "score": 40,
+      "score": 30,
       "kind": "new",
       "lane": "striking",
       "reasons": [
         "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "can-be-#1 score 16 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "zoom webinar production studio",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.23,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 2,
+            "off_target_national": 0,
+            "thin_or_old": 2,
+            "exact_answer": 1
+          },
+          "reasons": [
+            "top 10: 0 directories, 2 forums, 0 off-target national, 2 thin or old, 1 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 19.2
+      },
+      "score": 19.2,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "weak top 10 (0.23): 0 directories, 2 forums, 0 off-target national, 2 thin or old, 1 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to build an online community for your brand",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 1
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 1 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 16
+      },
+      "score": 16,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 1 answer the exact question",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -223,21 +181,21 @@
         "striking": 30,
         "can_be_one": 16
       },
-      "score": 16,
+      "score": 30,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 score 16 too (taken by the striking lane's turn)"
       ]
     },
     {
-      "query": "how to create a run of show",
+      "query": "how to live stream music production",
       "variants": [],
       "signals": {
-        "words": 7,
+        "words": 6,
         "question": true,
-        "bing_suggest": true,
+        "google_suggest": true,
         "top10": {
           "provider": "brave",
           "weakness": 0.15,
@@ -247,23 +205,163 @@
             "forums": 0,
             "off_target_national": 0,
             "thin_or_old": 2,
-            "exact_answer": 4
+            "exact_answer": 1
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 4 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 1 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 25,
+        "striking": 30,
         "can_be_one": 16
       },
       "score": 16,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "weak top 10 (0.15): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 4 answer the exact question",
+        "weak top 10 (0.15): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 1 answer the exact question",
         "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to hire a social media marketing manager",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 16
+      },
+      "score": 16,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "weak top 10 (0.15): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "is live streaming profitable",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
+      ]
+    },
+    {
+      "query": "how to hire a part time social media manager",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 13.2
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (13.2 < 15)"
+      ]
+    },
+    {
+      "query": "how to become a community manager",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 6
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 6 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
       ]
     },
     {
@@ -302,42 +400,7 @@
       ]
     },
     {
-      "query": "how brand community practices create value",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 4,
-            "exact_answer": 7
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 4 thin or old, 7 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 16
-      },
-      "score": 16,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 4 thin or old, 7 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "hybrid event management companies",
+      "query": "virtual event management platform",
       "variants": [],
       "signals": {
         "words": 4,
@@ -372,7 +435,7 @@
       ]
     },
     {
-      "query": "live stream production company los angeles",
+      "query": "virtual event management company in india",
       "variants": [],
       "signals": {
         "words": 6,
@@ -380,69 +443,34 @@
         "google_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0.08,
+          "weakness": 0,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 1
+            "thin_or_old": 0,
+            "exact_answer": 4
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 4 answer the exact question"
           ]
         }
       },
       "scores": {
         "striking": 25,
-        "can_be_one": 13.2
+        "can_be_one": 0
       },
       "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
         "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "can-be-#1 evidence too thin (0 < 15)"
       ]
     },
     {
-      "query": "how to create virtual event",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 1 thin or old, 2 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 13.2
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
-      ]
-    },
-    {
-      "query": "online brand community examples",
+      "query": "virtual event management system",
       "variants": [],
       "signals": {
         "words": 4,
@@ -477,27 +505,330 @@
       ]
     },
     {
+      "query": "hybrid event production nairobi",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 2
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
+      ]
+    },
+    {
+      "query": "teams webinar production tools",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "virtual production summit 2025",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "virtual production summit latam",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "live stream production company los angeles",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "live stream production equipment",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "live stream production software",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "live broadcast production companies",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "live stream theatre productions",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "spacex executive producer broadcast",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "anti brand communities examples",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "community led development examples",
+      "variants": [
+        "what is community led development"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "examples of community development",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "hire a social media manager near me",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "hire a social media manager india",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
       "query": "hiring community manager web3",
       "variants": [],
       "signals": {
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
@@ -507,32 +838,39 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "virtual event planning business",
+      "query": "hire a freelance social media manager",
+      "variants": [
+        "how to hire a freelance social media manager"
+      ],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "event marketing timeline template",
       "variants": [],
       "signals": {
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 1 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
@@ -542,24 +880,83 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "small business virtual event production",
+      "query": "event management timeline template",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "event marketing plan template",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "event marketing plan example",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "event marketing plan template excel",
       "variants": [],
       "signals": {
         "words": 5,
         "question": false,
-        "bing_suggest": true,
+        "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 20,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 20,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
@@ -567,19 +964,244 @@
       ]
     },
     {
-      "query": "virtual event video production service",
+      "query": "live stream podcast setup",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "is online webinar redundant",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "bing_impressions": 1,
+        "bing_position": 8,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 18,
+        "can_be_one": 0
+      },
+      "score": 18,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "hybrid event management",
+      "variants": [
+        "what is hybrid event management"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "webinar production software",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "co production webinar",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "music production webinar",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "live broadcast production",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "virtual event coordinator",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "event promotion examples",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "online event checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "westpeek podcast scooter taylor",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "bing_impressions": 2,
+        "bing_position": 8,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 14.8,
+        "can_be_one": 0
+      },
+      "score": 14.8,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "integrated agency vs design agencies",
       "variants": [],
       "signals": {
         "words": 5,
         "question": false,
-        "bing_suggest": true,
+        "bing_impressions": 2,
+        "bing_position": 8,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 20,
+        "striking": 14.8,
         "can_be_one": 0
       },
-      "score": 20,
+      "score": 14.8,
       "kind": "new",
       "lane": "striking",
       "reasons": [
@@ -587,39 +1209,20 @@
       ]
     },
     {
-      "query": "hybrid event production finland",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "hybrid event production company europe",
+      "query": "red flags in story telling",
       "variants": [],
       "signals": {
         "words": 5,
         "question": false,
-        "bing_suggest": true,
+        "bing_impressions": 2,
+        "bing_position": 8,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 20,
+        "striking": 14.8,
         "can_be_one": 0
       },
-      "score": 20,
+      "score": 14.8,
       "kind": "new",
       "lane": "striking",
       "reasons": [
@@ -627,79 +1230,20 @@
       ]
     },
     {
-      "query": "live stream production finland",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "live stream production services",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual town hall meeting",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "sample run of show for an event",
+      "query": "webinar production agency sheffield request a quote",
       "variants": [],
       "signals": {
         "words": 7,
         "question": false,
-        "bing_suggest": true,
+        "bing_impressions": 1,
+        "bing_position": 10,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 20,
+        "striking": 13,
         "can_be_one": 0
       },
-      "score": 20,
+      "score": 13,
       "kind": "new",
       "lane": "striking",
       "reasons": [
@@ -707,59 +1251,20 @@
       ]
     },
     {
-      "query": "host virtual events online",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "building small business community",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "community manager vs social media manager",
+      "query": "webinar production agency get a quote",
       "variants": [],
       "signals": {
         "words": 6,
         "question": false,
-        "bing_suggest": true,
+        "bing_impressions": 1,
+        "bing_position": 10,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 20,
+        "striking": 13,
         "can_be_one": 0
       },
-      "score": 20,
+      "score": 13,
       "kind": "new",
       "lane": "striking",
       "reasons": [
@@ -767,19 +1272,20 @@
       ]
     },
     {
-      "query": "event marketing timeline google sheets",
+      "query": "hire virtual event production agency vs self serve",
       "variants": [],
       "signals": {
-        "words": 5,
+        "words": 8,
         "question": false,
-        "bing_suggest": true,
+        "bing_impressions": 1,
+        "bing_position": 8,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 20,
+        "striking": 13,
         "can_be_one": 0
       },
-      "score": 20,
+      "score": 13,
       "kind": "new",
       "lane": "striking",
       "reasons": [
@@ -787,379 +1293,20 @@
       ]
     },
     {
-      "query": "launching virtual events checklist",
+      "query": "westpeek ventures",
       "variants": [],
       "signals": {
-        "words": 4,
+        "words": 2,
         "question": false,
-        "bing_suggest": true,
+        "bing_impressions": 1,
+        "bing_position": 10,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 20,
+        "striking": 3,
         "can_be_one": 0
       },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "example of event planning timeline",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "event planning timeline template",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "event marketing management plan",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual conference production checklist",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual event program planning",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual event program template",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual event program agenda",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "event production schedule example",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual meeting service tips",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual studio production techniques",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual studio production examples",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "virtual studio production tutorial",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "event networking solution for hybrid events",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "event networking platforms for hybrid events",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "top event planner offering hybrid events",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "online event software for hybrid events",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "event software solutions for hybrid events",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "advantages of hybrid events",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
+      "score": 3,
       "kind": "new",
       "lane": "striking",
       "reasons": [
@@ -1169,112 +1316,22 @@
   ],
   "strengthen": [
     {
-      "query": "event planning timeline template",
-      "page": "/programmatic/virtual-event-planning-timeline",
-      "url": "https://virtualagency-os.com/programmatic/virtual-event-planning-timeline",
-      "score": 20,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "example of event planning timeline",
-      "page": "/programmatic/virtual-event-planning-timeline",
-      "url": "https://virtualagency-os.com/programmatic/virtual-event-planning-timeline",
-      "score": 20,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "building small business community",
-      "page": "/answers/how-to-build-a-community-around-your-business",
-      "url": "https://virtualagency-os.com/answers/how-to-build-a-community-around-your-business",
-      "score": 20,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "sample run of show for an event",
-      "page": "/programmatic/event-run-of-show-examples",
-      "url": "https://virtualagency-os.com/programmatic/event-run-of-show-examples",
-      "score": 20,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "live stream production services",
+      "query": "how to live stream music production",
       "page": "/programmatic/live-stream-production-company",
       "url": "https://virtualagency-os.com/programmatic/live-stream-production-company",
-      "score": 20,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "live stream production finland",
-      "page": "/programmatic/live-stream-production-company",
-      "url": "https://virtualagency-os.com/programmatic/live-stream-production-company",
-      "score": 20,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "virtual event planning business",
-      "page": "/programmatic/virtual-event-planning-examples",
-      "url": "https://virtualagency-os.com/programmatic/virtual-event-planning-examples",
-      "score": 25,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "how to build an online community for your brand",
-      "page": "/questions/how-to-build-an-online-community",
-      "url": "https://virtualagency-os.com/questions/how-to-build-an-online-community",
-      "score": 45,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "how to create a run of show",
-      "page": "/programmatic/run-of-show-meaning",
-      "url": "https://virtualagency-os.com/programmatic/run-of-show-meaning",
       "score": 16,
       "from": "distinct-gate",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-15"
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-21"
     },
     {
-      "query": "how to build an effective online community around a brand",
+      "query": "how to build an online community for your business",
       "page": "/questions/how-to-build-an-online-community",
       "url": "https://virtualagency-os.com/questions/how-to-build-an-online-community",
-      "score": 16,
-      "from": "distinct-gate",
-      "matched_by": "same 3 intent words plus modifiers",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "live broadcast production companies",
-      "page": "/programmatic/executive-broadcast-production-companies",
-      "url": "https://virtualagency-os.com/programmatic/executive-broadcast-production-companies",
       "score": 19.2,
       "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "zoom webinar production studio",
-      "page": "/programmatic/virtual-event-production-for-manufacturing",
-      "url": "https://virtualagency-os.com/programmatic/virtual-event-production-for-manufacturing",
-      "score": 19.2,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-15"
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-21"
     },
     {
       "query": "what is virtual production",
@@ -1282,243 +1339,14 @@
       "signals": {
         "words": 4,
         "question": true,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "page": "/programmatic/best-virtual-event-production-companies"
-    },
-    {
-      "query": "what is virtual event",
-      "variants": [
-        "virtual events examples",
-        "ideas for virtual events",
-        "what is a virtual event"
-      ],
-      "signals": {
-        "words": 4,
-        "question": true,
-        "bing_suggest": true,
         "google_suggest": true
       },
       "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "page": "/programmatic/best-platform-for-virtual-events"
-    },
-    {
-      "query": "how to build a community",
-      "variants": [
-        "ways to build community"
-      ],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "page": "/programmatic/community-building-for-brands-2026"
-    },
-    {
-      "query": "virtual event production company",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "page": "/programmatic/virtual-event-production-company"
-    },
-    {
-      "query": "live stream production company",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "page": "/programmatic/live-stream-production-company"
-    },
-    {
-      "query": "virtual event planning checklist",
-      "variants": [
-        "checklist virtual event planning",
-        "best virtual event planning checklist"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "page": "/programmatic/virtual-event-planning-checklist"
-    },
-    {
-      "query": "virtual event production",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
         "striking": 30,
         "can_be_one": 0
       },
       "score": 30,
       "page": "/programmatic/best-virtual-event-production-companies"
-    },
-    {
-      "query": "virtual event producer",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/programmatic/virtual-event-production-producer-roles"
-    },
-    {
-      "query": "hybrid event production",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/programmatic/hybrid-event-platform"
-    },
-    {
-      "query": "hybrid events examples",
-      "variants": [
-        "what is a hybrid event",
-        "examples of hybrid events"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/programmatic/best-hybrid-event-platform"
-    },
-    {
-      "query": "webinar production",
-      "variants": [
-        "webinar production guide"
-      ],
-      "signals": {
-        "words": 2,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/programmatic/live-event-production-webinar"
-    },
-    {
-      "query": "webinar production services",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/programmatic/professional-webinar-production-services"
-    },
-    {
-      "query": "virtual production conference",
-      "variants": [
-        "virtual conference production tips",
-        "virtual conference production examples",
-        "virtual conference production guide"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/programmatic/virtual-conference-production"
-    },
-    {
-      "query": "live stream production",
-      "variants": [
-        "live stream production tips"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/programmatic/live-stream-production-company"
     },
     {
       "query": "how to build a community around your business",
@@ -1551,6 +1379,21 @@
       "page": "/answers/how-to-build-a-community-around-your-business"
     },
     {
+      "query": "how to build a community",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "page": "/programmatic/community-building-for-brands-2026"
+    },
+    {
       "query": "how to build a brand community",
       "variants": [
         "brand community building examples"
@@ -1568,81 +1411,64 @@
       "page": "/programmatic/community-building-for-brands-2026"
     },
     {
-      "query": "brand community examples",
-      "variants": [
-        "best brand community examples",
-        "what is a brand community",
-        "what is community brands"
-      ],
+      "query": "what does a community manager do",
+      "variants": [],
       "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
+        "words": 6,
+        "question": true,
+        "google_suggest": true
       },
       "scores": {
         "striking": 30,
         "can_be_one": 0
       },
       "score": 30,
-      "page": "/programmatic/brand-agency-vs-marketing-agency-for-community-organizations"
+      "page": "/answers/community-manager-vs-community-agency"
     },
     {
-      "query": "virtual event planner",
-      "variants": [
-        "virtual event planning",
-        "best virtual event planning tips"
-      ],
+      "query": "what is event production",
+      "variants": [],
       "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
+        "words": 4,
+        "question": true,
+        "google_suggest": true
       },
       "scores": {
         "striking": 30,
         "can_be_one": 0
       },
       "score": 30,
-      "page": "/programmatic/virtual-event-planning-accessibility"
+      "page": "/programmatic/best-virtual-event-production-companies"
     },
     {
-      "query": "event marketing timeline",
-      "variants": [
-        "event marketing timeline examples"
-      ],
+      "query": "what is event marketing",
+      "variants": [],
       "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
+        "words": 4,
+        "question": true,
+        "google_suggest": true
       },
       "scores": {
         "striking": 30,
         "can_be_one": 0
       },
       "score": 30,
-      "page": "/programmatic/event-marketing-strategy-timeline"
+      "page": "/programmatic/event-marketing-strategy-2026"
     },
     {
-      "query": "event marketing plan",
-      "variants": [
-        "plan for an event marketing",
-        "marketing for events plan",
-        "marketing plans for events"
-      ],
+      "query": "virtual event production company",
+      "variants": [],
       "signals": {
-        "words": 3,
+        "words": 4,
         "question": false,
-        "google_suggest": true,
-        "bing_suggest": true
+        "google_suggest": true
       },
       "scores": {
-        "striking": 30,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 30,
-      "page": "/programmatic/virtual-event-production-marketing-plan"
+      "score": 25,
+      "page": "/programmatic/virtual-event-production-company"
     },
     {
       "query": "virtual event production services",
@@ -1705,94 +1531,19 @@
       "page": "/programmatic/virtual-summit-production-2026"
     },
     {
-      "query": "what is a virtual run event",
+      "query": "live stream production company",
       "variants": [],
       "signals": {
-        "words": 6,
-        "question": true,
-        "bing_suggest": true
+        "words": 4,
+        "question": false,
+        "google_suggest": true
       },
       "scores": {
         "striking": 25,
         "can_be_one": 0
       },
       "score": 25,
-      "page": "/programmatic/virtual-event-production-run-of-show"
-    },
-    {
-      "query": "what is run of show",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/programmatic/event-run-of-show-2026"
-    },
-    {
-      "query": "what is a virtual run",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/programmatic/virtual-event-production-run-of-show"
-    },
-    {
-      "query": "how to host a virtual event",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/programmatic/host-virtual-events"
-    },
-    {
-      "query": "how to build community at work",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/programmatic/community-building-for-brands-scope-of-work"
-    },
-    {
-      "query": "what is a business community",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/answers/how-to-build-a-community-around-your-business"
+      "page": "/programmatic/live-stream-production-company"
     },
     {
       "query": "community led growth strategy",
@@ -1841,7 +1592,10 @@
     },
     {
       "query": "hire a social media manager",
-      "variants": [],
+      "variants": [
+        "how to hire a social media manager",
+        "how to hire a good social media manager"
+      ],
       "signals": {
         "words": 5,
         "question": false,
@@ -1855,147 +1609,337 @@
       "page": "/questions/hire-a-social-media-manager-or-build-an-agent"
     },
     {
-      "query": "what is a community manager",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/answers/community-manager-vs-community-agency"
-    },
-    {
-      "query": "what is a community agency",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/programmatic/agency-rfp-questions-for-community-organizations"
-    },
-    {
-      "query": "what is community management",
+      "query": "virtual event planning checklist",
       "variants": [],
       "signals": {
         "words": 4,
-        "question": true,
-        "bing_suggest": true
+        "question": false,
+        "google_suggest": true
       },
       "scores": {
         "striking": 25,
         "can_be_one": 0
       },
       "score": 25,
-      "page": "/programmatic/community-management-outsourcing"
+      "page": "/programmatic/virtual-event-planning-checklist"
     },
     {
-      "query": "how does virtual production work",
+      "query": "what is a creative direction agency",
       "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/learn/how-virtual-event-production-works"
-    },
-    {
-      "query": "how to do a live stream",
-      "variants": [
-        "how to stream live",
-        "how to start a live stream",
-        "how to live streaming"
-      ],
       "signals": {
         "words": 6,
         "question": true,
-        "bing_suggest": true
+        "bing_impressions": 1,
+        "bing_position": 9
       },
       "scores": {
-        "striking": 25,
+        "striking": 18,
         "can_be_one": 0
       },
-      "score": 25,
-      "page": "/programmatic/live-stream-production-company"
+      "score": 18,
+      "page": "/programmatic/creative-direction-agency-2026"
     },
     {
-      "query": "how to stream live stream",
+      "query": "virtual event production",
       "variants": [],
       "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
+        "words": 3,
+        "question": false,
+        "google_suggest": true
       },
       "scores": {
-        "striking": 25,
+        "striking": 15,
         "can_be_one": 0
       },
-      "score": 25,
+      "score": 15,
+      "page": "/programmatic/best-virtual-event-production-companies"
+    },
+    {
+      "query": "virtual event management",
+      "variants": [
+        "what is virtual event management"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-event-management"
+    },
+    {
+      "query": "virtual event producer",
+      "variants": [
+        "what is a virtual event producer"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-event-production-producer-roles"
+    },
+    {
+      "query": "hybrid event production",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/hybrid-event-platform"
+    },
+    {
+      "query": "hybrid events examples",
+      "variants": [
+        "what is a hybrid event"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/best-hybrid-event-platform"
+    },
+    {
+      "query": "webinar production",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/live-event-production-webinar"
+    },
+    {
+      "query": "webinar production services",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/professional-webinar-production-services"
+    },
+    {
+      "query": "webinar production company",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-event-production-for-finance"
+    },
+    {
+      "query": "virtual production conference",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-conference-production"
+    },
+    {
+      "query": "virtual production summit",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-summit-production-2026"
+    },
+    {
+      "query": "virtual summit meaning",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-summit-platform"
+    },
+    {
+      "query": "live stream production",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
       "page": "/programmatic/live-stream-production-company"
     },
     {
-      "query": "what is broadcast production",
+      "query": "brand community examples",
+      "variants": [
+        "best brand community examples"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/brand-agency-vs-marketing-agency-for-community-organizations"
+    },
+    {
+      "query": "event marketing timeline",
+      "variants": [
+        "event marketing timeline examples"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/event-marketing-strategy-timeline"
+    },
+    {
+      "query": "event management timeline",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-event-management"
+    },
+    {
+      "query": "event marketing plan",
+      "variants": [
+        "what is an event marketing plan"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-event-production-marketing-plan"
+    },
+    {
+      "query": "virtual event planner",
+      "variants": [
+        "virtual event planning",
+        "what is virtual event planning",
+        "what is virtual event planner"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/virtual-event-planning-accessibility"
+    },
+    {
+      "query": "virtual events examples",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/programmatic/best-platform-for-virtual-events"
+    },
+    {
+      "query": "deliverables in a podcast",
       "variants": [],
       "signals": {
         "words": 4,
-        "question": true,
-        "bing_suggest": true
+        "question": false,
+        "bing_impressions": 1,
+        "bing_position": 9
       },
       "scores": {
-        "striking": 25,
+        "striking": 13,
         "can_be_one": 0
       },
-      "score": 25,
-      "page": "/programmatic/broadcast-style-virtual-events"
-    },
-    {
-      "query": "how to run an event",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/programmatic/event-run-of-show-2026"
-    },
-    {
-      "query": "what is your brand examples",
-      "variants": [
-        "examples of a brand",
-        "what is branding with examples",
-        "good examples of branding"
-      ],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/programmatic/ai-content-operations-agency-for-brands"
+      "score": 13,
+      "page": "/programmatic/podcast-strategy-consulting-deliverables"
     },
     {
       "query": "virtual event production checklist",
@@ -2004,96 +1948,46 @@
         "words": 4,
         "question": false,
         "bing_impressions": 1,
-        "bing_position": 9,
-        "bing_suggest": true
+        "bing_position": 9
       },
       "scores": {
-        "striking": 23,
+        "striking": 13,
         "can_be_one": 0
       },
-      "score": 23,
+      "score": 13,
       "page": "/programmatic/virtual-event-production-checklist"
     },
     {
-      "query": "virtual and hybrid event production",
+      "query": "creative qa checklist",
       "variants": [],
       "signals": {
-        "words": 5,
+        "words": 3,
         "question": false,
-        "bing_suggest": true
+        "bing_impressions": 1,
+        "bing_position": 10
       },
       "scores": {
-        "striking": 20,
+        "striking": 3,
         "can_be_one": 0
       },
-      "score": 20,
-      "page": "/programmatic/virtual-event-production-hybrid-av"
+      "score": 3,
+      "page": "/insights/qa-checklist-for-creative-marketing-deliverables"
     },
     {
-      "query": "event run of show",
-      "variants": [
-        "run of show events",
-        "run of show examples for event",
-        "what is an event run of show"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "page": "/programmatic/event-run-of-show-2026"
-    },
-    {
-      "query": "run of show event template",
-      "variants": [
-        "run of show template for events"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "page": "/insights/virtual-event-run-of-show-template-that-prevents-chaos"
-    },
-    {
-      "query": "growth strategy of a community",
+      "query": "west peek",
       "variants": [],
       "signals": {
-        "words": 5,
+        "words": 2,
         "question": false,
-        "bing_suggest": true
+        "bing_impressions": 1,
+        "bing_position": 8
       },
       "scores": {
-        "striking": 20,
+        "striking": 3,
         "can_be_one": 0
       },
-      "score": 20,
-      "page": "/programmatic/community-led-growth-strategy-framework"
-    },
-    {
-      "query": "options for community growth",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "page": "/programmatic/community-led-growth-comparison"
+      "score": 3,
+      "page": "/programmatic/daily-backup-event-systems"
     }
   ]
 }

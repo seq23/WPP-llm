@@ -1,15 +1,15 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W51",
+  "week": "2026-W52",
   "site": "virtualagency-os.com",
   "tier": "friend",
-  "generated_at": "2026-12-20T15:25:06.488Z",
-  "state": "running",
+  "generated_at": "2026-12-21T19:21:29.258Z",
+  "state": "slow",
   "published": 4,
   "indexed": 0,
-  "pace": 10,
+  "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 1315,
+  "ai_bot_hits": 1487,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -87,20 +87,38 @@
       "strengthen": "https://virtualagency-os.com/programmatic/virtual-event-planning-timeline",
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "at": "2026-12-15"
+    },
+    {
+      "query": "how to build an online community for your business",
+      "strengthen": "https://virtualagency-os.com/questions/how-to-build-an-online-community",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-21"
+    },
+    {
+      "query": "how to live stream music production",
+      "strengthen": "https://virtualagency-os.com/programmatic/live-stream-production-company",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-21"
     }
   ],
   "cap": {
-    "max_live_pages": 35,
+    "max_live_pages": 39,
     "live": 35,
-    "room": 0,
-    "why": "up from 31 to 35: Google impressions 79 in the last 28 days beat 32 in the 28 before"
+    "room": 4,
+    "why": "up from 35 to 39: Google impressions 73 in the last 28 days beat 37 in the 28 before"
   },
   "notes": [
     "not read: AI answer misses (Boss OS does not know virtualagency-os.com (HTTP 404)); could not tell this run",
-    "BUILD held by the cap: 35 live engine page(s), cap 35 (up from 31 to 35: Google impressions 79 in the last 28 days beat 32 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "FIND relevance_screen: not read: every $0 lane of kind 4 is out — workers_ai_cf2: Workers AI daily allowance used (AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers ) (openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, workers_ai_cf2:llama-3.3-70b-instruct-fp8-fast:allowance used); nothing was generated and no paid model was tried (lexical floor only)",
+    "cap: up from 35 to 39: Google impressions 73 in the last 28 days beat 37 in the 28 before",
+    "NAMED NOTE [FREE_MODEL_RATE_LIMITED] the free model route is rate-limited or exhausted (every $0 lane of kind 4 is out — workers_ai_cf2: Workers AI daily allowance used (AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers ) (openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); this run dropped itself to slow for today",
+    "BUILD stopped early: the free model route failed twice in a row",
+    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 3: 0 draft(s) failed the gate and were dropped; 1 got no answer from the free model and stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-20",
     "IndexNow: 1 new page(s) not live yet; submitted when they answer 200",
-    "REFRESH: /questions/hiring-community-manager-remote the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 1 page(s) due, 1 checked, 0 changed"
+    "NAMED NOTE [NO_FREE_MODEL] every free model lane is out; 0 of 3 page(s) published, the searches stay queued for the next run (run 1 in a row since 2026-12-21T19:21:29.258Z) — every $0 lane of kind 4 is out — workers_ai_cf2: Workers AI daily allowance used (AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers ) (openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:http_502); nothing was generated and no paid model was tried"
   ],
   "lanes": {
     "ratio": {
@@ -136,13 +154,25 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 7
+    "could_not_tell": 8
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
     "candidates": 0,
-    "confirmed": 0,
+    "confirmed": "not read: free-model screen (every $0 lane of kind 4 is out — workers_ai_cf2: Workers AI daily allowance used (AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers ) (openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, workers_ai_cf2:llama-3.3-70b-instruct-fp8-fast:allowance used); nothing was generated and no paid model was tried); no comparison priority this run",
     "queued": []
+  },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-21T19:21:29.258Z",
+    "quota": 3,
+    "reasons": [
+      {
+        "reason": "no answer from the free model",
+        "count": 2
+      }
+    ],
+    "red": false
   },
   "seeds": {
     "configured": 3,
@@ -169,5 +199,5 @@
     "refused": [],
     "queued": []
   },
-  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/50643451837"
+  "run_url": "https://github.com/seq23/WPP-llm/actions/runs/50879206076"
 }

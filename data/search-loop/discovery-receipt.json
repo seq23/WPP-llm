@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "virtualagency-os.com",
-  "week": "2026-W51",
-  "generated_at": "2026-12-15T06:57:23.836Z",
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T19:21:29.258Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -19,15 +19,15 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 40,
-      "ok": 40,
+      "calls": 77,
+      "ok": 77,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 40,
-      "ok": 40,
-      "failed": 0,
+      "calls": 3,
+      "ok": 0,
+      "failed": 3,
       "cost_usd": 0
     },
     "api.search.brave.com": {
@@ -38,31 +38,31 @@
     }
   },
   "sources": {
-    "search_console": "ok: 14 rows",
+    "search_console": "ok: 12 rows",
     "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 97 rows",
+    "bing_webmaster": "ok: 99 rows",
     "easy_wins": "ok: 0 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 46 of 150 (free model)",
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "not read: every $0 lane of kind 4 is out — workers_ai_cf2: Workers AI daily allowance used (AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers ) (openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, workers_ai_cf2:llama-3.3-70b-instruct-fp8-fast:allowance used); nothing was generated and no paid model was tried (lexical floor only)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 185,
-    "asked": 40,
+    "planned": 192,
+    "asked": 77,
     "topics": 18,
     "topics_asked": 18,
     "priority_topics": 0,
     "priority_targets": 0
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 185 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (77 of 192 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
     "pulled": "ok: 0 row(s)",
     "candidates": 0,
-    "confirmed": 0,
+    "confirmed": "not read: free-model screen (every $0 lane of kind 4 is out — workers_ai_cf2: Workers AI daily allowance used (AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers ) (openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, workers_ai_cf2:llama-3.3-70b-instruct-fp8-fast:allowance used); nothing was generated and no paid model was tried); no comparison priority this run",
     "queued": []
   },
   "lanes": {
@@ -70,8 +70,8 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 6,
-    "striking": 40,
+    "can_be_one": 5,
+    "striking": 48,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -80,9 +80,9 @@
     }
   },
   "counts": {
-    "candidates": 299,
-    "targets": 46,
-    "strengthen_candidates": 74,
+    "candidates": 101,
+    "targets": 53,
+    "strengthen_candidates": 42,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
