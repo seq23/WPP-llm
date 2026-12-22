@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-16T05:15:29.740Z",
+  "updated_at": "2026-12-22T18:43:16.675Z",
   "outcomes": [
     "IMPROVED",
     "UNCHANGED",
@@ -13279,20 +13279,210 @@
       "evaluated_at": "2026-12-08T22:40:08.663Z",
       "evidence_before": [],
       "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/brand-messaging-architecture",
+      "query": null,
+      "repair_id": "repair_4df7ff9c10b9",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 49.1,
+      "evaluated_at": "2026-12-22T18:43:16.671Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/ai-workflow-consulting",
+      "query": null,
+      "repair_id": "repair_9a548a36a538",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.671Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/community-as-a-service",
+      "query": null,
+      "repair_id": "repair_d5344d0e635d",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.671Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/community-launch-strategy",
+      "query": null,
+      "repair_id": "repair_4394d3d34289",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.671Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/community-operations",
+      "query": null,
+      "repair_id": "repair_8b446a82222e",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.672Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/community-staffing-model",
+      "query": null,
+      "repair_id": "repair_f992085ac45a",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.672Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/event-marketing-strategy",
+      "query": null,
+      "repair_id": "repair_f51db9dc8ada",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.672Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/host-virtual-events",
+      "query": null,
+      "repair_id": "repair_a2a4d045e63d",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.672Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/hybrid-event-production",
+      "query": null,
+      "repair_id": "repair_c7a801bd5c4d",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.672Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/presentation-storytelling",
+      "query": null,
+      "repair_id": "repair_89d2bd412c84",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.672Z",
+      "evidence_before": [],
+      "evidence_after": []
+    },
+    {
+      "route": "/query-atlas/webinar-production",
+      "query": null,
+      "repair_id": "repair_051ced736136",
+      "outcome": "INCONCLUSIVE",
+      "reason": "no_evidence_arrived_within_stale_window",
+      "stale_after_days": 45,
+      "age_days": 45.2,
+      "evaluated_at": "2026-12-22T18:43:16.672Z",
+      "evidence_before": [],
+      "evidence_after": []
     }
   ],
   "truth_rule": "IMPROVED/REGRESSED require dated before and after evidence for the same route/query. Missing or provider-degraded evidence on either side must be recorded as INCONCLUSIVE, never inferred from page edits, build success, or validator status.",
   "last_sweep": {
-    "swept_at": "2026-12-16T05:15:29.740Z",
-    "eligible": 48,
-    "promoted": 0,
+    "swept_at": "2026-12-22T18:43:16.675Z",
+    "eligible": 50,
+    "promoted": 2,
     "retested_from_evidence": 0,
-    "closed_inconclusive_stale": 0,
-    "still_awaiting_evidence": 48,
+    "closed_inconclusive_stale": 11,
+    "still_awaiting_evidence": 39,
     "signal_records_matching_queue_routes": 1,
-    "outcomes_recorded": {},
-    "aged_out_inconclusive": [],
-    "stop_reason": "AWAITING_EVIDENCE",
-    "stop_detail": "48 repair(s) eligible; no dated signal observed after their repair timestamp yet, and none has reached the 45-day stale window"
+    "outcomes_recorded": {
+      "INCONCLUSIVE": 11
+    },
+    "aged_out_inconclusive": [
+      {
+        "route": "/query-atlas/brand-messaging-architecture",
+        "repair_id": "repair_4df7ff9c10b9",
+        "age_days": 49.1
+      },
+      {
+        "route": "/query-atlas/ai-workflow-consulting",
+        "repair_id": "repair_9a548a36a538",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/community-as-a-service",
+        "repair_id": "repair_d5344d0e635d",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/community-launch-strategy",
+        "repair_id": "repair_4394d3d34289",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/community-operations",
+        "repair_id": "repair_8b446a82222e",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/community-staffing-model",
+        "repair_id": "repair_f992085ac45a",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/event-marketing-strategy",
+        "repair_id": "repair_f51db9dc8ada",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/host-virtual-events",
+        "repair_id": "repair_a2a4d045e63d",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/hybrid-event-production",
+        "repair_id": "repair_c7a801bd5c4d",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/presentation-storytelling",
+        "repair_id": "repair_89d2bd412c84",
+        "age_days": 45.2
+      },
+      {
+        "route": "/query-atlas/webinar-production",
+        "repair_id": "repair_051ced736136",
+        "age_days": 45.2
+      }
+    ],
+    "stop_reason": null,
+    "stop_detail": null
   }
 }

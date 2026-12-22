@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-16T05:15:05.597Z",
+  "updated_at": "2026-12-22T18:42:52.402Z",
   "lane": "technical_diagnostic_repair",
   "lane_notes": "Separate from the release-plan create/repair lane in data/releases/daily_velocity_ledger.json. This lane repairs specific diagnosed defects on already-admitted pages and never creates or deletes routes.",
   "daily_cap": 20,
   "route_cooldown_days": 14,
   "today": {
-    "date": "2026-12-16",
-    "repairs_used": 0
+    "date": "2026-12-22",
+    "repairs_used": 2
   },
   "receipts": [
     {
@@ -6273,6 +6273,18 @@
       "route": "/query-atlas/webinar-production",
       "repair_type": "meta_description_length",
       "repaired_at": "2026-12-08T22:39:43.530Z"
+    },
+    {
+      "repair_id": "repair_b2e47c4cea90",
+      "route": "/query-atlas/brand-narrative-strategy",
+      "repair_type": "meta_description_length",
+      "repaired_at": "2026-12-22T18:42:52.399Z"
+    },
+    {
+      "repair_id": "repair_4acfdf15a79e",
+      "route": "/query-atlas/creative-direction-agency",
+      "repair_type": "meta_description_length",
+      "repaired_at": "2026-12-22T18:42:52.402Z"
     }
   ]
 }

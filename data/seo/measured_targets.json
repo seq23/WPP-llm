@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-16T05:15:03.836Z",
+  "generated_at": "2026-12-22T18:42:50.665Z",
   "rule": "A target exists only where a Search Console row measured impressions for the query. Rebuilt by `npm run seo:measured-targets`; read by the publication freeze gate (scripts/lib/publication_freeze.js).",
   "sources": [
     {
       "id": "gsc_28d_query_page",
-      "window": "2026-11-17..2026-12-14",
-      "rows": 16
+      "window": "2026-11-23..2026-12-20",
+      "rows": 13
     },
     {
       "id": "gsc_28d_export",
@@ -14,12 +14,12 @@
     },
     {
       "id": "gsc_90d_query_page",
-      "window": "90 days to 2026-12-16",
+      "window": "90 days to 2026-12-22",
       "rows": 22
     }
   ],
   "excluded_operator_probe_rows": 0,
-  "target_count": 23,
+  "target_count": 24,
   "targets": [
     {
       "query": "west peak",
@@ -37,6 +37,21 @@
       "impressions_gsc_90d_query_page": 22
     },
     {
+      "query": "event marketing timeline",
+      "impressions": 12,
+      "clicks": 0,
+      "best_position": 88.2,
+      "pages": [
+        "/programmatic/event-marketing-strategy-timeline"
+      ],
+      "sources": [
+        "gsc_28d_query_page",
+        "gsc_90d_query_page"
+      ],
+      "impressions_gsc_28d_query_page": 12,
+      "impressions_gsc_90d_query_page": 12
+    },
+    {
       "query": "live event production webinar",
       "impressions": 12,
       "clicks": 0,
@@ -50,25 +65,10 @@
       "impressions_gsc_90d_query_page": 12
     },
     {
-      "query": "event marketing timeline",
-      "impressions": 11,
-      "clicks": 0,
-      "best_position": 87.4,
-      "pages": [
-        "/programmatic/event-marketing-strategy-timeline"
-      ],
-      "sources": [
-        "gsc_28d_query_page",
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_28d_query_page": 11,
-      "impressions_gsc_90d_query_page": 11
-    },
-    {
       "query": "virtual event producer",
       "impressions": 10,
       "clicks": 0,
-      "best_position": 68,
+      "best_position": 67,
       "pages": [
         "/programmatic/virtual-event-management"
       ],
@@ -76,14 +76,14 @@
         "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 10,
+      "impressions_gsc_28d_query_page": 3,
       "impressions_gsc_90d_query_page": 10
     },
     {
       "query": "virtual events checklist",
       "impressions": 7,
       "clicks": 0,
-      "best_position": 74.2,
+      "best_position": 72,
       "pages": [
         "/programmatic/virtual-event-planning"
       ],
@@ -91,16 +91,31 @@
         "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 6,
+      "impressions_gsc_28d_query_page": 2,
       "impressions_gsc_90d_query_page": 7
     },
     {
       "query": "event promotion timeline",
-      "impressions": 5,
+      "impressions": 6,
       "clicks": 0,
-      "best_position": 94.4,
+      "best_position": 93.8,
       "pages": [
         "/programmatic/event-marketing-strategy-timeline"
+      ],
+      "sources": [
+        "gsc_28d_query_page",
+        "gsc_90d_query_page"
+      ],
+      "impressions_gsc_28d_query_page": 6,
+      "impressions_gsc_90d_query_page": 6
+    },
+    {
+      "query": "westpeak one",
+      "impressions": 5,
+      "clicks": 0,
+      "best_position": 62.8,
+      "pages": [
+        "/"
       ],
       "sources": [
         "gsc_28d_query_page",
@@ -121,7 +136,7 @@
         "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 4,
+      "impressions_gsc_28d_query_page": 1,
       "impressions_gsc_90d_query_page": 4
     },
     {
@@ -137,7 +152,7 @@
         "gsc_90d_query_page"
       ],
       "impressions_gsc_28d_export": 3,
-      "impressions_gsc_90d_query_page": 2
+      "impressions_gsc_90d_query_page": 1
     },
     {
       "query": "virtual event production",
@@ -148,10 +163,8 @@
         "/programmatic/what-is-virtual-event-production"
       ],
       "sources": [
-        "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 3,
       "impressions_gsc_90d_query_page": 3
     },
     {
@@ -163,27 +176,10 @@
         "/"
       ],
       "sources": [
-        "gsc_28d_query_page",
         "gsc_28d_export",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 1,
       "impressions_gsc_28d_export": 1,
-      "impressions_gsc_90d_query_page": 3
-    },
-    {
-      "query": "westpeak one",
-      "impressions": 3,
-      "clicks": 0,
-      "best_position": 62.3,
-      "pages": [
-        "/"
-      ],
-      "sources": [
-        "gsc_28d_query_page",
-        "gsc_90d_query_page"
-      ],
-      "impressions_gsc_28d_query_page": 3,
       "impressions_gsc_90d_query_page": 3
     },
     {
@@ -213,7 +209,7 @@
         "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 2,
+      "impressions_gsc_28d_query_page": 1,
       "impressions_gsc_90d_query_page": 2
     },
     {
@@ -225,10 +221,8 @@
         "/programmatic/virtual-event-planning"
       ],
       "sources": [
-        "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 2,
       "impressions_gsc_90d_query_page": 2
     },
     {
@@ -255,10 +249,8 @@
         "/programmatic/virtual-event-planning"
       ],
       "sources": [
-        "gsc_28d_query_page",
         "gsc_90d_query_page"
       ],
-      "impressions_gsc_28d_query_page": 2,
       "impressions_gsc_90d_query_page": 2
     },
     {
@@ -294,15 +286,11 @@
       "impressions": 1,
       "clicks": 0,
       "best_position": 92,
-      "pages": [
-        "/programmatic/executive-broadcast-production-deliverables"
-      ],
+      "pages": [],
       "sources": [
-        "gsc_28d_export",
-        "gsc_90d_query_page"
+        "gsc_28d_export"
       ],
-      "impressions_gsc_28d_export": 1,
-      "impressions_gsc_90d_query_page": 1
+      "impressions_gsc_28d_export": 1
     },
     {
       "query": "narrative os",
@@ -337,6 +325,21 @@
       "best_position": 77,
       "pages": [
         "/programmatic/virtual-event-planning"
+      ],
+      "sources": [
+        "gsc_28d_query_page",
+        "gsc_90d_query_page"
+      ],
+      "impressions_gsc_28d_query_page": 1,
+      "impressions_gsc_90d_query_page": 1
+    },
+    {
+      "query": "virtual event manager",
+      "impressions": 1,
+      "clicks": 0,
+      "best_position": 58,
+      "pages": [
+        "/programmatic/virtual-event-management"
       ],
       "sources": [
         "gsc_28d_query_page",

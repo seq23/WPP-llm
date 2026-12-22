@@ -4,10 +4,10 @@
     "Every measured query is in exactly one family; impressions add up to the measured total. top12 marks the families whose primary page must serve the intent (data/seo/demand_pages.json).",
     "Proven by scripts/validators/validate_demand_families.js (fresh and consistent with measured_targets)."
   ],
-  "measured_targets_generated_at": "2026-12-16T05:15:03.836Z",
+  "measured_targets_generated_at": "2026-12-22T18:42:50.665Z",
   "window": "Search Console, 90 days (plus the 28-day rows), as merged by scripts/build_measured_targets.js",
-  "target_count": 23,
-  "impressions_total": 101,
+  "target_count": 24,
+  "impressions_total": 106,
   "family_count": 28,
   "top_n": 12,
   "top12": [
@@ -15,18 +15,19 @@
     "event-marketing-strategy",
     "virtual-event-production",
     "webinar-production",
-    "investor-event-production"
+    "investor-event-production",
+    "virtual-event-management"
   ],
   "families": [
     {
       "family": "brand-navigational",
       "label": "West Peek brand and misspellings",
       "intent": "navigational",
-      "impressions": 29,
+      "impressions": 31,
       "clicks": 0,
       "query_count": 4,
-      "best_position": 62.3,
-      "weighted_position": 76.4,
+      "best_position": 62.8,
+      "weighted_position": 75.6,
       "head_query": "west peak",
       "current_page": "/",
       "current_page_resolves_to": "/",
@@ -36,7 +37,7 @@
       "landing_pages": [
         {
           "page": "/",
-          "impressions": 29,
+          "impressions": 31,
           "resolves_to": "/"
         }
       ],
@@ -50,17 +51,17 @@
           ]
         },
         {
-          "query": "westpeak",
-          "impressions": 3,
-          "best_position": 82,
+          "query": "westpeak one",
+          "impressions": 5,
+          "best_position": 62.8,
           "pages": [
             "/"
           ]
         },
         {
-          "query": "westpeak one",
+          "query": "westpeak",
           "impressions": 3,
-          "best_position": 62.3,
+          "best_position": 82,
           "pages": [
             "/"
           ]
@@ -81,11 +82,11 @@
       "family": "virtual-event-checklist",
       "label": "Virtual event checklist, planning and hosting",
       "intent": "informational",
-      "impressions": 24,
+      "impressions": 25,
       "clicks": 0,
       "query_count": 8,
-      "best_position": 74.2,
-      "weighted_position": 79.9,
+      "best_position": 72,
+      "weighted_position": 79.7,
       "head_query": "virtual events checklist",
       "current_page": "/programmatic/virtual-event-planning",
       "current_page_resolves_to": "/programmatic/virtual-event-planning",
@@ -99,7 +100,7 @@
         },
         {
           "page": "/programmatic/event-marketing-strategy-timeline",
-          "impressions": 5,
+          "impressions": 6,
           "resolves_to": "/programmatic/event-marketing-strategy-timeline"
         }
       ],
@@ -107,15 +108,15 @@
         {
           "query": "virtual events checklist",
           "impressions": 7,
-          "best_position": 74.2,
+          "best_position": 72,
           "pages": [
             "/programmatic/virtual-event-planning"
           ]
         },
         {
           "query": "event promotion timeline",
-          "impressions": 5,
-          "best_position": 94.4,
+          "impressions": 6,
+          "best_position": 93.8,
           "pages": [
             "/programmatic/event-marketing-strategy-timeline"
           ]
@@ -177,11 +178,11 @@
       "family": "event-marketing-strategy",
       "label": "Event marketing strategy, plans and templates",
       "intent": "informational",
-      "impressions": 13,
+      "impressions": 14,
       "clicks": 0,
       "query_count": 2,
-      "best_position": 87.4,
-      "weighted_position": 88.9,
+      "best_position": 88.2,
+      "weighted_position": 89.5,
       "head_query": "event marketing timeline",
       "current_page": "/programmatic/event-marketing-strategy-timeline",
       "current_page_resolves_to": "/programmatic/event-marketing-strategy-timeline",
@@ -190,15 +191,15 @@
       "landing_pages": [
         {
           "page": "/programmatic/event-marketing-strategy-timeline",
-          "impressions": 13,
+          "impressions": 14,
           "resolves_to": "/programmatic/event-marketing-strategy-timeline"
         }
       ],
       "queries": [
         {
           "query": "event marketing timeline",
-          "impressions": 11,
-          "best_position": 87.4,
+          "impressions": 12,
+          "best_position": 88.2,
           "pages": [
             "/programmatic/event-marketing-strategy-timeline"
           ]
@@ -224,7 +225,7 @@
       "clicks": 0,
       "query_count": 2,
       "best_position": 62,
-      "weighted_position": 66.6,
+      "weighted_position": 65.8,
       "head_query": "virtual event producer",
       "current_page": "/programmatic/virtual-event-management",
       "current_page_resolves_to": "/programmatic/virtual-event-management",
@@ -246,7 +247,7 @@
         {
           "query": "virtual event producer",
           "impressions": 10,
-          "best_position": 68,
+          "best_position": 67,
           "pages": [
             "/programmatic/virtual-event-management"
           ]
@@ -318,11 +319,6 @@
           "page": "/programmatic/agency-rfp-questions-for-financial-services-teams",
           "impressions": 2,
           "resolves_to": "/programmatic/virtual-event-production"
-        },
-        {
-          "page": "/programmatic/executive-broadcast-production-deliverables",
-          "impressions": 1,
-          "resolves_to": "/programmatic/executive-broadcast-production-deliverables"
         }
       ],
       "queries": [
@@ -338,9 +334,7 @@
           "query": "deliverables for broadcast",
           "impressions": 1,
           "best_position": 92,
-          "pages": [
-            "/programmatic/executive-broadcast-production-deliverables"
-          ]
+          "pages": []
         }
       ],
       "rank": 6,
@@ -478,6 +472,41 @@
       "top12": false
     },
     {
+      "family": "virtual-event-management",
+      "label": "Virtual event management",
+      "intent": "service",
+      "impressions": 1,
+      "clicks": 0,
+      "query_count": 1,
+      "best_position": 58,
+      "weighted_position": 58,
+      "head_query": "virtual event manager",
+      "current_page": "/programmatic/virtual-event-management",
+      "current_page_resolves_to": "/programmatic/virtual-event-management",
+      "primary_route": "/programmatic/virtual-event-management",
+      "eligible_for_strengthening": true,
+      "landing_pages": [
+        {
+          "page": "/programmatic/virtual-event-management",
+          "impressions": 1,
+          "resolves_to": "/programmatic/virtual-event-management"
+        }
+      ],
+      "queries": [
+        {
+          "query": "virtual event manager",
+          "impressions": 1,
+          "best_position": 58,
+          "pages": [
+            "/programmatic/virtual-event-management"
+          ]
+        }
+      ],
+      "rank": 11,
+      "top12_rank": 6,
+      "top12": true
+    },
+    {
       "family": "ai-consultant-vs-agency",
       "label": "AI consultant vs AI agency",
       "intent": "comparison",
@@ -494,7 +523,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 11,
+      "rank": 12,
       "top12": false
     },
     {
@@ -514,7 +543,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 12,
+      "rank": 13,
       "top12": false
     },
     {
@@ -534,7 +563,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 13,
+      "rank": 14,
       "top12": false
     },
     {
@@ -554,7 +583,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 14,
+      "rank": 15,
       "top12": false
     },
     {
@@ -574,7 +603,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 15,
+      "rank": 16,
       "top12": false
     },
     {
@@ -594,7 +623,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 16,
+      "rank": 17,
       "top12": false
     },
     {
@@ -614,7 +643,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 17,
+      "rank": 18,
       "top12": false
     },
     {
@@ -634,7 +663,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 18,
+      "rank": 19,
       "top12": false
     },
     {
@@ -654,7 +683,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 19,
+      "rank": 20,
       "top12": false
     },
     {
@@ -674,7 +703,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 20,
+      "rank": 21,
       "top12": false
     },
     {
@@ -694,7 +723,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 21,
+      "rank": 22,
       "top12": false
     },
     {
@@ -714,7 +743,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 22,
+      "rank": 23,
       "top12": false
     },
     {
@@ -734,7 +763,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 23,
+      "rank": 24,
       "top12": false
     },
     {
@@ -754,7 +783,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 24,
+      "rank": 25,
       "top12": false
     },
     {
@@ -774,7 +803,7 @@
       "no_measured_queries": true,
       "landing_pages": [],
       "queries": [],
-      "rank": 25,
+      "rank": 26,
       "top12": false
     },
     {
@@ -790,26 +819,6 @@
       "current_page": null,
       "current_page_resolves_to": null,
       "primary_route": "/programmatic/event-run-of-show",
-      "eligible_for_strengthening": true,
-      "no_measured_queries": true,
-      "landing_pages": [],
-      "queries": [],
-      "rank": 26,
-      "top12": false
-    },
-    {
-      "family": "virtual-event-management",
-      "label": "Virtual event management",
-      "intent": "service",
-      "impressions": 0,
-      "clicks": 0,
-      "query_count": 0,
-      "best_position": null,
-      "weighted_position": null,
-      "head_query": null,
-      "current_page": null,
-      "current_page_resolves_to": null,
-      "primary_route": "/programmatic/virtual-event-management",
       "eligible_for_strengthening": true,
       "no_measured_queries": true,
       "landing_pages": [],
