@@ -371,6 +371,11 @@ function note(description, budget = 150) {
 // Pages consolidated into their topic's strongest page (data/seo/prune_ledger.json)
 // are not part of the site: no hub, sibling or breadcrumb may point at them.
 const prune = require('./lib/prune.js');
+const { isDeadLink } = require('./lib/dead_link.js');
+const { strip } = require('./strip_gone_links.js');
+// Every page this generator writes is finished through strip_gone_links, so a full rebuild
+// cannot bring back a link to a retired page, nor leave a box with an empty heading.
+const writePage = (abs, html) => fs.writeFileSync(abs, strip(html));
 const progFiles = fs.readdirSync(path.join(ROOT, 'programmatic'))
   .filter((n) => n.endsWith('.html') && !prune.isPruned(`/programmatic/${n.replace(/\.html$/, '')}`)).sort();
 
@@ -874,7 +879,9 @@ function injectProgrammatic(page) {
   // on every row of this block. The suffix is what makes a sibling different,
   // and a note already used on this page is dropped rather than repeated.
   const sibNotes = new Set();
-  const sibs = page.siblings.map((s) => {
+  // A sibling the site now answers 410 for is not a link worth printing (22 Dec 2026 recovery).
+  const liveSiblings = page.siblings.filter((s) => !isDeadLink(s.route));
+  const sibs = liveSiblings.map((s) => {
     let summary = hubNote(s);
     if (summary && sibNotes.has(summary)) summary = '';
     if (summary) sibNotes.add(summary);
@@ -883,11 +890,14 @@ function injectProgrammatic(page) {
 
   const related = `\n<!--link-arch:related--><section class="related-links" data-related="true"><h2>Related ${esc(c.label)} decisions</h2><p>Other pages in this topic that usually come up in the same conversation. The full set is on the <a href="/topics/${c.slug}">${esc(sentenceCase(c.label))} hub</a>${pillarRoute ? `, under <a href="${pillarRoute}">${esc(PILLAR_LABEL[c.pillar] || c.pillar)}</a>` : ''}.</p><ul class="hub-list">${sibs}</ul></section><!--/link-arch:related-->`;
 
-  const closeIdx = html.lastIndexOf('</article>');
-  html = html.slice(0, closeIdx) + related + '\n' + html.slice(closeIdx);
+  // A box whose links are all retired is dropped, never left as an empty heading.
+  if (liveSiblings.length) {
+    const closeIdx = html.lastIndexOf('</article>');
+    html = html.slice(0, closeIdx) + related + '\n' + html.slice(closeIdx);
+  }
 
   // Neighbouring topics: where to go when this is not the reader's question.
-  const nbrs = (page.neighbours || []).filter((n) => n.opener && n.opener.route !== page.route);
+  const nbrs = (page.neighbours || []).filter((n) => n.opener && n.opener.route !== page.route && !isDeadLink(n.opener.route) && !isDeadLink(`/topics/${n.cluster.slug}`));
   if (nbrs.length) {
     const pillarLabel = PILLAR_LABEL[c.pillar] || sentenceCase(deslug(c.pillar));
     // The opener's own heading is formulaic ("What should you decide first
@@ -931,7 +941,7 @@ function injectPillar(rel, pillarKey) {
 
   const cs = clusterList.filter((c) => c.pillar === pillarKey);
   if (!cs.length) {
-    if (html !== before) fs.writeFileSync(abs, html);
+    if (html !== before) writePage(abs, html);
     return { rel, changed: html !== before, count: 0 };
   }
   const total = cs.reduce((s, c) => s + c.members.length, 0);
@@ -944,7 +954,7 @@ function injectPillar(rel, pillarKey) {
   const close = html.lastIndexOf('</main>');
   if (close < 0) throw new Error(`no </main> in ${rel}`);
   html = html.slice(0, close) + block + '\n' + html.slice(close);
-  if (html !== before) fs.writeFileSync(abs, html);
+  if (html !== before) writePage(abs, html);
   return { rel, changed: html !== before, count: cs.length };
 }
 
@@ -1211,8 +1221,8 @@ if (PLAN_ONLY) {
 // 1. Hubs
 fs.mkdirSync(TOPICS_DIR, { recursive: true });
 if (!SCOPE_ONLY) {
-  fs.writeFileSync(path.join(TOPICS_DIR, 'index.html'), topicsIndexHtml());
-  for (const c of clusterList) fs.writeFileSync(path.join(TOPICS_DIR, `${c.slug}.html`), hubHtml(c));
+  writePage(path.join(TOPICS_DIR, 'index.html'), topicsIndexHtml());
+  for (const c of clusterList) writePage(path.join(TOPICS_DIR, `${c.slug}.html`), hubHtml(c));
 }
 touchedRoutes.add('/topics/');
 for (const c of clusterList) touchedRoutes.add(`/topics/${c.slug}`);
@@ -1223,7 +1233,7 @@ for (const p of pages) {
   touchedRoutes.add(p.route);
   if (SCOPE_ONLY) continue;
   const r = injectProgrammatic(p);
-  if (r.changed) { fs.writeFileSync(r.abs, r.html); progChanged += 1; }
+  if (r.changed) { writePage(r.abs, r.html); progChanged += 1; }
 }
 
 // 3. Pillar hubs
@@ -1251,7 +1261,7 @@ for (const m of sitePages) {
   if (m.cluster) siteClusterFiled += 1;
   if (SCOPE_ONLY) continue;
   const r = injectSitePage(m, sitePages);
-  if (r.changed) { fs.writeFileSync(r.abs, r.html); siteChanged += 1; }
+  if (r.changed) { writePage(r.abs, r.html); siteChanged += 1; }
 }
 
 // 5. One main-nav entry site-wide
@@ -1267,7 +1277,7 @@ for (const rel of siteFiles()) {
   // outside the transaction and fail the freeze.
   if (/<a href="\/topics\/">/.test(next)) touchedRoutes.add(route.replace(/(.)\/$/, '$1'));
   if (next !== html) {
-    if (!SCOPE_ONLY) { fs.writeFileSync(abs, next); navChanged += 1; }
+    if (!SCOPE_ONLY) { writePage(abs, next); navChanged += 1; }
   }
 }
 

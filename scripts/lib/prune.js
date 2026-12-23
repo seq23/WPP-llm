@@ -113,27 +113,80 @@ function onTopicHub(route) {
 const OFF_SITE_DOORS = new Set(['https://westpeekproductions.com/community-as-a-service/']);
 const isOffSiteDoor = (to) => OFF_SITE_DOORS.has(String(to || '').split('?')[0]);
 
+// RECOVERY (22 Dec 2026, scaled-content demotion): data/seo/recovery_keep.json (written by
+// scripts/plan_recovery.js) is the short list of pages the site still serves and indexes.
+// A route in `keep` is never pruned. A route in `noindex` is served but noindexed and out of
+// the sitemap. A page under a template folder that is in neither, and a 301 that sent a
+// template to an unrelated hub, is GONE: not deployed, answered 410 by functions/_middleware.js.
+// Without the file (an older checkout) nothing changes.
+const RECOVERY_REL = 'data/seo/recovery_keep.json';
+const RECOVERY = path.join(ROOT, RECOVERY_REL);
+const lastSlug = (r) => norm(r).split('/').pop();
+
 let cache = null;
 function load() {
   if (cache) return cache;
   const ledger = fs.existsSync(LEDGER) ? JSON.parse(fs.readFileSync(LEDGER, 'utf8')) : { kept: [], redirects: [], noindex: [] };
   const redirectTo = new Map((ledger.redirects || []).map((r) => [norm(r.from), r.to]));
   const noindex = new Set((ledger.noindex || []).map((r) => norm(r.route || r)));
-  cache = { ledger, redirectTo, noindex, kept: new Set((ledger.kept || []).map((r) => norm(r.route || r))) };
+  let recovery = null;
+  if (fs.existsSync(RECOVERY)) {
+    const raw = JSON.parse(fs.readFileSync(RECOVERY, 'utf8'));
+    if (!Array.isArray(raw.keep) || raw.keep.length < 10) throw new Error(`prune: ${RECOVERY_REL} lists ${Array.isArray(raw.keep) ? raw.keep.length : 'no'} kept pages; refusing to read a partial plan (would retire the whole site)`);
+    recovery = { keep: new Set(raw.keep.map(norm)), noindex: new Set((raw.noindex || []).map(norm)), prefixes: raw.gone_prefixes || [] };
+  }
+  cache = { ledger, redirectTo, noindex, recovery, kept: new Set((ledger.kept || []).map((r) => norm(r.route || r))) };
   return cache;
 }
 
-/** Pruned = not served as a page (301) or not indexed. */
-function isRedirected(route) { return load().redirectTo.has(norm(route)); }
-function isNoindexed(route) { return load().noindex.has(norm(route)); }
-function isPruned(route) { return isOffTopic(route) || isRedirected(route) || isNoindexed(route); }
-function redirectTarget(route) { return load().redirectTo.get(norm(route)) || null; }
+/** A page of a template family: under a gone prefix, or an /answers/ or /learn/ child. */
+function isTemplatePath(route) {
+  const n = norm(route);
+  const rec = load().recovery;
+  if (!rec) return false;
+  return rec.prefixes.some((p) => n.startsWith(p) || `${n}/` === p) || /^\/(?:answers|learn)\/[^/]+$/.test(n);
+}
+const isKeptByRecovery = (route) => { const rec = load().recovery; return !!rec && rec.keep.has(norm(route)); };
+const isServedByRecovery = (route) => { const rec = load().recovery; return !!rec && (rec.keep.has(norm(route)) || rec.noindex.has(norm(route))); };
+
+/**
+ * May this redirect stay a 301? Only to a page the site still serves, and a template page only
+ * to its own twin (same last slug): a template folded into an unrelated hub is a soft 404 to
+ * Google and is answered 410 instead. `finalTo` is the page the redirect chain ends on.
+ */
+function retainsRedirect(from, finalTo) {
+  const rec = load().recovery;
+  if (!rec) return true;
+  if (!String(finalTo).startsWith('/')) return isOffSiteDoor(finalTo);
+  const f = norm(String(finalTo).split('#')[0].split('?')[0]);
+  // Only to an indexed page, and never to the home page (a retired page sent home reads as a soft 404).
+  if (!rec.keep.has(f) || f === '/') return false;
+  return !isTemplatePath(from) || lastSlug(from) === lastSlug(f);
+}
+
+/** Pruned = not served as a page (301, 410) or not indexed. */
+function isRedirected(route) {
+  const n = norm(route);
+  const to = load().redirectTo.get(n);
+  if (to === undefined || isKeptByRecovery(n)) return false;
+  return retainsRedirect(n, finalTarget(to));
+}
+function isGone(route) {
+  const n = norm(route);
+  if (!load().recovery || isServedByRecovery(n)) return false;
+  if (isTemplatePath(n)) return true;
+  const to = load().redirectTo.get(n);
+  return to !== undefined && !retainsRedirect(n, finalTarget(to));
+}
+function isNoindexed(route) { const n = norm(route); return !isKeptByRecovery(n) && (load().noindex.has(n) || !!(load().recovery && load().recovery.noindex.has(n))); }
+function isPruned(route) { return !isKeptByRecovery(route) && (isOffTopic(route) || isRedirected(route) || isNoindexed(route) || isGone(route)); }
+function redirectTarget(route) { return isRedirected(route) ? load().redirectTo.get(norm(route)) : null; }
 
 /** True when a repo-relative file is a pruned page the deploy must leave out. */
 function isRedirectedFile(rel) {
   const r = '/' + String(rel).replace(/\\/g, '/').replace(/^\.?\//, '');
   if (!r.endsWith('.html')) return false;
-  return isRedirected(r) || isOffTopic(r);
+  return !isKeptByRecovery(r) && (isRedirected(r) || isOffTopic(r) || isGone(r));
 }
 
 /** Follow a chain of rules (prune and any extra map) to the page it ends on. */
@@ -149,11 +202,11 @@ function finalTarget(to, extra = new Map()) {
 }
 
 function redirectRules() {
-  return (load().ledger.redirects || []).map((r) => ({ from: norm(r.from), to: r.to, status: 301 }));
+  return (load().ledger.redirects || []).map((r) => ({ from: norm(r.from), to: r.to, status: 301 })).filter((r) => isRedirected(r.from));
 }
 
 module.exports = {
   OFF_SITE_DOORS, isOffSiteDoor, ROOT, LEDGER, LEDGER_REL, KEEP_MIN_IMPRESSIONS, PRUNABLE_PREFIXES,
-  isOnTopic, isOffTopic, isCommunityTopic, isInScope, COMMUNITY_ANSWERS, onTopicHub, norm, load, finalTarget, isRedirected, isNoindexed, isPruned, redirectTarget, isRedirectedFile, redirectRules,
+  isOnTopic, isOffTopic, isCommunityTopic, isInScope, COMMUNITY_ANSWERS, onTopicHub, norm, load, finalTarget, isRedirected, isNoindexed, isPruned, isGone, isTemplatePath, retainsRedirect, redirectTarget, isRedirectedFile, redirectRules, RECOVERY, RECOVERY_REL,
   _reset() { cache = null; },
 };

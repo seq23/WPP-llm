@@ -17,6 +17,7 @@ const path = require('path');
 const prune = require('./lib/prune.js');
 const { ROOT, parseRedirects, resolvePath } = require('./lib/pages_routing.js');
 const { isPublishedPath } = require('./assemble_pages_output.js');
+const { isDeadLink } = require('./lib/dead_link.js');
 
 const HOST = 'https://virtualagency-os.com';
 const selfTest = process.argv.includes('--self-test');
@@ -26,7 +27,7 @@ const measured = (JSON.parse(fs.readFileSync(path.join(ROOT, 'data/search_intell
   .map((p) => new URL(p.page).pathname);
 if (selfTest) {
   const m = new Set(measured);
-  const drop = ledger.redirects.find((r) => m.has(r.from));
+  const drop = ledger.redirects.find((r) => m.has(r.from) && prune.isRedirected(r.from));
   rules = rules.filter((r) => r.from !== drop.from);
 }
 
@@ -38,7 +39,7 @@ const deployed = (rel) => isPublishedPath(rel) && fs.existsSync(path.join(ROOT, 
 if (!selfTest) {
   const literal = new Set(parseRedirects(ROOT, { withMap: false }).map((r) => r.from));
   for (const p of new Set(measured)) {
-    if (!p.endsWith('.html')) continue;
+    if (!p.endsWith('.html') || isDeadLink(p)) continue; // a retired path is answered 410 by the Function
     if (!literal.has(p) && !deployed(p.replace(/^\//, ''))) errors.push(`${p} has no literal _redirects rule and no deployed file (Pages answers 404)`);
   }
 }
@@ -49,7 +50,8 @@ for (const p of new Set(measured)) {
   if (r.kind === 'redirect') {
     const t = resolvePath(r.to.split('?')[0], { root: ROOT, rules });
     if (t.kind !== 'page') errors.push(`${p} -> ${r.to} does not land on a page`);
-  } else if (r.kind !== 'page') errors.push(`${p} answers ${r.kind}`);
+  } else if (r.kind === 'missing' && isDeadLink(p)) continue; // 410 from functions/_middleware.js, proven by test:gone-routes
+  else if (r.kind !== 'page') errors.push(`${p} answers ${r.kind}`);
 }
 if (selfTest) {
   if (!errors.length) { console.error('test:prune self-test FAILED: a dropped redirect went unnoticed'); process.exit(1); }
@@ -110,12 +112,13 @@ const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/redirects/consolida
 const vm = require('vm');
 const source = fs.readFileSync(path.join(ROOT, 'functions/_middleware.js'), 'utf8')
   .replace(/^import redirects[^;]+;/m, '')
+  .replace(/^import allowed[^;]+;/m, '')
   .replace('export function onRequest', 'function onRequest');
 function mapProblems(redirects) {
-  const handler = vm.runInNewContext(source + '\nonRequest', { redirects, URL, Response });
+  const handler = vm.runInNewContext(source + '\nonRequest', { redirects, allowed: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/redirects/gone_routes.json'), 'utf8')), URL, Response, Object });
   const problems = [];
   if (!Object.keys(redirects).length) problems.push('empty redirect map');
-  for (const { from } of ledger.redirects) {
+  for (const { from } of ledger.redirects.filter((r) => prune.isRedirected(r.from))) {
     if (!redirects[from]) problems.push(`retired ${from} has no map entry`);
   }
   for (const [from, to] of Object.entries(redirects)) {
@@ -134,15 +137,16 @@ function mapProblems(redirects) {
 }
 errors.push(...mapProblems(map));
 // Prove this same behaviour check catches missing coverage, chains and loops.
-const [first, second] = ledger.redirects.slice(0, 2).map((r) => r.from);
+const [first, second] = ledger.redirects.filter((r) => prune.isRedirected(r.from)).slice(0, 2).map((r) => r.from);
 for (const broken of [Object.fromEntries(Object.entries(map).filter(([f]) => f !== first)), { ...map, [first]: second }, { ...map, [first]: first }]) {
   assert.ok(mapProblems(broken).length, 'negative proof: corrupt redirect map went unnoticed');
 }
-for (const k of ledger.kept) {
+for (const k of ledger.kept.filter((x) => !isDeadLink(x.route))) {
   const r = resolvePath(k.route, { root: ROOT, rules: compressed });
   if (r.kind !== 'page') errors.push(`kept ${k.route} is answered by ${r.kind} ${r.to || ''}`);
 }
-for (const k of ledger.kept) if (!deployed(`${k.route.replace(/^\//, '')}.html`)) errors.push(`kept ${k.route} is not deployed`);
+for (const k of ledger.kept.filter((x) => !isDeadLink(x.route))) if (!deployed(`${k.route.replace(/^\//, '')}.html`)) errors.push(`kept ${k.route} is not deployed`);
 if (ledger.kept.length < 50 || ledger.redirects.length < 100) errors.push(`ledger looks empty: ${ledger.kept.length} kept, ${ledger.redirects.length} redirects`);
 if (errors.length) { console.error(`test:prune FAILED (${errors.length}):\n  ${errors.slice(0, 15).join('\n  ')}`); process.exit(1); }
-console.log(`test:prune OK: ${new Set(measured).size} measured URLs answer a page or one 301; ${ledger.redirects.length} consolidated pages out of the deploy and sitemap; ${ledger.kept.length} kept pages deployed`);
+const gone = new Set(measured).size ? [...new Set(measured)].filter((p) => isDeadLink(p)).length : 0;
+console.log(`test:prune OK: ${new Set(measured).size} measured URLs answer a page, one 301 or (${gone}) a 410; ${ledger.redirects.length} consolidated pages out of the deploy and sitemap; ${ledger.kept.filter((x) => !isDeadLink(x.route)).length} of ${ledger.kept.length} ledger-kept pages deployed (the rest retired by the recovery plan)`);

@@ -36,6 +36,7 @@
 const fs = require('fs');
 const path = require('path');
 const { contentForPage } = require('./wpp_cta.js');
+const { isDeadLink } = require('./dead_link.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const HOST = 'https://virtualagency-os.com';
@@ -121,7 +122,7 @@ const NAV = [
   ['/about', 'About'],
 ];
 function headerHtml(slug) {
-  const links = NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
+  const links = NAV.filter(([h]) => !isDeadLink(h)).map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
   return `<header class="site-header" ${MARK}><div class="header-inner"><a class="brand" href="${WPP_SITE}" aria-label="West Peek Productions website"><img src="/assets/west-peek-productions-logo.jpeg" alt="West Peek Productions logo" width="36" height="36"><span class="name">West Peek Productions</span></a><nav class="nav" aria-label="Primary">${links}${doorLinks('door')}<a class="btn nav-cta" href="${inquiryHref(slug, 'nav')}">Get a production plan</a></nav></div></header>`;
 }
 // Every page the sitemap announces must be reachable from the finished chrome
@@ -142,7 +143,7 @@ const FOOTER_NAV = [
   ['/about', 'About'],
 ];
 function footerHtml() {
-  const links = FOOTER_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
+  const links = FOOTER_NAV.filter(([h]) => !isDeadLink(h)).map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
   return `<footer class="site-footer" ${MARK}><div class="footer-inner"><nav class="footer-nav" aria-label="More">${links}${doorLinks('door')}</nav><p>West Peek Productions runs virtual, hybrid and webinar events and community as a service. Website: <a href="${WPP_SITE}">westpeekproductions.com</a>. Questions: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p></div></footer>`;
 }
 /** The box speaks to the page's own event type. */

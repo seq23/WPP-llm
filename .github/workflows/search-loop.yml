@@ -47,7 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - id: guard
-        run: node scripts/runtime_guard.mjs
+        run: node scripts/runtime_guard.mjs search-loop
 
   search-loop:
     needs: runtime

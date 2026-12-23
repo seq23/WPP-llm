@@ -1,0 +1,13 @@
+{
+  "schema": "retired-lanes-v1",
+  "note": "Retired, not deleted: the code and workflows stay; scripts/runtime_guard.mjs <lane> answers allowed=false for a lane listed here, so its jobs run as green no-ops. Remove a lane from this list to switch it back on.",
+  "retired_at": "2026-12-22",
+  "lanes": {
+    "search-loop": {
+      "reason": "Scaled-content demotion (Google August 2026 spam update): the site published ~3,000 template pages and views collapsed. No new question pages until recovery is measured."
+    },
+    "query-atlas": {
+      "reason": "Same cause: the query atlas, release plan and rewrite lane mass-produce template pages. Retired with the search loop."
+    }
+  }
+}
