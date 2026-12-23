@@ -29,3 +29,11 @@ schedule); see the notes below for what moved.
 
 ## Moved on 1 Nov 2026 (search loop)
 - Programmatic Content Release (`programmatic-release.yml`) retired; the Search Loop takes its 03:35 CT slot, once a day.
+
+## Retired lanes (22 Dec 2026)
+
+The Search Loop (`search-loop.yml`, `search-loop.config.json` mode `off`) and the query-atlas / release-plan lane
+(`query-intelligence.yml`) are retired, not deleted: `data/admin/retired_lanes.json` lists them and
+`node scripts/runtime_guard.mjs <lane>` answers `allowed=false`, so the schedules still fire and finish green as no-ops.
+Cause: a scaled-content demotion after ~3,000 template pages. To switch a lane back on, remove it from the file (a plan for the owner first).
+GSC measurement (`search-repair-retest.yml` and the weekly indexed-count check) keeps running. `npm run test:retired-lanes` guards this.

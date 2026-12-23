@@ -135,6 +135,7 @@
     "test:rewrite-quality": "node scripts/test_rewrite_quality.js",
     "content:rewrite-kept": "node scripts/content/rewrite_kept_pages.js",
     "seo:plan-prune": "node scripts/plan_prune.js",
+    "test:retired-lanes": "node scripts/test_retired_lanes.js --self-test && node scripts/test_retired_lanes.js",
     "test:prune": "node scripts/test_prune.js --self-test && node scripts/test_prune.js",
     "test:main-door": "node scripts/test_main_door_links.js --self-test && node scripts/test_main_door_links.js",
     "validate:structured-data": "node scripts/validators/validate_structured_data.js",

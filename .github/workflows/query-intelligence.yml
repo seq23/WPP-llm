@@ -43,7 +43,7 @@ jobs:
           python-version: '3.11'
       - run: bash scripts/ci_npm_install.sh
       - id: runtime
-        run: node scripts/runtime_guard.mjs
+        run: node scripts/runtime_guard.mjs query-atlas
       - run: python -m pip install --upgrade pip && python -m pip install google-api-python-client google-auth google-auth-httplib2
       - name: Sync latest main before writing artifacts
         if: steps.runtime.outputs.allowed == 'true'
