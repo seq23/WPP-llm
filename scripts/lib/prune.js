@@ -144,7 +144,7 @@ function isTemplatePath(route) {
   const n = norm(route);
   const rec = load().recovery;
   if (!rec) return false;
-  return rec.prefixes.some((p) => n.startsWith(p)) || /^\/(?:answers|learn)\/[^/]+$/.test(n);
+  return rec.prefixes.some((p) => n.startsWith(p) || `${n}/` === p) || /^\/(?:answers|learn)\/[^/]+$/.test(n);
 }
 const isKeptByRecovery = (route) => { const rec = load().recovery; return !!rec && rec.keep.has(norm(route)); };
 const isServedByRecovery = (route) => { const rec = load().recovery; return !!rec && (rec.keep.has(norm(route)) || rec.noindex.has(norm(route))); };

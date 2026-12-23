@@ -50,7 +50,7 @@ function problems(over) {
     }
   }
   // retired pages answer 410: GET, HEAD, with a slash and .html, and carry noindex
-  const retired = ['/questions', '/programmatic/virtual-event-services', '/questions/starting-a-community-business', '/topics/virtual-event-production', '/insights/how-to-run-a-virtual-summit-that-feels-calm', '/answers/agency-execution-system', '/learn/what-is-ai-marketing.html', '/calculator-that-never-existed'];
+  const retired = ['/questions', '/programmatic/agency-content-operations', '/questions/starting-a-community-business', '/topics/virtual-event-production', '/insights/how-to-run-a-virtual-summit-that-feels-calm', '/answers/agency-execution-system', '/learn/what-is-ai-marketing.html', '/calculator-that-never-existed'];
   for (const p of retired) {
     if (Object.hasOwn(map, p.replace(/\.html$/, ''))) continue;
     for (const method of ['GET', 'HEAD']) {
@@ -73,6 +73,25 @@ function problems(over) {
     const { res, nexted } = run(p);
     if (nexted !== 1 || (res && res.status === 410)) out.push(`sitemap lists ${p}, which is not served`);
   }
+  // the fold's source paths (fold panel Decision 3, data/seo/fold_sources.json) must keep serving until the fold
+  // lands: bare and as .html, each answers 200 (next) or a 301 to a page that answers 200 (review 22 Dec 2026)
+  const fold = JSON.parse(read('data/seo/fold_sources.json'));
+  if (fold.sources.length < 50) out.push(`fold_sources.json lists only ${fold.sources.length} sources (the plan has 54)`);
+  for (const src of [...fold.sources, ...fold.extras]) {
+    const bare = src.length > 1 ? src.replace(/\/+$/, '') : src;
+    for (const p of bare === '/' ? ['/'] : [bare, bare + '.html']) {
+      const { res, nexted } = run(p);
+      if (nexted === 1 && !(res && res.status === 410)) continue;
+      if (res && [301, 308].includes(res.status)) {
+        const to = new URL(res.headers.get('Location'), HOST).pathname;
+        const hop = run(to);
+        if (hop.nexted === 1 || (hop.res && [301, 308].includes(hop.res.status))) continue;
+        out.push(`fold source ${p} redirects to ${to}, which answers ${hop.res && hop.res.status}`);
+        continue;
+      }
+      out.push(`fold source ${p} answers ${res && res.status}, not a served page or a 301 (the fold needs it until 12 Jan 2027)`);
+    }
+  }
   // an unreadable allow-list fails open: it never retires the whole site
   const broken = load({ source: over && over.source, allowed: { served: [], passthrough_prefixes: [] } });
   { let n = 0; const r = broken({ request: new Request(HOST + '/programmatic/virtual-event-services'), next: () => { n += 1; return new Response('s'); } }); if (n !== 1 || r.status === 410) out.push('an empty allow-list answered 410 (must fail open)'); }
@@ -88,6 +107,7 @@ if (process.argv.includes('--self-test')) {
     'a served page missing from the allow-list': [{ allowed: { ...served, served: served.served.filter((r) => r !== '/about') } }, 'published /about'],
     'passthrough prefixes dropped': [{ allowed: { ...served, passthrough_prefixes: [] } }, '/go/anything must pass'],
     'fail-open guard removed': [{ source: (s) => s.replace('allowed.served.length < 10', 'false'), allowed: { served: [], passthrough_prefixes: [] } }, 'must fail open'],
+    'fold source dropped from the allow-list': [{ allowed: { ...served, served: served.served.filter((r) => r !== '/programmatic/hybrid-event-platform') } }, 'fold source /programmatic/hybrid-event-platform'],
     'assets answered 410': [{ source: (s) => s.replace("if (/\\.[A-Za-z0-9]+$/.test(pathname) && !/\\.html$/.test(pathname)) return false;", '') }, '/robots.txt must pass'],
   };
   let bad = 0;

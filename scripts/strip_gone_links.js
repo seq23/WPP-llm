@@ -5,7 +5,7 @@
 //   <li> holding a dead link   -> the whole <li> goes
 //   dead tile / nav / footer link -> the link goes
 //   dead link inside a sentence  -> the words stay, the link goes
-//   a list left empty, and its section -> go
+//   a list left empty -> goes; its section goes too only when that list (and an h2-h6) was all it held
 const fs = require('fs');
 const path = require('path');
 const { isDeadLink, served } = require('./lib/dead_link.js');
@@ -30,7 +30,14 @@ function strip(html) {
     return /\bclass=["'][^"']*(tile|btn|button|card|primary)\b/i.test(attrs) || /<(strong|span|div|h\d|img)\b/i.test(inner) ? '' : inner;
   });
   // 4. empty lists, then the section that held only that list
-  out = out.replace(/<section\b[^>]*>(?:(?!<\/section>)[\s\S])*?<(ul|ol)\b[^>]*>\s*<\/\1>(?:(?!<\/section>)[\s\S])*?<\/section>/gi, '');
+  // A section goes only when the emptied list (and at most an h2-h6 heading) was all it held. A section
+  // with an h1, a paragraph or anything else keeps it all; only the empty list goes (review 22 Dec 2026:
+  // /insights lost its heading and intro).
+  out = out.replace(/<section\b[^>]*>((?:(?!<\/section>)[\s\S])*?)<\/section>/gi, (sec, inner) => {
+    if (!/<(ul|ol)\b[^>]*>\s*<\/\1>/i.test(inner)) return sec;
+    const rest = inner.replace(/<(ul|ol)\b[^>]*>\s*<\/\1>/gi, '').replace(/<h[2-6]\b[^>]*>[\s\S]*?<\/h[2-6]>/gi, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+    return rest === '' && !/<h1\b/i.test(inner) ? '' : sec;
+  });
   out = out.replace(/<(ul|ol)\b[^>]*>\s*<\/\1>/gi, '');
   return out;
 }

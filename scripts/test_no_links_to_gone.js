@@ -55,11 +55,18 @@ function check(root, extraHtml) {
 }
 
 if (process.argv.includes('--self-test')) {
-  const goneRoute = '/programmatic/virtual-event-services';
+  const goneRoute = '/programmatic/agency-content-operations';
   if (!isDeadLink(goneRoute)) { console.error('self-test: the planted route is not retired'); process.exit(1); }
   const bad = check(ROOT, `<a href="${goneRoute}">x</a>`);
   if (!bad.some((b) => b.startsWith('self-test.html'))) { console.error('self-test FAILED: a link to a retired page was not caught'); process.exit(1); }
   console.log(`self-test ok: a link to retired ${goneRoute} is caught`);
+  // strip_gone_links keeps a hub's heading and intro when only its list is emptied, and drops a section that held only the list
+  const { strip } = require('./strip_gone_links.js');
+  const hub = `<main><section><h1>Insights</h1><p>Intro words stay.</p><ul><li><a href="${goneRoute}">x</a></li></ul></section><section><h2>Related</h2><ul><li><a href="${goneRoute}">y</a></li></ul></section></main>`;
+  const out = strip(hub);
+  if (!out.includes('<h1>Insights</h1>') || !out.includes('Intro words stay.')) { console.error('self-test FAILED: strip_gone_links removed a section that held a heading and intro'); process.exit(1); }
+  if (/Related|<ul/.test(out)) { console.error('self-test FAILED: strip_gone_links left an empty list or its heading-only section'); process.exit(1); }
+  console.log('self-test ok: a hub keeps its heading and intro when only its list empties');
   process.exit(0);
 }
 const bad = check(ROOT);
