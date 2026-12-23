@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:43:05.930Z",
+  "generated_at": "2026-12-23T21:27:57.351Z",
   "workflow_count": 11,
   "workflows": [
     "admin-command.yml",
@@ -286,6 +286,56 @@
       "workflow_name": "CI - Build and Validate",
       "job": "build_validate",
       "step": 19,
+      "name": "npm run test:retired-lanes",
+      "npm_script": "test:retired-lanes",
+      "direct_paths": [],
+      "env_keys": []
+    },
+    {
+      "workflow": "ci.yml",
+      "workflow_name": "CI - Build and Validate",
+      "job": "build_validate",
+      "step": 20,
+      "name": "npm run test:gone-routes",
+      "npm_script": "test:gone-routes",
+      "direct_paths": [],
+      "env_keys": []
+    },
+    {
+      "workflow": "ci.yml",
+      "workflow_name": "CI - Build and Validate",
+      "job": "build_validate",
+      "step": 21,
+      "name": "npm run test:redirects-valid",
+      "npm_script": "test:redirects-valid",
+      "direct_paths": [],
+      "env_keys": []
+    },
+    {
+      "workflow": "ci.yml",
+      "workflow_name": "CI - Build and Validate",
+      "job": "build_validate",
+      "step": 22,
+      "name": "npm run test:no-links-to-gone",
+      "npm_script": "test:no-links-to-gone",
+      "direct_paths": [],
+      "env_keys": []
+    },
+    {
+      "workflow": "ci.yml",
+      "workflow_name": "CI - Build and Validate",
+      "job": "build_validate",
+      "step": 23,
+      "name": "npm run test:assemble-allowlist",
+      "npm_script": "test:assemble-allowlist",
+      "direct_paths": [],
+      "env_keys": []
+    },
+    {
+      "workflow": "ci.yml",
+      "workflow_name": "CI - Build and Validate",
+      "job": "build_validate",
+      "step": 24,
       "name": "npm run test:build-reconciles-noindex",
       "npm_script": "test:build-reconciles-noindex",
       "direct_paths": [],
@@ -295,7 +345,7 @@
       "workflow": "ci.yml",
       "workflow_name": "CI - Build and Validate",
       "job": "build_validate",
-      "step": 20,
+      "step": 25,
       "name": "npm run test:platform-proof",
       "npm_script": "test:platform-proof",
       "direct_paths": [],
@@ -305,7 +355,7 @@
       "workflow": "ci.yml",
       "workflow_name": "CI - Build and Validate",
       "job": "build_validate",
-      "step": 21,
+      "step": 26,
       "name": "npm run release:self-heal",
       "npm_script": "release:self-heal",
       "direct_paths": [],
@@ -315,7 +365,7 @@
       "workflow": "ci.yml",
       "workflow_name": "CI - Build and Validate",
       "job": "build_validate",
-      "step": 22,
+      "step": 27,
       "name": "Cadence gate",
       "npm_script": "validate:cadence-integrity",
       "direct_paths": [],
@@ -690,7 +740,7 @@
       "workflow_name": "Query Intelligence - GSC Gemini and $0 Signals",
       "job": "collect_score",
       "step": 5,
-      "name": "node scripts/runtime_guard.mjs",
+      "name": "node scripts/runtime_guard.mjs query-atlas",
       "npm_script": null,
       "direct_paths": [],
       "env_keys": []
@@ -884,7 +934,7 @@
       "workflow_name": "Search Loop",
       "job": "runtime",
       "step": 2,
-      "name": "node scripts/runtime_guard.mjs",
+      "name": "node scripts/runtime_guard.mjs search-loop",
       "npm_script": null,
       "direct_paths": [],
       "env_keys": []

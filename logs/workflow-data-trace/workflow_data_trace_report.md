@@ -1,6 +1,6 @@
 # GitHub Workflow Data Trace
 
-Generated: 2026-12-22T18:43:05.930Z
+Generated: 2026-12-23T21:27:57.351Z
 
 Workflows: 11
 
@@ -44,10 +44,15 @@ Workflows: 11
 - ci.yml :: build_validate #16 :: npm run test:demand-families-declared :: npm:test:demand-families-declared
 - ci.yml :: build_validate #17 :: npm run test:render-robots-parity :: npm:test:render-robots-parity
 - ci.yml :: build_validate #18 :: npm run test:static-edge-path :: npm:test:static-edge-path
-- ci.yml :: build_validate #19 :: npm run test:build-reconciles-noindex :: npm:test:build-reconciles-noindex
-- ci.yml :: build_validate #20 :: npm run test:platform-proof :: npm:test:platform-proof
-- ci.yml :: build_validate #21 :: npm run release:self-heal :: npm:release:self-heal
-- ci.yml :: build_validate #22 :: Cadence gate :: npm:validate:cadence-integrity
+- ci.yml :: build_validate #19 :: npm run test:retired-lanes :: npm:test:retired-lanes
+- ci.yml :: build_validate #20 :: npm run test:gone-routes :: npm:test:gone-routes
+- ci.yml :: build_validate #21 :: npm run test:redirects-valid :: npm:test:redirects-valid
+- ci.yml :: build_validate #22 :: npm run test:no-links-to-gone :: npm:test:no-links-to-gone
+- ci.yml :: build_validate #23 :: npm run test:assemble-allowlist :: npm:test:assemble-allowlist
+- ci.yml :: build_validate #24 :: npm run test:build-reconciles-noindex :: npm:test:build-reconciles-noindex
+- ci.yml :: build_validate #25 :: npm run test:platform-proof :: npm:test:platform-proof
+- ci.yml :: build_validate #26 :: npm run release:self-heal :: npm:release:self-heal
+- ci.yml :: build_validate #27 :: Cadence gate :: npm:validate:cadence-integrity
 - credential-check.yml :: check #1 :: actions/checkout@v6
 - credential-check.yml :: check #2 :: actions/setup-node@v6
 - credential-check.yml :: check #3 :: bash scripts/ci_npm_install.sh :: paths:scripts/ci_npm_install.sh
@@ -80,7 +85,7 @@ Workflows: 11
 - query-intelligence.yml :: collect_score #2 :: actions/setup-node@v6
 - query-intelligence.yml :: collect_score #3 :: actions/setup-python@v6
 - query-intelligence.yml :: collect_score #4 :: bash scripts/ci_npm_install.sh :: paths:scripts/ci_npm_install.sh
-- query-intelligence.yml :: collect_score #5 :: node scripts/runtime_guard.mjs
+- query-intelligence.yml :: collect_score #5 :: node scripts/runtime_guard.mjs query-atlas
 - query-intelligence.yml :: collect_score #6 :: python -m pip install --upgrade pip && python -m pip install google-api-python-client goog
 - query-intelligence.yml :: collect_score #7 :: Sync latest main before writing artifacts
 - query-intelligence.yml :: collect_score #8 :: Validate workflow syntax :: npm:actions:validate
@@ -97,7 +102,7 @@ Workflows: 11
 - query-intelligence.yml :: collect_score #19 :: Commit query intelligence artifacts :: paths:.github/scripts/commit_and_push_if_changed.sh
 - query-intelligence.yml :: collect_score #20 :: actions/upload-artifact@v7
 - search-loop.yml :: runtime #1 :: actions/checkout@v6
-- search-loop.yml :: runtime #2 :: node scripts/runtime_guard.mjs
+- search-loop.yml :: runtime #2 :: node scripts/runtime_guard.mjs search-loop
 - search-repair-retest.yml :: diagnose_repair_retest #1 :: actions/checkout@v6
 - search-repair-retest.yml :: diagnose_repair_retest #2 :: actions/setup-node@v6
 - search-repair-retest.yml :: diagnose_repair_retest #3 :: actions/setup-python@v6
