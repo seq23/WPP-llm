@@ -159,7 +159,8 @@ function retainsRedirect(from, finalTo) {
   if (!rec) return true;
   if (!String(finalTo).startsWith('/')) return isOffSiteDoor(finalTo);
   const f = norm(String(finalTo).split('#')[0].split('?')[0]);
-  if (!rec.keep.has(f) && !rec.noindex.has(f)) return false;
+  // Only to an indexed page, and never to the home page (a retired page sent home reads as a soft 404).
+  if (!rec.keep.has(f) || f === '/') return false;
   return !isTemplatePath(from) || lastSlug(from) === lastSlug(f);
 }
 

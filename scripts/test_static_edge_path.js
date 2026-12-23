@@ -60,8 +60,9 @@ if (hasFunctions) {
   // the unchanged static response via next(), for both navigation methods.
   const vm = require('vm');
   const redirects = JSON.parse(read('data/redirects/consolidation_map.json'));
-  const source = read('functions/_middleware.js').replace(/^import redirects[^;]+;/m, '').replace('export function onRequest', 'function onRequest');
-  const handler = vm.runInNewContext(source + '\nonRequest', { redirects, URL, Response });
+  const allowed = JSON.parse(read('data/redirects/gone_routes.json'));
+  const source = read('functions/_middleware.js').replace(/^import redirects[^;]+;/m, '').replace(/^import allowed[^;]+;/m, '').replace('export function onRequest', 'function onRequest');
+  const handler = vm.runInNewContext(source + '\nonRequest', { redirects, allowed, URL, Response, Object });
   for (const p of guarded) {
     for (const method of ['GET', 'HEAD']) {
       const asset = new Response('static asset', { headers: { 'Cache-Control': 'public, max-age=60' } });

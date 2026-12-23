@@ -1,0 +1,103 @@
+#!/usr/bin/env node
+'use strict';
+// 410 Gone (22 Dec 2026 recovery): functions/_middleware.js answers 410 for every retired path and
+// leaves served pages, assets, /go/ and map 301s alone. --self-test runs each check against a
+// deliberately broken middleware or allow-list and requires the check to go red.
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const ROOT = path.resolve(__dirname, '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const { isPublishedPath } = require('./assemble_pages_output.js');
+const HOST = 'https://virtualagency-os.com';
+
+function load(over = {}) {
+  let source = read('functions/_middleware.js').replace(/^import redirects[^;]+;/m, '').replace(/^import allowed[^;]+;/m, '').replace('export function onRequest', 'function onRequest');
+  if (over.source) source = over.source(source);
+  const redirects = over.redirects || JSON.parse(read('data/redirects/consolidation_map.json'));
+  const allowed = over.allowed || JSON.parse(read('data/redirects/gone_routes.json'));
+  return vm.runInNewContext(source + '\nonRequest', { redirects, allowed, URL, Response, Object });
+}
+
+function problems(over) {
+  const out = [];
+  const handler = load(over);
+  const allowed = JSON.parse(read('data/redirects/gone_routes.json'));
+  const map = JSON.parse(read('data/redirects/consolidation_map.json'));
+  const run = (p, method = 'GET') => {
+    let nexted = 0;
+    const asset = new Response('static', { status: 200 });
+    const res = handler({ request: new Request(HOST + p, { method }), next: () => { nexted += 1; return asset; } });
+    return { res, nexted };
+  };
+  if (allowed.served.length < 40) out.push(`allow-list holds only ${allowed.served.length} pages`);
+  // every route this deploy publishes answers through next() (never 410)
+  const published = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      const rel = dir ? `${dir}/${e.name}` : e.name;
+      if (e.isDirectory()) { if (!/^(node_modules|\.git|\.github|\.pages-output|dist|logs|data|scripts|docs|functions|tests|assets|admin)$/.test(rel.split('/')[0])) walk(rel); }
+      else if (rel.endsWith('.html') && isPublishedPath(rel)) published.push(rel);
+    }
+  };
+  walk('');
+  if (published.length < 40) out.push(`only ${published.length} published pages found`);
+  for (const rel of published) {
+    const route = '/' + rel.replace(/\.html$/, '').replace(/(^|\/)index$/, '').replace(/\/$/, '');
+    for (const p of [route === '/' ? '/' : route, route === '/' ? '/' : route + '/']) {
+      const { res, nexted } = run(p);
+      if (nexted !== 1 || (res && res.status === 410)) out.push(`published ${p} does not reach the static page`);
+    }
+  }
+  // retired pages answer 410: GET, HEAD, with a slash and .html, and carry noindex
+  const retired = ['/questions', '/programmatic/virtual-event-services', '/questions/starting-a-community-business', '/topics/virtual-event-production', '/insights/how-to-run-a-virtual-summit-that-feels-calm', '/answers/agency-execution-system', '/learn/what-is-ai-marketing.html', '/calculator-that-never-existed'];
+  for (const p of retired) {
+    if (Object.hasOwn(map, p.replace(/\.html$/, ''))) continue;
+    for (const method of ['GET', 'HEAD']) {
+      const { res, nexted } = run(p, method);
+      if (!res || res.status !== 410 || nexted) { out.push(`${method} ${p} did not answer 410`); continue; }
+      if (res.headers.get('x-robots-tag') !== 'noindex') out.push(`${p} 410 lacks x-robots-tag noindex`);
+    }
+    if (!run(p + '/').res || run(p + '/').res.status !== 410) out.push(`${p}/ did not answer 410`);
+  }
+  // a 301 in the map still wins, assets and /go/ pass through
+  const [from, to] = Object.entries(map)[0];
+  { const { res } = run(from); if (!res || res.status !== 301 || new URL(res.headers.get('Location')).pathname !== to.split('?')[0]) out.push(`map 301 for ${from} lost`); }
+  for (const p of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/assets/x.css', '/go/anything', '/admin/page']) {
+    const { res, nexted } = run(p);
+    if (nexted !== 1 || (res && res.status === 410)) out.push(`${p} must pass through but did not`);
+  }
+  // the sitemap names only served pages
+  for (const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const p = new URL(m[1]).pathname;
+    const { res, nexted } = run(p);
+    if (nexted !== 1 || (res && res.status === 410)) out.push(`sitemap lists ${p}, which is not served`);
+  }
+  // an unreadable allow-list fails open: it never retires the whole site
+  const broken = load({ source: over && over.source, allowed: { served: [], passthrough_prefixes: [] } });
+  { let n = 0; const r = broken({ request: new Request(HOST + '/programmatic/virtual-event-services'), next: () => { n += 1; return new Response('s'); } }); if (n !== 1 || r.status === 410) out.push('an empty allow-list answered 410 (must fail open)'); }
+  return out;
+}
+
+if (process.argv.includes('--self-test')) {
+  const real = fs.readFileSync(path.join(ROOT, 'functions/_middleware.js'), 'utf8');
+  const served = JSON.parse(read('data/redirects/gone_routes.json'));
+  const cases = {
+    'no 410 branch': [{ source: (s) => s.replace('status: 410', 'status: 200') }, 'did not answer 410'],
+    'noindex header dropped': [{ source: (s) => s.replace("'x-robots-tag': 'noindex', ", '') }, 'lacks x-robots-tag'],
+    'a served page missing from the allow-list': [{ allowed: { ...served, served: served.served.filter((r) => r !== '/about') } }, 'published /about'],
+    'passthrough prefixes dropped': [{ allowed: { ...served, passthrough_prefixes: [] } }, '/go/anything must pass'],
+    'fail-open guard removed': [{ source: (s) => s.replace('allowed.served.length < 10', 'false'), allowed: { served: [], passthrough_prefixes: [] } }, 'must fail open'],
+    'assets answered 410': [{ source: (s) => s.replace("if (/\\.[A-Za-z0-9]+$/.test(pathname) && !/\\.html$/.test(pathname)) return false;", '') }, '/robots.txt must pass'],
+  };
+  let bad = 0;
+  if (!real.includes('status: 410')) { console.error('self-test: middleware has no 410 branch to mutate'); process.exit(1); }
+  for (const [name, [over, expect]] of Object.entries(cases)) {
+    const p = problems(over);
+    if (!p.some((x) => x.includes(expect))) { console.error(`self-test FAILED: "${name}" was not caught as "${expect}" (got ${p[0] || 'nothing'})`); bad += 1; } else console.log(`self-test ok: "${name}" is caught (${p.find((x) => x.includes(expect))})`);
+  }
+  process.exit(bad ? 1 : 0);
+}
+const p = problems();
+if (p.length) { console.error(`test_gone_routes: ${p.length} problem(s)\n- ${p.slice(0, 20).join('\n- ')}`); process.exit(1); }
+console.log('test_gone_routes: ok (retired paths answer 410 on GET and HEAD with noindex; served pages, assets, /go/ and map 301s are untouched; an unreadable allow-list fails open)');

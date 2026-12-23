@@ -57,15 +57,15 @@ function plan(root = ROOT) {
 }
 
 if (require.main === module) {
-  const next = `${JSON.stringify(plan(), null, 1)}\n`;
-  if (process.argv.includes('--check')) {
-    const cur = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-    if (cur !== next) { console.error('plan_recovery --check: data/seo/recovery_keep.json is stale (run: node scripts/plan_recovery.js)'); process.exit(1); }
-    console.log('plan_recovery --check: ok');
-  } else {
-    fs.writeFileSync(OUT, next);
-    const p = JSON.parse(next);
-    console.log(`recovery_keep.json: keep ${p.keep.length}, noindex ${p.noindex.length}`);
+  // The plan is a one-time decision read from the 197-URL sitemap and Google's indexed list. It trims that
+  // sitemap, so a re-run would plan from its own output: refuse unless told to.
+  if (fs.existsSync(OUT) && !process.argv.includes('--force')) {
+    console.error('plan_recovery: data/seo/recovery_keep.json already records the plan; pass --force only to replace it by decision');
+    process.exit(2);
   }
+  const next = `${JSON.stringify(plan(), null, 1)}\n`;
+  fs.writeFileSync(OUT, next);
+  const p = JSON.parse(next);
+  console.log(`recovery_keep.json: keep ${p.keep.length}, noindex ${p.noindex.length}`);
 }
 module.exports = { plan, OUT };
