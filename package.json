@@ -138,6 +138,7 @@
     "test:gone-routes": "node scripts/test_gone_routes.js --self-test && node scripts/test_gone_routes.js",
     "test:redirects-valid": "node scripts/test_redirects_valid.js --self-test && node scripts/test_redirects_valid.js",
     "test:no-links-to-gone": "node scripts/test_no_links_to_gone.js --self-test && node scripts/test_no_links_to_gone.js",
+    "test:assemble-allowlist": "node scripts/test_assemble_allowlist.js --self-test && node scripts/test_assemble_allowlist.js",
     "relink:gone": "node scripts/strip_gone_links.js",
     "test:retired-lanes": "node scripts/test_retired_lanes.js --self-test && node scripts/test_retired_lanes.js",
     "test:prune": "node scripts/test_prune.js --self-test && node scripts/test_prune.js",

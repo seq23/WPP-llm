@@ -100,6 +100,7 @@ jobs:
       - run: npm run test:gone-routes
       - run: npm run test:redirects-valid
       - run: npm run test:no-links-to-gone
+      - run: npm run test:assemble-allowlist
       # 5 Oct 2026: a noindex page earned its first Search Console impression;
       # the policy (recomputed from live signals) un-sanctioned its noindex but
       # nothing in `npm run build` rewrote the page, so validate:demand-backed-pages

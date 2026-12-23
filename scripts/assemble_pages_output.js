@@ -8,11 +8,13 @@
  * root deploy, so the fix is to publish a directory that only ever contained
  * the site.
  *
- * The exclusion list is a deny-list on purpose: an allow-list silently drops
- * site content the day someone adds a directory, whereas an unknown directory
- * here is published (visible) rather than lost. Every URL in sitemap.xml is
- * verified present afterwards, so a wrong exclusion fails the build loudly
- * instead of shipping a site with holes.
+ * ALLOW-LIST (22 Dec 2026, after a security scan found the old deny-list
+ * published .npmrc, config/llm_routing.json and releases/ on the live domain):
+ * only the root files and directories named below reach dist/. A new directory
+ * is NOT published until it is added here, and every URL in sitemap.xml is
+ * verified present afterwards, so a directory dropped by mistake fails the
+ * build loudly instead of shipping a site with holes. Dotfiles and dot
+ * directories are never published at any depth.
  */
 const fs = require('fs');
 const path = require('path');
@@ -24,19 +26,23 @@ const root = path.resolve(__dirname, '..');
 // published tree into a temp dir and scan it; Pages itself uses the default.
 const dist = process.env.PAGES_ASSEMBLE_OUT ? path.resolve(process.env.PAGES_ASSEMBLE_OUT) : path.join(root, '.pages-output');
 
-const EXCLUDE = new Set([
-  '.pages-output', 'dist', 'node_modules', '.git', '.github', '.gitignore',
-  'scripts', 'functions', 'distribution_scripts', 'tests', 'test', 'docs', 'reports',
-  // logs/ holds validator and workflow run receipts - internal operating output
-  // that no sitemap URL points at, and which the credential guard below refuses
-  // to publish once `npm run credentials:check` has written its summary there.
-  'logs',
-  'artifacts', 'validation', 'data', 'prompts', 'content-bank',
-  'content-recipes', '.wrangler', '.astro', 'coverage',
-  'package.json', 'package-lock.json', 'AGENTS.md', 'README.md',
-  'ARTIFACT_MANIFEST.md', 'REPO_VALIDATION_MATRIX.md',
+// Root-level files the live site serves (plus every root *.html page).
+const PUBLISH_ROOT_FILES = new Set([
+  '_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml',
+  'llms.txt', 'llms-full.txt', 'llms-answers.txt', 'llms-entities.txt', 'llms-services.txt',
+  'humans.txt', 'indexnow.txt', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest',
+  // IndexNow ownership key file: Bing fetches it at this exact name.
+  '9f3c2a7b6d8e41f0a5c7b9d2e1f4a8c0b6d9e3a7f1c4b8d0e2a6c9f3b7d1e4a8.txt',
 ]);
-const EXCLUDE_EXT = new Set(['.md']);
+// Directories that hold pages or assets the site links to, with the file types
+// each may publish. answers/ also serves the .json twin its pages link to.
+const HTML = ['.html'];
+const PUBLISH_DIRS = {
+  admin: HTML, answers: ['.html', '.json'], 'case-studies': HTML, go: HTML,
+  insights: HTML, learn: HTML, pillars: HTML, programmatic: HTML,
+  'query-atlas': HTML, questions: HTML, tools: HTML, topics: HTML,
+  assets: ['.css', '.jpg', '.jpeg', '.png', '.svg', '.webp', '.gif', '.ico'],
+};
 
 /**
  * True when a repo-relative path reaches the published surface.
@@ -53,8 +59,15 @@ function isPublishedPath(relPath) {
   const parts = String(relPath).replace(/\\/g, '/').replace(/^\.?\//, '').split('/');
   const top = parts[0];
   if (!top) return false;
-  if (EXCLUDE.has(top)) return false;
-  if (parts.length === 1 && EXCLUDE_EXT.has(path.extname(top))) return false;
+  // Nothing starting with a dot is ever published, at any depth (.npmrc,
+  // .git, .github, .build, .well-known tricks, editor files).
+  if (parts.some((seg) => seg === '' || seg.startsWith('.') || seg === '..')) return false;
+  if (parts.length === 1) {
+    if (!PUBLISH_ROOT_FILES.has(top) && path.extname(top) !== '.html') return false;
+  } else {
+    const exts = Object.hasOwn(PUBLISH_DIRS, top) ? PUBLISH_DIRS[top] : null;
+    if (!exts || !exts.includes(path.extname(parts[parts.length - 1]).toLowerCase())) return false;
+  }
   // A page consolidated into its topic's strongest page (data/seo/prune_ledger.json)
   // stays in the repo but is not deployed: Pages serves a matching file before
   // any redirect, so its 301 (_redirects) only fires when the file is absent.
@@ -87,7 +100,7 @@ function wrapEmailOff(html) {
   return s.slice(0, at) + EMAIL_OFF + s.slice(at, close) + EMAIL_OFF_END + s.slice(close);
 }
 if (require.main !== module) {
-  module.exports = { EXCLUDE, EXCLUDE_EXT, isPublishedPath, wrapEmailOff, EMAIL_OFF, EMAIL_OFF_END };
+  module.exports = { PUBLISH_ROOT_FILES, PUBLISH_DIRS, isPublishedPath, wrapEmailOff, EMAIL_OFF, EMAIL_OFF_END };
   return;
 }
 
@@ -95,8 +108,8 @@ let copied = 0;
 let wrapped = 0;
 function copyInto(srcDir, outDir, depth) {
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    if (depth === 0 && EXCLUDE.has(entry.name)) continue;
-    if (depth === 0 && EXCLUDE_EXT.has(path.extname(entry.name))) continue;
+    if (entry.name.startsWith('.')) continue;
+    if (depth === 0 && entry.isDirectory() && !Object.hasOwn(PUBLISH_DIRS, entry.name)) continue;
     if (entry.isFile() && !isPublishedPath(path.relative(root, path.join(srcDir, entry.name)))) continue;
     const from = path.join(srcDir, entry.name);
     const to = path.join(outDir, entry.name);
