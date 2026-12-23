@@ -44,9 +44,9 @@ try {
   execFileSync(process.execPath, ['scripts/assemble_pages_output.js'], { cwd: ROOT, env: { ...process.env, PAGES_ASSEMBLE_OUT: out }, stdio: 'pipe' });
   const pages = walk(out, out, []);
   // The floor tracks the sitemap: since the 2 Nov 2026 consolidation the site is
-  // ~360 indexable pages (data/seo/prune_ledger.json), not ~2,300.
+  // 53 indexable pages after the 22 Dec 2026 recovery trim (data/seo/recovery_keep.json); 40 only refuses an empty read.
   const sitemapUrls = (fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length;
-  assert.ok(sitemapUrls >= 100 && pages.length >= sitemapUrls, 'assembled page walk reached too little of the site');
+  assert.ok(sitemapUrls >= 40 && pages.length >= sitemapUrls, 'assembled page walk reached too little of the site');
   let recording = 0, cleaned = 0;
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(out, rel), 'utf8');
