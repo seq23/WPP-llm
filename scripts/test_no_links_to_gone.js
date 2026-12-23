@@ -4,7 +4,9 @@
 // and every canonical must name only served pages (22 Dec 2026 recovery). --self-test plants a link
 // to a retired page and requires the check to fail.
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const prune = require('./lib/prune.js');
 const { isDeadLink } = require('./lib/dead_link.js');
 
@@ -38,6 +40,15 @@ function check(root, extraHtml) {
       if (isDeadLink(h)) bad.push(`${rel} links to ${h}, which answers 410`);
     }
   }
+  // The three long llms feeds name pages as absolute URLs or bare paths, one per line or per block.
+  for (const f of ['llms-full.txt', 'llms-answers.txt', 'llms-entities.txt', 'llms-services.txt']) {
+    if (!fs.existsSync(path.join(root, f))) continue;
+    const txt = fs.readFileSync(path.join(root, f), 'utf8');
+    for (const m of txt.matchAll(/https:\/\/virtualagency-os\.com(\/[^\s)<>"']*)|(?:^|[\s(])(\/[a-z0-9][^\s)<>"']*)/gm)) {
+      const r = (m[1] || m[2]).replace(/[.,;]+$/, '');
+      if (!/\.(?:css|js|png|jpe?g|svg|webp|ico|xml|txt|json|pdf)$/i.test(r) && isDeadLink(r)) bad.push(`${f} lists ${r}, which answers 410`);
+    }
+  }
   const lists = [['sitemap.xml', /<loc>([^<]+)<\/loc>/g], ['llms.txt', /\((https:\/\/virtualagency-os\.com[^)\s]*)\)|(https:\/\/virtualagency-os\.com\/\S*)/g]];
   for (const [file, re] of lists) {
     if (!fs.existsSync(path.join(root, file))) continue;
@@ -69,6 +80,15 @@ if (process.argv.includes('--self-test')) {
   console.log('self-test ok: a hub keeps its heading and intro when only its list empties');
   process.exit(0);
 }
-const bad = check(ROOT);
+// The FINISHED pages are what a visitor gets: header, footer and the conversion box are added at
+// assembly time (scripts/lib/page_finish.js), so the source tree alone never sees them.
+function assembled() {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'no-links-gone-'));
+  try {
+    execFileSync('node', [path.join(__dirname, 'assemble_pages_output.js')], { env: { ...process.env, PAGES_ASSEMBLE_OUT: out }, stdio: 'pipe' });
+    return check(out).map((b) => `[assembled] ${b}`);
+  } finally { fs.rmSync(out, { recursive: true, force: true }); }
+}
+const bad = [...check(ROOT), ...assembled()];
 if (bad.length) { console.error(`test_no_links_to_gone: ${bad.length} problem(s)\n- ${bad.slice(0, +(process.env.LIMIT || 25)).join('\n- ')}`); process.exit(1); }
-console.log('test_no_links_to_gone: ok (served pages, sitemap and llms.txt name only served pages)');
+console.log('test_no_links_to_gone: ok (source pages, the finished assembled pages with their header and footer, sitemap and every llms feed name only served pages)');
