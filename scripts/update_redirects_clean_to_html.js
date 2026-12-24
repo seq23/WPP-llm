@@ -227,13 +227,14 @@ if (rec) {
   // answers 404 (Search Readiness a9), so the retired paths are listed, not inferred from 'not served':
   // every committed page the deploy no longer serves, every URL Google showed, every dropped 301 source.
   const passthrough = ['/go/', '/admin/'];
-  const { isPublishedPath } = require('./assemble_pages_output.js');
+  // Not isPublishedPath: it already leaves retired pages out, and those are the ones wanted here.
+  const { PUBLISH_DIRS } = require('./assemble_pages_output.js');
   const committed = [];
   const walk = (dir) => {
     for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
       const rel = dir ? dir + '/' + e.name : e.name;
-      if (e.isDirectory()) { if (!/^([.].*|node_modules|dist|logs|data|scripts|docs|functions|tests|assets|admin|go)$/.test(rel.split('/')[0])) walk(rel); }
-      else if (rel.endsWith('.html') && isPublishedPath(rel)) committed.push('/' + rel);
+      if (e.isDirectory()) { if (dir || (Object.hasOwn(PUBLISH_DIRS, e.name) && !/^(admin|assets|go)$/.test(e.name))) walk(rel); }
+      else if (rel.endsWith('.html')) committed.push('/' + rel);
     }
   };
   walk('');
