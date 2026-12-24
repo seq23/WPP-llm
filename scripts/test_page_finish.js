@@ -57,6 +57,12 @@ function problems(html) {
   if (desc && descLen > 160) out.push(`meta description is ${descLen} chars, over 160`);
   if (desc && descLen < 120) out.push(`meta description is ${descLen} chars, under 120`);
   if (/"@type"\s*:\s*"FAQPage"/.test(html) && !hasVisibleFaq(html)) out.push('FAQPage schema without a visible FAQ');
+  // Search Readiness b5 and c5: at most one FAQPage, and every question in it is on the page.
+  const faqs = faqNodes(html);
+  if (faqs.length > 1) out.push(faqs.length + ' FAQPage nodes');
+  const shown = words(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' '));
+  const hidden = faqs.flatMap((n) => [].concat(n.mainEntity || [])).find((q) => !shown.includes(words(q.name)));
+  if (hidden) out.push('FAQ schema question "' + hidden.name + '" is not on the page');
   // Page shape: the finished WebPage schema carries the published date (the
   // Hopin page shipped without one on 7 Nov 2026: new since the last
   // seo:first-published run). Any page with a byline is a content page.
@@ -68,6 +74,14 @@ function problems(html) {
   if (!inBand(t)) out.push(`title is ${t.length} chars, outside 30-65 ("${t}")`);
   if (!namesTheSite(t)) out.push(`title does not name the site ("${t}")`);
   return out;
+}
+
+const words = (t) => String(t).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&apos;|\u2019|&rsquo;/g, "'").replace(/&quot;|\u201c|\u201d/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').toLowerCase().trim();
+function faqNodes(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => {
+    let d; try { d = JSON.parse(m[1]); } catch { return []; }
+    return [].concat(Array.isArray(d) ? d : d['@graph'] || d).filter((n) => n && n['@type'] === 'FAQPage');
+  });
 }
 
 const pick = (dir) => {
@@ -98,6 +112,12 @@ if (process.argv.includes('--self-test')) {
   const undated = finished(`Best Virtual Conference Platforms Buyer Guide | VirtualAgency OS</title><p class="byline"></p>${ld('')}<title>`);
   const dated = finished(`Best Virtual Conference Platforms Buyer Guide | VirtualAgency OS</title><p class="byline"></p>${ld(',"datePublished":"2026-11-07"')}<title>`);
   if (!undated.some((x) => /no datePublished/.test(x)) || dated.length) { console.error(`test:page-finish self-test FAILED: published-date check did not separate (undated: ${undated}; dated: ${dated})`); process.exit(1); }
+  const faqLd = (q) => '<script type="application/ld+json">' + JSON.stringify({ '@type': 'FAQPage', mainEntity: [{ name: q }] }) + '</scr' + 'ipt>';
+  const faqPage = (ld) => finished('Best Virtual Conference Platforms Buyer Guide | VirtualAgency OS</title><section class="faq"><h3>Is it shown?</h3></section>' + ld + '<title>');
+  const twice = faqPage(faqLd('Is it shown?') + faqLd('Is it shown?'));
+  const unseen = faqPage(faqLd('Is it hidden?'));
+  const once = faqPage(faqLd('Is it shown?'));
+  if (!twice.some((x) => /2 FAQPage nodes/.test(x)) || !unseen.some((x) => /is not on the page/.test(x)) || once.length) { console.error('test:page-finish self-test FAILED: FAQ checks did not separate (twice: ' + twice + '; unseen: ' + unseen + '; once: ' + once + ')'); process.exit(1); }
   console.log(`test:page-finish self-test OK: an unfinished page fails (${p.join('; ')})`);
   process.exit(0);
 }
