@@ -333,7 +333,30 @@ function applyRewrite(html, rec) {
 }
 
 // ----------------------------------------------------------- page shape --
-const hasVisibleFaq = (html) => /class="faq|data-faq="true"|<h2[^>]*>\s*(Frequently asked|Questions people ask|FAQ|Common questions)/i.test(html);
+const hasVisibleFaq = (html) => /class="faq|data-faq="true"|<h2[^>]*>\s*(Frequently asked|Questions people ask|What else do people ask|FAQ|Common questions)/i.test(html);
+
+// Search Readiness b3 and q1 (24 Dec 2026): the headings the templates put on
+// every page were statements. They are asked as questions here, on the served
+// page, so byte-frozen pages get them too.
+const TEMPLATE_HEADINGS = [
+  [/^Quick answer$/, 'What is the short answer?'],
+  [/^Frequently asked questions$/, 'What else do people ask?'],
+  [/^Where to go next$/, 'Where should you go next?'],
+  [/^The rest of the (.+) coverage$/, 'What else covers $1?'],
+  [/^Related (.+) decisions$/, 'Which $1 decisions are related?'],
+  [/^If this is not the decision in front of you$/, 'What if this is not your decision?'],
+  [/^Related$/, 'What should you read next?'],
+];
+function tidyTemplateSections(html) {
+  // A related-links box whose links were all retired keeps a heading that
+  // promises a list and shows none: drop the box.
+  return html
+    .replace(/<section class="related-links"[^>]*>(?:(?!<\/section>)[\s\S])*<\/section>/g, (box) => (/<li[\s>]/.test(box) ? box : ''))
+    .replace(/(<h2[^>]*>)([^<]+)(<\/h2>)/g, (m, open, text, close) => {
+      const rule = TEMPLATE_HEADINGS.find(([from]) => from.test(text.trim()));
+      return rule ? `${open}${text.trim().replace(rule[0], rule[1])}${close}` : m;
+    });
+}
 function visibleFaqFromSchema(html) {
   if (hasVisibleFaq(html)) return html;
   let m = null; let node = null;
@@ -422,6 +445,7 @@ function finishPage(html, rel) {
 
   // Page shape.
   s = visibleFaqFromSchema(s);
+  s = tidyTemplateSections(s);
   s = markDefinition(s);
   // A page the history snapshot has not seen yet (a search-loop page published
   // after the last seo:first-published run) still carries its own date.
