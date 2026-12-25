@@ -187,3 +187,9 @@ if (wrapped === 0) {
   process.exit(1);
 }
 console.log(`assemble: ${copied} files into ${path.relative(root, dist) || dist}/ (sitemap URLs verified, ${wrapped} HTML pages wrapped in email_off)`);
+
+// 24 Dec 2026: the domain is folded into westpeek.live (fold/map.json). Runs after
+// every check above, so the site underneath stays verified. Delete these two
+// lines to serve the site again.
+const moved = require('./lib/domain_fold.js').applyFold(dist);
+console.log(`assemble: domain fold on, ${moved} old paths 301 to westpeek.live, every other page answers 410`);

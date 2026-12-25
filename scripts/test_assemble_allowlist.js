@@ -23,6 +23,7 @@ const INTERNAL_TOP = ['config', 'releases', 'data', 'scripts', 'functions', 'doc
 function leaks(files) {
   return files.filter((f) => {
     const parts = f.split('/');
+    if (f === '_worker.js') return false; // the domain fold; Pages runs it and never serves it
     if (parts.some((p) => p.startsWith('.'))) return true;
     if (INTERNAL_TOP.includes(parts[0])) return true;
     if (parts.length === 1 && !PUBLISH_ROOT_FILES.has(f) && !f.endsWith('.html')) return true;
