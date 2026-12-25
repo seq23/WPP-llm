@@ -50,7 +50,7 @@ function problems(over) {
     }
   }
   // retired pages answer 410: GET, HEAD, with a slash and .html, and carry noindex
-  const retired = ['/questions', '/programmatic/agency-content-operations', '/questions/starting-a-community-business', '/topics/virtual-event-production', '/insights/how-to-run-a-virtual-summit-that-feels-calm', '/answers/agency-execution-system', '/learn/what-is-ai-marketing.html', '/calculator-that-never-existed'];
+  const retired = ['/questions', '/programmatic/agency-content-operations', '/questions/starting-a-community-business', '/topics/virtual-event-production', '/insights/how-to-run-a-virtual-summit-that-feels-calm', '/answers/agency-execution-system', '/learn/what-is-ai-marketing.html'];
   for (const p of retired) {
     if (Object.hasOwn(map, p.replace(/\.html$/, ''))) continue;
     for (const method of ['GET', 'HEAD']) {
@@ -59,6 +59,11 @@ function problems(over) {
       if (res.headers.get('x-robots-tag') !== 'noindex') out.push(`${p} 410 lacks x-robots-tag noindex`);
     }
     if (!run(p + '/').res || run(p + '/').res.status !== 410) out.push(`${p}/ did not answer 410`);
+  }
+  // a path that never existed is not 'removed': it reaches the static site, which answers 404
+  for (const p of ['/calculator-that-never-existed', '/answers/never-written', '/programmatic/never-written.html']) {
+    const { res, nexted } = run(p);
+    if (nexted !== 1 || (res && res.status === 410)) out.push(`never-existed ${p} answered 410 (must reach the 404)`);
   }
   // a 301 in the map still wins, assets and /go/ pass through
   const [from, to] = Object.entries(map)[0];
@@ -93,7 +98,7 @@ function problems(over) {
     }
   }
   // an unreadable allow-list fails open: it never retires the whole site
-  const broken = load({ source: over && over.source, allowed: { served: [], passthrough_prefixes: [] } });
+  const broken = load({ source: over && over.source, allowed: { served: [], retired: ['/programmatic/virtual-event-services'] } });
   { let n = 0; const r = broken({ request: new Request(HOST + '/programmatic/virtual-event-services'), next: () => { n += 1; return new Response('s'); } }); if (n !== 1 || r.status === 410) out.push('an empty allow-list answered 410 (must fail open)'); }
   return out;
 }
@@ -104,11 +109,12 @@ if (process.argv.includes('--self-test')) {
   const cases = {
     'no 410 branch': [{ source: (s) => s.replace('status: 410', 'status: 200') }, 'did not answer 410'],
     'noindex header dropped': [{ source: (s) => s.replace("'x-robots-tag': 'noindex', ", '') }, 'lacks x-robots-tag'],
-    'a served page missing from the allow-list': [{ allowed: { ...served, served: served.served.filter((r) => r !== '/about') } }, 'published /about'],
-    'passthrough prefixes dropped': [{ allowed: { ...served, passthrough_prefixes: [] } }, '/go/anything must pass'],
-    'fail-open guard removed': [{ source: (s) => s.replace('allowed.served.length < 10', 'false'), allowed: { served: [], passthrough_prefixes: [] } }, 'must fail open'],
-    'fold source dropped from the allow-list': [{ allowed: { ...served, served: served.served.filter((r) => r !== '/programmatic/hybrid-event-platform') } }, 'fold source /programmatic/hybrid-event-platform'],
-    'assets answered 410': [{ source: (s) => s.replace("if (/\\.[A-Za-z0-9]+$/.test(pathname) && !/\\.html$/.test(pathname)) return false;", '') }, '/robots.txt must pass'],
+    'a served page missing from the allow-list': [{ allowed: { ...served, served: served.served.filter((r) => r !== '/about'), retired: [...served.retired, '/about'] } }, 'published /about'],
+    'a pass-through path listed as retired': [{ allowed: { ...served, retired: [...served.retired, '/go/anything'] } }, '/go/anything must pass'],
+    'fail-open guard removed': [{ source: (s) => s.replace('allowed.served.length < 10', 'false'), allowed: { served: [], retired: ['/programmatic/virtual-event-services'] } }, 'must fail open'],
+    'fold source dropped from the allow-list': [{ allowed: { ...served, served: served.served.filter((r) => r !== '/programmatic/hybrid-event-platform'), retired: [...served.retired, '/programmatic/hybrid-event-platform'] } }, 'fold source /programmatic/hybrid-event-platform'],
+    'every unserved path answered 410': [{ source: (s) => s.replace('return Array.isArray(allowed.retired) && allowed.retired.includes(clean);', 'return true;') }, 'never-existed /calculator-that-never-existed'],
+    'assets answered 410': [{ allowed: { ...served, retired: [...served.retired, '/robots.txt'] } }, '/robots.txt must pass'],
   };
   let bad = 0;
   if (!real.includes('status: 410')) { console.error('self-test: middleware has no 410 branch to mutate'); process.exit(1); }
@@ -120,4 +126,4 @@ if (process.argv.includes('--self-test')) {
 }
 const p = problems();
 if (p.length) { console.error(`test_gone_routes: ${p.length} problem(s)\n- ${p.slice(0, 20).join('\n- ')}`); process.exit(1); }
-console.log('test_gone_routes: ok (retired paths answer 410 on GET and HEAD with noindex; served pages, assets, /go/ and map 301s are untouched; an unreadable allow-list fails open)');
+console.log('test_gone_routes: ok (retired paths answer 410 on GET and HEAD with noindex; never-existed paths reach the 404; served pages, assets, /go/ and map 301s are untouched; an unreadable allow-list fails open)');

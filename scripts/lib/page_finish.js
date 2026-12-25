@@ -271,6 +271,21 @@ function fitDescription(d) {
   const cut = clause >= 100 ? clause : head.lastIndexOf(' ');
   return `${t.slice(0, cut).replace(/[\s,;:\u2014-]+$/, '')}.`;
 }
+// Read the JSON-LD, never match its spelling: committed pages write it with and without spaces, and a
+// spaced FAQPage survived beside the rewrite's own (two FAQPage nodes, questions not on the page).
+const isFaqNode = (n) => Boolean(n) && [].concat(n['@type']).includes('FAQPage');
+function dropFaqSchema(html) {
+  return html.replace(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>\s*/g, (m, json) => {
+    let data;
+    try { data = JSON.parse(json); } catch { return m; }
+    if (isFaqNode(data)) return '';
+    const graph = Array.isArray(data) ? data : data && data['@graph'];
+    if (!Array.isArray(graph) || !graph.some(isFaqNode)) return m;
+    const rest = graph.filter((n) => !isFaqNode(n));
+    const next = Array.isArray(data) ? rest : { ...data, '@graph': rest };
+    return m.replace(json, () => JSON.stringify(next).replace(/</g, '\\u003c'));
+  });
+}
 function applyRewrite(html, rec) {
   const p = rec.page;
   let s = html;
@@ -313,7 +328,8 @@ function applyRewrite(html, rec) {
     ...(p.sections || []).map((x) => `<section><h2>${x.h2}</h2>${(x.blocks || []).map(blockHtml).join('')}</section>`),
     (p.faq || []).length ? faqHtml(p.faq) : '',
   ].join('\n');
-  s = s.replace(/<script type="application\/ld\+json">\s*\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?<\/script>\s*/g, '');
+  // The old body goes, so every FAQPage that described it goes too.
+  s = dropFaqSchema(s);
   // When the H1 sits inside the article (answers, insights), keep it and its
   // definition and replace only what follows.
   const art = s.search(/<article[^>]*>/);
