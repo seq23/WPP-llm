@@ -51,6 +51,11 @@ function problems(html) {
     break;
   }
   if (/Common ways this gets searched|class="fanout-block"/.test(html)) out.push('keyword block still published');
+  // Search Readiness b3, q1: template headings are questions, and no related box is empty.
+  const flat = html.match(/<h2[^>]*>\s*(Quick answer|Frequently asked questions|Where to go next|The rest of the [^<]+ coverage|Related(?: [^<]+ decisions)?|If this is not the decision in front of you)\s*<\/h2>/);
+  if (flat) out.push(`template heading is not a question ("${flat[1]}")`);
+  const boxes = html.match(/<section class="related-links"[^>]*>(?:(?!<\/section>)[\s\S])*<\/section>/g) || [];
+  if (boxes.some((b) => !/<li[\s>]/.test(b))) out.push('related box with no links');
   // Search Readiness b2: the served description is 120 to 160 characters.
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   const descLen = desc ? desc.replace(/&amp;/g, '&').replace(/&#39;|&quot;/g, "'").length : 0;
@@ -86,6 +91,8 @@ if (process.argv.includes('--self-test')) {
   const raw = fs.readFileSync(path.join(ROOT, 'programmatic/webinar-production.html'), 'utf8');
   const p = problems(raw);
   if (!p.length) { console.error('test:page-finish self-test FAILED: an unfinished page passed the checks'); process.exit(1); }
+  const tidyBad = problems('<h2>Quick answer</h2><section class="related-links"><p>none</p></section>');
+  if (!tidyBad.some((x) => /not a question/.test(x)) || !tidyBad.some((x) => /no links/.test(x))) { console.error(`test:page-finish self-test FAILED: template section checks missed a bad page (${tidyBad})`); process.exit(1); }
   // The two served-title defects of 7 Nov 2026 must each be reported.
   const finished = (title) => problems(`<header class="site-header"><a href="/go/plan?from=x" class="btn">Get a production plan</a></header><title>${title}</title><p class="cta-box"></p>`);
   const long = finished('When Is West Peek Productions the Right Fit? | West Peek Productions');
