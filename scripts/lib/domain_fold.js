@@ -18,8 +18,9 @@ function applyFold(dist) {
   fs.writeFileSync(path.join(dist, '_routes.json'), JSON.stringify({ version: 1, include: ['/*'], exclude: [] }) + '\n');
   // Pages does not apply _redirects to worker requests, but env.ASSETS would.
   fs.rmSync(path.join(dist, '_redirects'), { force: true });
-  // The sitemap now lists the moved URLs only, so crawlers revisit and follow them.
-  const urls = paths.map((p) => `  <url><loc>${fold.from}${p}</loc></url>`).join('\n');
+  // Keep moved guides in the sitemap for crawlers and serve inquiry redirects separately.
+  const guidePaths = paths.filter((p) => /^\/guides(?:\/|$)/.test(fold.moved[p]));
+  const urls = guidePaths.map((p) => `  <url><loc>${fold.from}${p}</loc></url>`).join('\n');
   fs.writeFileSync(path.join(dist, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   return paths.length;

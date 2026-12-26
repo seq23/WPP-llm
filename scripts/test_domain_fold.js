@@ -8,7 +8,7 @@
  *     sitemap.xml and the IndexNow key are still served)
  *   - a 301 target does not answer 200 itself, live (a redirect there is a chain)
  *   - _redirects survives, the worker does not take every request, or the sitemap
- *     lists something other than the moved URLs
+ *     lists something other than the moved guide URLs
  *
  *   node scripts/test_domain_fold.js [--self-test]
  */
@@ -133,7 +133,8 @@ async function main() {
     assert.ok(!fs.existsSync(path.join(out, '_redirects')), '_redirects must not deploy');
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, '_routes.json'), 'utf8')), { version: 1, include: ['/*'], exclude: [] });
     const listed = [...fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-    assert.deepEqual(listed, moved.map(([key]) => HOST + key), 'the deployed sitemap must list the moved URLs');
+    const guideUrls = moved.filter(([key]) => !inquiryPaths.has(key)).map(([key]) => HOST + key);
+    assert.deepEqual(listed, guideUrls, 'the deployed sitemap must list exactly the moved guide URLs');
 
     // 4. The targets, live.
     const targets = [...new Set(moved.map(([, t]) => fold.to + t))];
