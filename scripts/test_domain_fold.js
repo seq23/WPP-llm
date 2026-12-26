@@ -80,12 +80,18 @@ async function main() {
     const ask = (p) => worker.fetch(new Request(HOST + p), env);
     const faults = [];
 
-    // 1. Every moved path and its twins: one 301, straight to the guide.
+    // 1. Every moved path and its twins: one 301 to its final destination.
+    const inquiryPaths = new Set(['/contact', '/book', '/quote', '/go/plan']);
+    for (const key of inquiryPaths) {
+      const fault = movedFault(await ask(key), 'https://westpeek.live/request-event');
+      assert.equal(fault, null, `${key}: ${fault}`);
+    }
     const moved = Object.entries(fold.moved);
     assert.ok(moved.length, 'the map is empty');
     const accepted = new Map();
     for (const [key, target] of moved) {
-      assert.match(target, /^\/guides(\/[a-z0-9-]+)?$/, `${key} must go to a guide, not ${target}`);
+      if (inquiryPaths.has(key)) assert.equal(target, '/request-event', key);
+      else assert.match(target, /^\/guides(\/[a-z0-9-]+)?$/, `${key} must go to a guide, not ${target}`);
       for (const p of variants(key)) {
         accepted.set(p, fold.to + target);
         const fault = movedFault(await ask(p), fold.to + target);
