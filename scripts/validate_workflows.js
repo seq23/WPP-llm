@@ -23,11 +23,11 @@ const required = [
 // setup-node/npm-install checks below cannot apply; they get their own, stricter
 // shape check instead. search-loop.yml (owner ruling 1 Nov 2026) replaced
 // programmatic-release.yml: the credential wrapper is pinned by commit and the engine by its exact
-// release tag, both search-loop v1.26.0 (19 Dec 2026, tier friend + CF2 lane; before that v1.22.0 from 5 Dec 2026 after the floating v1 moved under the site unseen).
+// release tag, both search-loop v1.30.0 (28 Dec 2026, topic check and Google brake; before that v1.26.0, before that v1.22.0 from 5 Dec 2026 after the floating v1 moved under the site unseen).
 const reusableCallers = {
   'search-loop.yml': {
-    uses: 'seq23/search-loop/.github/workflows/search-loop.yml@2cc3cd289382955602eaa4f91e245e2ae3c86e1c',
-    engineRef: 'v1.26.0',
+    uses: 'seq23/search-loop/.github/workflows/search-loop.yml@5a68411cb999035a6c3225cb5eb1c33d01f951b8',
+    engineRef: 'v1.30.0',
     commitScript: '.github/scripts/search_loop_commit.sh',
   },
 };
